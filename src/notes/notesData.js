@@ -359,7 +359,7 @@ export const NOTES_DATA = {
       subtopics: [
         { id: 'successive-change', num: 1, title: '連續百分變化', color: 'blue' },
         { id: 'growth-depreciation', num: 2, title: '增長/衰減', color: 'green' },
-        { id: 'simple-interest', num: 3, title: '利息 (單利息/複利息)', color: 'amber' },
+        { id: 'simple-interest', num: 3, title: '單利息/複利息：關注 年利率、本金、年期', color: 'amber' },
       ]
     },
     {
@@ -429,7 +429,7 @@ export const NOTES_DATA = {
       color: 'indigo',
       subtopics: [
         { id: 'basic-measures', num: 1, title: '平均數 中位數 眾數', color: 'blue' },
-        { id: 'table-format', num: 2, title: '以表格形式呈現', color: 'green' },
+        { id: 'table-format', num: 2, title: '頻數分佈表形式', color: 'green' },
         { id: 'weighted-mean', num: 3, title: '加權平均數', color: 'purple' },
       ]
     },

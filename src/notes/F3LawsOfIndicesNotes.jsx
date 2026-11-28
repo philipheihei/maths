@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { CalculatorLCD, Latex, CollapsibleSection } from './shared';
 
 export const LawsOfIndicesNotes = ({ activeSub }) => {
@@ -51,6 +51,18 @@ export const LawsOfIndicesNotes = ({ activeSub }) => {
             <p className="bg-yellow-200 px-1 rounded inline-block text-slate-800 mb-2">負變正的方法：分數上下調轉</p>
             <Latex math="x^{−4} = \frac{1}{x^4}" block />
             <Latex math="\frac{1}{y^{−3}} = y^3" block />
+          </div>
+
+          <div className="bg-indigo-50 rounded-lg p-4 border border-indigo-200">
+            <h3 className="font-bold text-indigo-800 mb-2">📝 實戰例題</h3>
+            <p className="text-slate-700">化簡 <Latex math="\dfrac{(2a^{-2}b^5)^2}{(3a^{-1}b^{-2})^3}" inline />：</p>
+            <div className="overflow-x-auto">
+              <Latex
+                math="\begin{aligned}&= \frac{4a^{-4}b^{10}}{27a^{-3}b^{-6}} &\longleftarrow&\ \text{1. 拆括號}\\[4pt]&= \frac{4\colorbox{#fef08a}{$a^3$}\colorbox{#bbf7d0}{$b^{10}$}\colorbox{#bbf7d0}{$b^6$}}{27\colorbox{#fef08a}{$a^4$}} &\longleftarrow&\ \text{2. 負指數 → 正指數}\\[4pt]&= \frac{4\colorbox{#bbf7d0}{$b^{16}$}}{27\colorbox{#fef08a}{$a$}} &\longleftarrow&\ \text{3. 上下/左右化簡}\end{aligned}"
+                block
+                left
+              />
+            </div>
           </div>
         </div>
       </CollapsibleSection>

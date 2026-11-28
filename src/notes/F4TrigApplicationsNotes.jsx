@@ -132,7 +132,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
 
       {/* Right angle (39°) */}
       <path d="M 279 160 A 26 26 0 0 1 284.7 143.6" fill="none" stroke="#334155" strokeWidth="2" />
-      <text x="268" y="152" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">39°</text>
+      <text x="263" y="152" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">39°</text>
 
       {/* Opposite to 62° is x, Opposite to 39° is 8 */}
       <text x="248" y="98" fontSize="15" fill="#334155" textAnchor="start" fontWeight="bold">x</text>
@@ -194,15 +194,18 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
   );
 
   const ProjectionSvg = () => (
-    <svg viewBox="0 0 380 180" className="w-full max-w-xs mx-auto">
-      {/* Plane pi */}
+    <svg viewBox="24 12 328 152" className="w-full mx-auto">
+      {/* Plane CDEF */}
       <polygon points="50,150 260,150 330,75 120,75" fill="rgba(6,182,212,0.12)" stroke="#0891b2" strokeWidth="1.5" />
-      <text x="315" y="92" fontSize="14" fill="#0891b2" fontStyle="italic" fontWeight="bold">π</text>
+      <text x="42" y="156" fontSize="12.5" fill="#0891b2" textAnchor="end" fontWeight="bold">C</text>
+      <text x="266" y="156" fontSize="12.5" fill="#0891b2" textAnchor="start" fontWeight="bold">D</text>
+      <text x="336" y="75" fontSize="12.5" fill="#0891b2" textAnchor="start" dominantBaseline="central" fontWeight="bold">E</text>
+      <text x="114" y="72" fontSize="12.5" fill="#0891b2" textAnchor="end" fontWeight="bold">F</text>
 
       {/* Perpendicular AH (dashed vertical) */}
       <line x1="200" y1="35" x2="200" y2="115" stroke="#ef4444" strokeWidth="2" strokeDasharray="4 4" />
       {/* Right angle mark at H in perspective */}
-      <polyline points="200,103 188,105 188,117" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+      <polyline points="200,102 187.1,103.9 187.1,116.9" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Projection line HB on plane */}
       <line x1="200" y1="115" x2="100" y2="130" stroke="#0891b2" strokeWidth="3" />
@@ -216,25 +219,29 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <circle cx="100" cy="130" r="4" fill="#2563eb" />
 
       {/* Labels */}
-      <text x="200" y="25" fontSize="13" fill="#ef4444" textAnchor="middle" fontWeight="bold">A</text>
-      <text x="210" y="125" fontSize="13" fill="#ef4444" fontWeight="bold">H (垂足)</text>
-      <text x="85" y="135" fontSize="13" fill="#2563eb" fontWeight="bold">B</text>
-      
-      <text x="135" y="70" fontSize="12" fill="#2563eb" textAnchor="middle" fontWeight="bold">斜線 AB</text>
-      <text x="235" y="75" fontSize="12" fill="#ef4444" fontWeight="bold">垂直線 AH</text>
-      <text x="145" y="145" fontSize="12" fill="#0891b2" textAnchor="middle" fontWeight="bold">正射影 HB</text>
+      <text x="200" y="24" fontSize="13" fill="#ef4444" textAnchor="middle" fontWeight="bold">A</text>
+      <text x="210" y="126" fontSize="12.5" fill="#ef4444" fontWeight="bold">H (垂足)</text>
+      <text x="86" y="135" fontSize="13" fill="#2563eb" textAnchor="end" fontWeight="bold">B</text>
+
+      <text x="138" y="64" fontSize="12" fill="#2563eb" textAnchor="middle" fontWeight="bold">斜線 AB</text>
+      <text x="212" y="62" fontSize="12" fill="#ef4444" textAnchor="start" dominantBaseline="central" fontWeight="bold">垂直線 AH</text>
+      <text x="152" y="139" fontSize="12" fill="#0891b2" textAnchor="middle" dominantBaseline="central" fontWeight="bold">正射影 HB</text>
     </svg>
   );
 
   const LinePlaneAngleSvg = () => (
-    <svg viewBox="0 0 380 180" className="w-full max-w-xs mx-auto">
-      {/* Plane pi */}
+    <svg viewBox="24 12 328 152" className="w-full mx-auto">
+      {/* Plane CDEF */}
       <polygon points="50,150 260,150 330,75 120,75" fill="rgba(59,130,246,0.1)" stroke="#2563eb" strokeWidth="1.5" />
-      <text x="315" y="92" fontSize="14" fill="#2563eb" fontStyle="italic" fontWeight="bold">π</text>
+      <text x="42" y="156" fontSize="12.5" fill="#2563eb" textAnchor="end" fontWeight="bold">C</text>
+      <text x="266" y="156" fontSize="12.5" fill="#2563eb" textAnchor="start" fontWeight="bold">D</text>
+      <text x="336" y="75" fontSize="12.5" fill="#2563eb" textAnchor="start" dominantBaseline="central" fontWeight="bold">E</text>
+      <text x="114" y="72" fontSize="12.5" fill="#2563eb" textAnchor="end" fontWeight="bold">F</text>
 
       {/* Perpendicular AH */}
       <line x1="210" y1="35" x2="210" y2="115" stroke="#ef4444" strokeWidth="2" strokeDasharray="4 4" />
-      <polyline points="210,103 198,105 198,117" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+      {/* Right angle at H between HA and HB */}
+      <polyline points="210,102 197.1,103.6 197.1,116.6" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Projection BH on plane */}
       <line x1="210" y1="115" x2="90" y2="130" stroke="#0ea5e9" strokeWidth="3" />
@@ -243,8 +250,8 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <line x1="210" y1="35" x2="90" y2="130" stroke="#1e293b" strokeWidth="2.5" />
 
       {/* Angle theta arc at B: angle from BH to BA */}
-      <path d="M 125 125.6 A 35 35 0 0 0 117.4 108.3" fill="none" stroke="#dc2626" strokeWidth="2" />
-      <text x="134" y="116" fontSize="13" fill="#dc2626" fontWeight="bold">θ</text>
+      <path d="M 127.7 125.3 A 38 38 0 0 0 119.8 106.4" fill="none" stroke="#dc2626" strokeWidth="2" />
+      <text x="136" y="111" fontSize="13" fill="#dc2626" fontWeight="bold" textAnchor="middle" dominantBaseline="central">θ</text>
 
       {/* Points */}
       <circle cx="210" cy="35" r="4" fill="#ef4444" />
@@ -252,17 +259,17 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <circle cx="90" cy="130" r="4" fill="#1e293b" />
 
       {/* Labels */}
-      <text x="210" y="25" fontSize="13" fill="#ef4444" textAnchor="middle" fontWeight="bold">A</text>
+      <text x="210" y="24" fontSize="13" fill="#ef4444" textAnchor="middle" fontWeight="bold">A</text>
       <text x="222" y="120" fontSize="13" fill="#ef4444" fontWeight="bold">H</text>
-      <text x="75" y="135" fontSize="13" fill="#1e293b" fontWeight="bold">B</text>
-      <text x="140" y="70" fontSize="12" fill="#1e293b" textAnchor="middle" fontWeight="bold">斜線 AB</text>
-      <text x="235" y="75" fontSize="12" fill="#ef4444" fontWeight="bold">高 AH</text>
-      <text x="150" y="145" fontSize="12" fill="#0ea5e9" textAnchor="middle" fontWeight="bold">投影 BH</text>
+      <text x="84" y="134" fontSize="13" fill="#1e293b" textAnchor="end" fontWeight="bold">B</text>
+      <text x="138" y="65" fontSize="12" fill="#1e293b" textAnchor="middle" fontWeight="bold">斜線 AB</text>
+      <text x="222" y="62" fontSize="12" fill="#ef4444" textAnchor="start" dominantBaseline="central" fontWeight="bold">高 AH</text>
+      <text x="155" y="139" fontSize="12" fill="#0ea5e9" textAnchor="middle" dominantBaseline="central" fontWeight="bold">投影 BH</text>
     </svg>
   );
 
   const DihedralAngleSvg = () => (
-    <svg viewBox="0 0 380 190" className="w-full max-w-xs mx-auto">
+    <svg viewBox="14 20 364 162" className="w-full mx-auto">
       {/* Bottom plane beta */}
       <polygon points="60,110 320,110 260,175 20,175" fill="rgba(168,85,247,0.12)" stroke="#9333ea" strokeWidth="1.5" />
       <text x="35" y="165" fontSize="14" fill="#9333ea" fontStyle="italic" fontWeight="bold">β</text>
@@ -273,7 +280,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
 
       {/* Intersection line l */}
       <line x1="50" y1="110" x2="330" y2="110" stroke="#334155" strokeWidth="2.5" />
-      <text x="335" y="114" fontSize="12" fill="#334155" fontWeight="bold">交線 ℓ</text>
+      <text x="336" y="110" fontSize="12" fill="#334155" dominantBaseline="central" fontWeight="bold">交線 ℓ</text>
 
       {/* Ray OA on plane alpha (OA perpendicular to l) */}
       <line x1="190" y1="110" x2="225" y2="40" stroke="#2563eb" strokeWidth="2" />
@@ -281,13 +288,13 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <line x1="190" y1="110" x2="145" y2="165" stroke="#9333ea" strokeWidth="2" />
 
       {/* Right angle at O on plane alpha */}
-      <polyline points="202,110 208,98 196,98" fill="none" stroke="#2563eb" strokeWidth="1.5" />
+      <polyline points="203,110 208.8,98.4 195.8,98.4" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinejoin="round" />
       {/* Right angle at O on plane beta */}
-      <polyline points="202,110 193,122 181,122" fill="none" stroke="#9333ea" strokeWidth="1.5" />
+      <polyline points="203,110 194.8,120.1 181.8,120.1" fill="none" stroke="#9333ea" strokeWidth="1.5" strokeLinejoin="round" />
 
-      {/* Angle theta arc between OA and OB at O(190, 110) */}
-      <path d="M 200.5 89 A 23 23 0 0 1 171.2 123.5" fill="none" stroke="#dc2626" strokeWidth="2" />
-      <text x="175" y="98" fontSize="13" fill="#dc2626" fontWeight="bold">θ</text>
+      {/* Angle theta arc between OA and OB on the left of O */}
+      <path d="M 199.8 90.3 A 22 22 0 0 0 176.1 127" fill="none" stroke="#dc2626" strokeWidth="2" />
+      <text x="158" y="99" fontSize="13" fill="#dc2626" fontWeight="bold" textAnchor="middle" dominantBaseline="central">θ</text>
 
       {/* Points */}
       <circle cx="190" cy="110" r="3.5" fill="#334155" />
@@ -295,39 +302,42 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <circle cx="145" cy="165" r="3.5" fill="#9333ea" />
 
       {/* Labels */}
-      <text x="195" y="125" fontSize="13" fill="#334155" fontWeight="bold">O</text>
+      <text x="204" y="129" fontSize="13" fill="#334155" fontWeight="bold">O</text>
       <text x="235" y="42" fontSize="13" fill="#2563eb" fontWeight="bold">A</text>
-      <text x="135" y="172" fontSize="13" fill="#9333ea" fontWeight="bold">B</text>
-      <text x="235" y="80" fontSize="11" fill="#2563eb" fontWeight="bold">OA ⊥ ℓ</text>
-      <text x="130" y="140" fontSize="11" fill="#9333ea" fontWeight="bold">OB ⊥ ℓ</text>
+      <text x="135" y="172" fontSize="13" fill="#9333ea" textAnchor="end" fontWeight="bold">B</text>
+      <text x="225" y="76" fontSize="11.5" fill="#2563eb" fontWeight="bold">OA ⊥ ℓ</text>
+      <text x="148" y="144" fontSize="11.5" fill="#9333ea" textAnchor="end" fontWeight="bold">OB ⊥ ℓ</text>
     </svg>
   );
 
   const ThreePerpendicularSvg = () => (
-    <svg viewBox="0 0 380 190" className="w-full max-w-xs mx-auto">
-      {/* Plane pi */}
+    <svg viewBox="16 12 346 168" className="w-full mx-auto">
+      {/* Plane CDEF */}
       <polygon points="40,165 270,165 340,75 125,75" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" strokeWidth="1.5" />
-      <text x="325" y="92" fontSize="14" fill="#f43f5e" fontStyle="italic" fontWeight="bold">π</text>
+      <text x="32" y="171" fontSize="12.5" fill="#f43f5e" textAnchor="end" fontWeight="bold">C</text>
+      <text x="276" y="171" fontSize="12.5" fill="#f43f5e" textAnchor="start" fontWeight="bold">D</text>
+      <text x="346" y="75" fontSize="12.5" fill="#f43f5e" textAnchor="start" dominantBaseline="central" fontWeight="bold">E</text>
+      <text x="119" y="72" fontSize="12.5" fill="#f43f5e" textAnchor="end" fontWeight="bold">F</text>
 
-      {/* Line l on plane through B(100, 130) */}
-      <line x1="55" y1="95" x2="160" y2="165" stroke="#334155" strokeWidth="2" />
-      <text x="50" y="90" fontSize="12" fill="#334155" fontWeight="bold">直線 ℓ</text>
+      {/* Line l on plane passing exactly through B(100, 130) */}
+      <line x1="52" y1="98" x2="160" y2="170" stroke="#334155" strokeWidth="2" />
+      <text x="48" y="90" fontSize="12" fill="#334155" fontWeight="bold">直線 ℓ</text>
 
       {/* Perpendicular 1: AH perpendicular to pi */}
       <line x1="210" y1="35" x2="210" y2="115" stroke="#ef4444" strokeWidth="2" strokeDasharray="4 4" />
-      <polyline points="210,103 198,105 198,117" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+      <polyline points="210,102 197.1,103.8 197.1,116.8" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Projection HB on plane */}
       <line x1="210" y1="115" x2="100" y2="130" stroke="#0ea5e9" strokeWidth="2.5" />
 
       {/* Perpendicular 2: l perpendicular to HB at B */}
-      <polyline points="107,135 117,133.5 110,128.5" fill="none" stroke="#0ea5e9" strokeWidth="1.5" />
+      <polyline points="110.8,137.2 123.7,135.5 112.9,128.2" fill="none" stroke="#0ea5e9" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Slanted line AB in space */}
       <line x1="210" y1="35" x2="100" y2="130" stroke="#dc2626" strokeWidth="2.5" />
 
       {/* Perpendicular 3: l perpendicular to AB at B (highlighted conclusion) */}
-      <polyline points="108,122 118,120.5 110,113" fill="none" stroke="#dc2626" strokeWidth="1.5" />
+      <polyline points="115,140 128.6,128.2 113.6,118.2" fill="none" stroke="#dc2626" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Points */}
       <circle cx="210" cy="35" r="4" fill="#ef4444" />
@@ -336,16 +346,16 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
 
       {/* Labels */}
       <text x="210" y="25" fontSize="13" fill="#ef4444" textAnchor="middle" fontWeight="bold">A</text>
-      <text x="222" y="120" fontSize="13" fill="#ef4444" fontWeight="bold">H</text>
-      <text x="85" y="135" fontSize="13" fill="#334155" fontWeight="bold">B</text>
-      <text x="235" y="75" fontSize="11" fill="#ef4444" fontWeight="bold">① AH ⊥ π</text>
-      <text x="160" y="135" fontSize="11" fill="#0ea5e9" fontWeight="bold">② ℓ ⊥ HB</text>
-      <text x="125" y="75" fontSize="11" fill="#dc2626" fontWeight="bold">③ 得出 ℓ ⊥ AB</text>
+      <text x="221" y="119" fontSize="13" fill="#ef4444" fontWeight="bold">H</text>
+      <text x="86" y="135" fontSize="13" fill="#334155" textAnchor="end" fontWeight="bold">B</text>
+      <text x="223" y="64" fontSize="11.5" fill="#ef4444" fontWeight="bold">① AH ⊥ 平面 CDEF</text>
+      <text x="160" y="140" fontSize="11.5" fill="#0ea5e9" fontWeight="bold">② ℓ ⊥ HB</text>
+      <text x="132" y="52" fontSize="11.5" fill="#dc2626" textAnchor="end" fontWeight="bold">③ 得出 ℓ ⊥ AB</text>
     </svg>
   );
 
   const CuboidSvg = () => (
-    <svg viewBox="0 0 380 200" className="w-full max-w-xs mx-auto">
+    <svg viewBox="62 12 264 160" className="w-full mx-auto">
       {/* Hidden edges (dashed) */}
       <line x1="80" y1="145" x2="140" y2="105" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
       <line x1="140" y1="105" x2="280" y2="105" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -353,18 +363,18 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
 
       {/* Bottom diagonal AC (projection) - blue dashed */}
       <line x1="80" y1="145" x2="280" y2="105" stroke="#2563eb" strokeWidth="2" strokeDasharray="4 4" />
-      <text x="175" y="132" fontSize="12" fill="#2563eb" fontWeight="bold">10 cm</text>
+      <text x="184" y="137" fontSize="11.5" fill="#2563eb" textAnchor="middle" fontWeight="bold">10 cm</text>
 
       {/* Body diagonal AG - red solid */}
       <line x1="80" y1="145" x2="280" y2="35" stroke="#dc2626" strokeWidth="2.5" />
-      <text x="175" y="80" fontSize="12" fill="#dc2626" fontWeight="bold">AG</text>
+      <text x="176" y="84" fontSize="12" fill="#dc2626" textAnchor="middle" fontWeight="bold">AG</text>
 
       {/* Angle theta arc at A(80, 145) between AC and AG */}
-      <path d="M 115 138 A 36 36 0 0 0 111.5 127.7" fill="none" stroke="#dc2626" strokeWidth="2" />
-      <text x="123" y="132" fontSize="12" fill="#dc2626" fontWeight="bold">θ</text>
+      <path d="M 121.2 136.8 A 42 42 0 0 0 116.8 124.8" fill="none" stroke="#dc2626" strokeWidth="2" />
+      <text x="132" y="126" fontSize="12" fill="#dc2626" textAnchor="middle" dominantBaseline="central" fontWeight="bold">θ</text>
 
       {/* Right angle at C between AC and CG */}
-      <polyline points="280,95 270,97 270,107" fill="none" stroke="#2563eb" strokeWidth="1.5" />
+      <polyline points="280,93 268.2,95.4 268.2,107.4" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Solid edges */}
       {/* Front rectangle ABFE */}
@@ -375,129 +385,129 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <polygon points="80,75 220,75 280,35 140,35" fill="rgba(59,130,246,0.18)" stroke="#334155" strokeWidth="2" />
 
       {/* Vertex Labels */}
-      <text x="70" y="155" fontSize="13" fill="#334155" fontWeight="bold">A</text>
-      <text x="225" y="155" fontSize="13" fill="#334155" fontWeight="bold">B</text>
-      <text x="290" y="112" fontSize="13" fill="#334155" fontWeight="bold">C</text>
-      <text x="135" y="118" fontSize="13" fill="#94a3b8" fontWeight="bold">D</text>
-      <text x="70" y="70" fontSize="13" fill="#334155" fontWeight="bold">E</text>
-      <text x="225" y="70" fontSize="13" fill="#334155" fontWeight="bold">F</text>
-      <text x="288" y="32" fontSize="13" fill="#334155" fontWeight="bold">G</text>
-      <text x="135" y="28" fontSize="13" fill="#334155" fontWeight="bold">H</text>
+      <text x="72" y="155" fontSize="13" fill="#334155" textAnchor="end" fontWeight="bold">A</text>
+      <text x="224" y="156" fontSize="13" fill="#334155" fontWeight="bold">B</text>
+      <text x="288" y="112" fontSize="13" fill="#334155" fontWeight="bold">C</text>
+      <text x="132" y="101" fontSize="13" fill="#94a3b8" textAnchor="end" fontWeight="bold">D</text>
+      <text x="72" y="72" fontSize="13" fill="#334155" textAnchor="end" fontWeight="bold">E</text>
+      <text x="217" y="68" fontSize="13" fill="#334155" textAnchor="end" fontWeight="bold">F</text>
+      <text x="288" y="34" fontSize="13" fill="#334155" fontWeight="bold">G</text>
+      <text x="136" y="27" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">H</text>
 
       {/* Dimension Labels */}
       <text x="150" y="162" fontSize="12" fill="#475569" textAnchor="middle">8 cm</text>
-      <text x="258" y="135" fontSize="12" fill="#475569">6 cm</text>
-      <text x="288" y="75" fontSize="12" fill="#475569">5 cm</text>
+      <text x="259" y="138" fontSize="12" fill="#475569" textAnchor="middle" dominantBaseline="central">6 cm</text>
+      <text x="290" y="70" fontSize="12" fill="#475569" textAnchor="start" dominantBaseline="central">5 cm</text>
     </svg>
   );
 
   const PyramidSvg = () => (
-    <svg viewBox="0 0 380 200" className="w-full max-w-xs mx-auto">
+    <svg viewBox="56 10 230 172" className="w-full mx-auto">
       {/* Hidden base edges (dashed) */}
-      <line x1="80" y1="145" x2="135" y2="95" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
-      <line x1="135" y1="95" x2="255" y2="95" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
+      <line x1="76" y1="145" x2="131" y2="95" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
+      <line x1="131" y1="95" x2="271" y2="95" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
       {/* Hidden edge SD */}
-      <line x1="167" y1="30" x2="135" y2="95" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
+      <line x1="173.5" y1="30" x2="131" y2="95" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
 
-      {/* Base Center O (167, 120) */}
+      {/* Base Center O (173.5, 120) */}
       {/* Height SO (dashed) */}
-      <line x1="167" y1="30" x2="167" y2="120" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 4" />
+      <line x1="173.5" y1="30" x2="173.5" y2="120" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 4" />
       {/* Segment OM (from center to midpoint M of AB) */}
-      <line x1="167" y1="120" x2="140" y2="145" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 4" />
+      <line x1="173.5" y1="120" x2="146" y2="145" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 4" />
       {/* Slant height SM (solid red) */}
-      <line x1="167" y1="30" x2="140" y2="145" stroke="#dc2626" strokeWidth="2.5" />
+      <line x1="173.5" y1="30" x2="146" y2="145" stroke="#dc2626" strokeWidth="2.5" />
 
       {/* Right angle at O in triangle SOM */}
-      <polyline points="167,112 161,114 161,122" fill="none" stroke="#0ea5e9" strokeWidth="1.5" />
+      <polyline points="173.5,108 164.6,116.1 164.6,128.1" fill="none" stroke="#0ea5e9" strokeWidth="1.5" strokeLinejoin="round" />
 
-      {/* Right angle at M on base between OM and AB */}
-      <polyline points="144,141 149,145 145,145" fill="none" stroke="#0ea5e9" strokeWidth="1.5" />
+      {/* Right angle at M on base between OM and MB */}
+      <polyline points="154.9,136.9 166.9,136.9 158,145" fill="none" stroke="#0ea5e9" strokeWidth="1.5" strokeLinejoin="round" />
 
-      {/* Angle theta arc at M(140, 145) between MO and MS */}
-      <path d="M 152 134 A 20 20 0 0 0 146.5 117.5" fill="none" stroke="#dc2626" strokeWidth="2" />
-      <text x="156" y="125" fontSize="12" fill="#dc2626" fontWeight="bold">θ</text>
+      {/* Angle theta arc at M(146, 145) between MO and MS */}
+      <path d="M 165.2 127.5 A 26 26 0 0 0 152 119.7" fill="none" stroke="#dc2626" strokeWidth="2" />
+      <text x="163" y="112" fontSize="12" fill="#dc2626" textAnchor="middle" dominantBaseline="central" fontWeight="bold">θ</text>
 
       {/* Visible base edges */}
-      <line x1="80" y1="145" x2="200" y2="145" stroke="#334155" strokeWidth="2" />
-      <line x1="200" y1="145" x2="255" y2="95" stroke="#334155" strokeWidth="2" />
+      <line x1="76" y1="145" x2="216" y2="145" stroke="#334155" strokeWidth="2" />
+      <line x1="216" y1="145" x2="271" y2="95" stroke="#334155" strokeWidth="2" />
 
       {/* Slant faces / edges */}
-      <line x1="167" y1="30" x2="80" y2="145" stroke="#334155" strokeWidth="2" />
-      <line x1="167" y1="30" x2="200" y2="145" stroke="#334155" strokeWidth="2" />
-      <line x1="167" y1="30" x2="255" y2="95" stroke="#334155" strokeWidth="2" />
+      <line x1="173.5" y1="30" x2="76" y2="145" stroke="#334155" strokeWidth="2" />
+      <line x1="173.5" y1="30" x2="216" y2="145" stroke="#334155" strokeWidth="2" />
+      <line x1="173.5" y1="30" x2="271" y2="95" stroke="#334155" strokeWidth="2" />
 
       {/* Points */}
-      <circle cx="167" cy="30" r="3.5" fill="#334155" />
-      <circle cx="167" cy="120" r="3" fill="#0ea5e9" />
-      <circle cx="140" cy="145" r="3.5" fill="#dc2626" />
+      <circle cx="173.5" cy="30" r="3.5" fill="#334155" />
+      <circle cx="173.5" cy="120" r="3" fill="#0ea5e9" />
+      <circle cx="146" cy="145" r="3.5" fill="#dc2626" />
 
       {/* Vertex Labels */}
-      <text x="167" y="22" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">S</text>
-      <text x="68" y="152" fontSize="13" fill="#334155" fontWeight="bold">A</text>
-      <text x="205" y="155" fontSize="13" fill="#334155" fontWeight="bold">B</text>
-      <text x="262" y="98" fontSize="13" fill="#334155" fontWeight="bold">C</text>
-      <text x="122" y="94" fontSize="13" fill="#94a3b8" fontWeight="bold">D</text>
-      <text x="175" y="122" fontSize="12" fill="#0ea5e9" fontWeight="bold">O</text>
-      <text x="135" y="160" fontSize="13" fill="#dc2626" fontWeight="bold">M</text>
+      <text x="173.5" y="21" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">S</text>
+      <text x="68" y="152" fontSize="13" fill="#334155" textAnchor="end" fontWeight="bold">A</text>
+      <text x="222" y="156" fontSize="13" fill="#334155" fontWeight="bold">B</text>
+      <text x="277" y="98" fontSize="13" fill="#334155" fontWeight="bold">C</text>
+      <text x="140" y="110" fontSize="12.5" fill="#94a3b8" fontWeight="bold">D</text>
+      <text x="180" y="123" fontSize="12" fill="#0ea5e9" fontWeight="bold">O</text>
+      <text x="142" y="159" fontSize="13" fill="#dc2626" textAnchor="end" fontWeight="bold">M</text>
 
       {/* Dimension labels */}
-      <text x="178" y="80" fontSize="12" fill="#0ea5e9">8 cm</text>
-      <text x="145" y="137" fontSize="11" fill="#0ea5e9">6 cm</text>
-      <text x="130" y="172" fontSize="12" fill="#475569">12 cm</text>
+      <text x="179" y="110" fontSize="11" fill="#0ea5e9" fontWeight="bold">8 cm</text>
+      <text x="173" y="138" fontSize="11" fill="#0ea5e9" fontWeight="bold">6 cm</text>
+      <text x="156" y="172" fontSize="12" fill="#475569" textAnchor="middle">12 cm</text>
     </svg>
   );
 
   const TetrahedronSvg = () => (
-    <svg viewBox="0 0 380 190" className="w-full max-w-xs mx-auto">
+    <svg viewBox="22 0 288 186" className="w-full mx-auto">
       {/* Hidden base edge AC (dashed) */}
-      <line x1="110" y1="120" x2="280" y2="105" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
+      <line x1="76" y1="132" x2="284" y2="108" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
 
       {/* SA vertical (perpendicular to plane ABC) */}
-      <line x1="110" y1="30" x2="110" y2="120" stroke="#ef4444" strokeWidth="2.5" />
+      <line x1="76" y1="22" x2="76" y2="132" stroke="#ef4444" strokeWidth="2.5" />
       {/* Right angle at A between SA and AB */}
-      <polyline points="110,108 120,110 120,122" fill="none" stroke="#ef4444" strokeWidth="1.5" />
+      <polyline points="76,118 89.3,122.3 89.3,136.3" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Base edge AB */}
-      <line x1="110" y1="120" x2="190" y2="145" stroke="#334155" strokeWidth="2" />
+      <line x1="76" y1="132" x2="168" y2="162" stroke="#334155" strokeWidth="2" />
       {/* Base edge BC */}
-      <line x1="190" y1="145" x2="280" y2="105" stroke="#334155" strokeWidth="2" />
+      <line x1="168" y1="162" x2="284" y2="108" stroke="#334155" strokeWidth="2" />
 
       {/* Right angle at B on base between AB and BC (AB perp BC) */}
-      <polyline points="181,142 188,135 197,138" fill="none" stroke="#0ea5e9" strokeWidth="1.5" />
+      <polyline points="155.6,158 167.4,152.5 179.8,156.5" fill="none" stroke="#0ea5e9" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Slanted edge SB (hypotenuse of SAB) - red */}
-      <line x1="110" y1="30" x2="190" y2="145" stroke="#dc2626" strokeWidth="2.5" />
+      <line x1="76" y1="22" x2="168" y2="162" stroke="#dc2626" strokeWidth="2.5" />
       {/* Slanted edge SC */}
-      <line x1="110" y1="30" x2="280" y2="105" stroke="#334155" strokeWidth="2" />
+      <line x1="76" y1="22" x2="284" y2="108" stroke="#334155" strokeWidth="2" />
 
-      {/* Right angle at B in space between SB and BC (3-perpendicular conclusion!) */}
-      <polyline points="183,135 190,128 197,136" fill="none" stroke="#dc2626" strokeWidth="1.5" />
+      {/* Right angle at B in space between SB and BC (3-perpendicular conclusion) */}
+      <polyline points="158.1,147 174.4,139.4 184.3,154.4" fill="none" stroke="#dc2626" strokeWidth="1.5" strokeLinejoin="round" />
 
       {/* Angle theta arc at B between BA and BS */}
-      <path d="M 166 137.5 A 25 25 0 0 1 172.5 120" fill="none" stroke="#dc2626" strokeWidth="2" />
-      <text x="156" y="125" fontSize="12" fill="#dc2626" fontWeight="bold">θ</text>
+      <path d="M 137.6 152.1 A 32 32 0 0 1 150.4 135.3" fill="none" stroke="#dc2626" strokeWidth="2" />
+      <text x="134" y="138" fontSize="13" fill="#dc2626" fontWeight="bold" textAnchor="middle" dominantBaseline="central">θ</text>
 
       {/* Points */}
-      <circle cx="110" cy="30" r="3.5" fill="#334155" />
-      <circle cx="110" cy="120" r="3.5" fill="#ef4444" />
-      <circle cx="190" cy="145" r="3.5" fill="#dc2626" />
-      <circle cx="280" cy="105" r="3.5" fill="#334155" />
+      <circle cx="76" cy="22" r="3.5" fill="#334155" />
+      <circle cx="76" cy="132" r="3.5" fill="#ef4444" />
+      <circle cx="168" cy="162" r="3.5" fill="#dc2626" />
+      <circle cx="284" cy="108" r="3.5" fill="#334155" />
 
-      {/* Labels */}
-      <text x="110" y="20" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">S</text>
-      <text x="95" y="125" fontSize="13" fill="#ef4444" fontWeight="bold">A</text>
-      <text x="195" y="160" fontSize="13" fill="#dc2626" fontWeight="bold">B</text>
-      <text x="290" y="110" fontSize="13" fill="#334155" fontWeight="bold">C</text>
+      {/* Vertex labels */}
+      <text x="76" y="12" fontSize="13" fill="#334155" textAnchor="middle" fontWeight="bold">S</text>
+      <text x="64" y="136" fontSize="13" fill="#ef4444" textAnchor="end" fontWeight="bold">A</text>
+      <text x="170" y="179" fontSize="13" fill="#dc2626" textAnchor="middle" fontWeight="bold">B</text>
+      <text x="294" y="112" fontSize="13" fill="#334155" textAnchor="start" fontWeight="bold">C</text>
 
-      {/* Dimension labels */}
-      <text x="80" y="75" fontSize="12" fill="#ef4444">12 cm</text>
-      <text x="145" y="142" fontSize="12" fill="#475569">5 cm</text>
-      <text x="160" y="85" fontSize="12" fill="#dc2626" fontWeight="bold">13 cm</text>
-      <text x="245" y="135" fontSize="12" fill="#475569">8 cm</text>
+      {/* Dimension labels (offset along edge normals, clear of lines) */}
+      <text x="65" y="77" fontSize="12" fill="#ef4444" textAnchor="end" dominantBaseline="central">12 cm</text>
+      <text x="117" y="162" fontSize="12" fill="#475569" textAnchor="middle" dominantBaseline="central">5 cm</text>
+      <text x="138" y="82" fontSize="12" fill="#dc2626" fontWeight="bold" textAnchor="start" dominantBaseline="central">13 cm</text>
+      <text x="234" y="150" fontSize="12" fill="#475569" textAnchor="middle" dominantBaseline="central">8 cm</text>
 
       {/* Tag */}
-      <text x="235" y="55" fontSize="11" fill="#dc2626" fontWeight="bold">由三垂線定理：</text>
-      <text x="235" y="70" fontSize="11" fill="#dc2626" fontWeight="bold">BC ⊥ SB</text>
+      <text x="210" y="42" fontSize="11.5" fill="#dc2626" fontWeight="bold">由三垂線定理：</text>
+      <text x="210" y="58" fontSize="11.5" fill="#dc2626" fontWeight="bold">BC ⊥ SB</text>
     </svg>
   );
 
@@ -664,7 +674,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
               <div>
                 <h3 className="font-bold text-cyan-900 mb-2 text-lg">點與線段的正射影</h3>
-                <p className="text-slate-700">點 A 在平面 π 上的正射影，是由 A 向 π 作垂線所得的垂足 H，即 <Latex math="AH\perp\pi" inline />。若 B 在 π 上，斜線段 AB 在 π 上的正射影就是 HB。</p>
+                <p className="text-slate-700">點 A 在平面 CDEF 上的正射影，是由 A 向平面 CDEF 作垂線所得的垂足 H，即 <Latex math="AH\perp\text{平面 }CDEF" inline />。若 B 在平面 CDEF 上，斜線段 AB 在平面 CDEF 上的正射影就是 HB。</p>
                 <p className="text-slate-700 mt-2">因此 <Latex math="\triangle AHB" inline /> 是直角三角形，斜線 AB、垂直高度 AH 和投影 HB 滿足：</p>
                 <div className="bg-white rounded-lg p-3 mt-2 border border-cyan-100">
                   <Latex math="AB^2=AH^2+HB^2" block />
@@ -679,8 +689,8 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
           <div className="bg-white rounded-lg p-4 border border-slate-200">
             <h3 className="font-bold text-slate-800 mb-2">快速判斷</h3>
             <ul className="list-disc pl-5 space-y-1 text-slate-700">
-              <li><Latex math="AB\perp\pi" inline />：AB 的正射影縮成一點。</li>
-              <li><Latex math="AB\parallel\pi" inline />：AB 的正射影與 AB 平行且等長。</li>
+              <li><Latex math="AB\perp\text{平面 }CDEF" inline />：AB 的正射影縮成一點。</li>
+              <li><Latex math="AB\parallel\text{平面 }CDEF" inline />：AB 的正射影與 AB 平行且等長。</li>
               <li>求立體圖形中的投影時，先找垂足；位於平面上的端點投影仍是它本身。</li>
             </ul>
           </div>
@@ -693,8 +703,8 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
               <div>
                 <h3 className="font-bold text-blue-900 mb-2 text-lg">定義與公式</h3>
-                <p className="text-slate-700">若斜線 AB 與平面 π 相交於 B，而 A 向 π 的垂足是 H，則 AB 在 π 上的正射影是 BH。AB 與 π 的夾角 θ，就是斜線 AB 與其正射影 BH 的較小夾角 <Latex math="\angle ABH" inline />。</p>
-                <p className="text-sm text-slate-600 mt-2">若 <Latex math="AB\perp\pi" inline />，正射影縮成一點，線面角直接是 <Latex math="90^\circ" inline />；此時不能使用分母含投影長 BH 的 tan 公式。</p>
+                <p className="text-slate-700">若斜線 AB 與平面 CDEF 相交於 B，而 A 向平面 CDEF 的垂足是 H，則 AB 在平面 CDEF 上的正射影是 BH。AB 與平面 CDEF 的夾角 θ，就是斜線 AB 與其正射影 BH 的較小夾角 <Latex math="\angle ABH" inline />。</p>
+                <p className="text-sm text-slate-600 mt-2">若 <Latex math="AB\perp\text{平面 }CDEF" inline />，正射影縮成一點，線面角直接是 <Latex math="90^\circ" inline />；此時不能使用分母含投影長 BH 的 tan 公式。</p>
                 <div className="bg-white rounded-lg p-3 mt-3 border border-blue-100 space-y-1">
                   <Latex math="\sin\theta=\frac{AH}{AB},\qquad \cos\theta=\frac{BH}{AB},\qquad \tan\theta=\frac{AH}{BH}" block />
                   <p className="text-sm text-slate-600">θ 是線面角；<Latex math="AH" inline /> 是垂直高度，<Latex math="BH" inline /> 是投影長，<Latex math="AB" inline /> 是斜線長。</p>
@@ -751,10 +761,10 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
               <div>
                 <h3 className="font-bold text-rose-900 mb-2 text-lg">定理</h3>
-                <p className="text-slate-700">設 <Latex math="AH\perp\pi" inline />，H 是 A 在平面 π 上的垂足；B 在 π 上，所以斜線 AB 在 π 上的正射影是 HB。若平面 π 內的直線 ℓ 通過 B，並且 <Latex math="\ell\perp HB" inline />，則 <Latex math="\ell\perp AB" inline />。</p>
+                <p className="text-slate-700">設 <Latex math="AH\perp\text{平面 }CDEF" inline />，H 是 A 在平面 CDEF 上的垂足；B 在平面 CDEF 上，所以斜線 AB 在平面 CDEF 上的正射影是 HB。若平面 CDEF 內的直線 ℓ 通過 B，並且 <Latex math="\ell\perp HB" inline />，則 <Latex math="\ell\perp AB" inline />。</p>
                 <div className="bg-white rounded-lg p-3 mt-3 border border-rose-100">
-                  <Latex math="\ell\subset\pi,\quad \ell\cap HB=B,\quad \ell\perp HB\quad\Longrightarrow\quad \ell\perp AB" block />
-                  <p className="text-sm text-slate-600">反過來，若 ℓ 在 π 內、通過 B，且 <Latex math="\ell\perp AB" inline />，也可推出 <Latex math="\ell\perp HB" inline />。</p>
+                  <Latex math="\ell\subset\text{平面 }CDEF,\quad \ell\cap HB=B,\quad \ell\perp HB\quad\Longrightarrow\quad \ell\perp AB" block />
+                  <p className="text-sm text-slate-600">反過來，若 ℓ 在平面 CDEF 內、通過 B，且 <Latex math="\ell\perp AB" inline />，也可推出 <Latex math="\ell\perp HB" inline />。</p>
                 </div>
               </div>
               <div className="bg-white rounded-lg p-3 border border-rose-100 flex items-center justify-center">
@@ -765,7 +775,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
           <div className="bg-white rounded-lg p-4 border border-slate-200">
             <h3 className="font-bold text-slate-800 mb-2">套用前檢查</h3>
             <ul className="list-disc pl-5 space-y-1 text-slate-700">
-              <li>ℓ 必須在指定平面 π 內，並在斜線與平面的交點 B 通過。</li>
+              <li>ℓ 必須在指定平面 CDEF 內，並在斜線與平面的交點 B 通過。</li>
               <li>先找出斜線的正射影 HB，再證明 <Latex math="\ell\perp HB" inline />；不能只憑立體圖看起來垂直。</li>
               <li>結論是 <Latex math="\ell\perp AB" inline />，可用來建立直角三角形或證明空間兩線垂直。</li>
             </ul>

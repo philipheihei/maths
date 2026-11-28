@@ -928,9 +928,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
 
           <div className="bg-white rounded-lg p-4 border border-slate-200 text-sm text-slate-500">
             {/* 圖形 1: 正方形 */}
-            <div className="flex border-b border-slate-100 pb-4 mb-4">
+            <div className="flex border-b border-slate-100 pb-3 mb-3">
               <div className="w-1/2 flex flex-col items-center justify-center border-r border-slate-100">
-                <svg viewBox="0 0 160 160" className="w-32 h-32">
+                <svg viewBox="0 15 160 160" className="w-32 h-32 md:w-[9.6rem] md:h-[9.6rem]">
                   <rect x="30" y="30" width="100" height="100" fill="rgba(59,130,246,0.15)" stroke="#334155" strokeWidth="2" />
                   <polyline points="30,42 42,42 42,30" fill="none" stroke="#334155" strokeWidth="1.5" />
                   <polyline points="130,42 118,42 118,30" fill="none" stroke="#334155" strokeWidth="1.5" />
@@ -948,8 +948,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                 <div className="mt-2 text-center text-red-600 font-bold">正方形的面積 = 邊長 × 邊長</div>
               </div>
               <div className="w-1/2 flex flex-col items-center justify-center">
-                <span className="text-sm text-slate-500 mb-2">例如：</span>
-                <svg viewBox="0 0 160 160" className="w-32 h-32">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+                  <span className="text-sm text-slate-500 whitespace-nowrap">例題：</span>
+                  <svg viewBox="0 15 160 160" className="w-32 h-32 md:w-[9.6rem] md:h-[9.6rem]">
                   <rect x="30" y="30" width="100" height="100" fill="rgba(59,130,246,0.15)" stroke="#334155" strokeWidth="2" />
                   <polyline points="30,42 42,42 42,30" fill="none" stroke="#334155" strokeWidth="1.5" />
                   <polyline points="130,42 118,42 118,30" fill="none" stroke="#334155" strokeWidth="1.5" />
@@ -957,7 +958,8 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                   <polyline points="130,118 118,118 118,130" fill="none" stroke="#334155" strokeWidth="1.5" />
                   <text x="80" y="142" fontSize="13" fill="#475569" textAnchor="middle">5 cm</text>
                   <text x="132" y="85" fontSize="13" fill="#475569" textAnchor="start">5 cm</text>
-                </svg>
+                  </svg>
+                </div>
                 <div className="mt-2 text-center">
                   <div className="inline-grid grid-cols-[auto_auto] gap-x-1 text-left font-sans leading-5">
                     <span>正方形的面積</span>
@@ -970,9 +972,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
             </div>
 
             {/* 圖形 2: 長方形 */}
-            <div className="flex border-b border-slate-100 pb-4 mb-4">
+            <div className="flex border-b border-slate-100 pb-3 mb-3">
               <div className="w-1/2 flex flex-col items-center justify-center border-r border-slate-100">
-                <svg viewBox="0 0 200 120" className="w-40 h-24">
+                <svg viewBox="0 0 200 120" className="w-40 h-24 md:w-[12rem] md:h-[7.2rem]">
                   <rect x="20" y="30" width="160" height="60" fill="rgba(245,158,11,0.2)" stroke="#334155" strokeWidth="2" />
                   <polyline points="20,42 32,42 32,30" fill="none" stroke="#334155" strokeWidth="1.5" />
                   <polyline points="180,42 168,42 168,30" fill="none" stroke="#334155" strokeWidth="1.5" />
@@ -992,8 +994,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                 <div className="mt-2 text-center text-purple-700 font-bold">長方形的面積 = 長 × 闊</div>
               </div>
               <div className="w-1/2 flex flex-col items-center justify-center">
-                <span className="text-sm text-slate-500 mb-2">例如：</span>
-                <svg viewBox="0 0 200 135" className="w-40 h-24">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+                  <span className="text-sm text-slate-500 whitespace-nowrap">例題：</span>
+                  <svg viewBox="0 0 200 135" className="w-40 h-24 md:w-[12rem] md:h-[7.2rem]">
                   <rect x="50" y="20" width="60" height="90" fill="rgba(245,158,11,0.2)" stroke="#334155" strokeWidth="2" />
                   <polyline points="50,32 62,32 62,20" fill="none" stroke="#334155" strokeWidth="1.5" />
                   <polyline points="110,32 98,32 98,20" fill="none" stroke="#334155" strokeWidth="1.5" />
@@ -1002,7 +1005,8 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                   
                   <text x="80" y="121" fontSize="13" fill="#475569" textAnchor="middle">6 cm</text>
                   <text x="45" y="70" fontSize="13" fill="#475569" textAnchor="end">9 cm</text>
-                </svg>
+                  </svg>
+                </div>
                 <div className="mt-2 text-center">
                   <div className="inline-grid grid-cols-[auto_auto] gap-x-1 text-left font-sans leading-5">
                     <span>長方形的面積</span>
@@ -1015,9 +1019,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
             </div>
 
             {/* 圖形 3: 平行四邊形 */}
-            <div className="flex border-b border-slate-100 pb-4 mb-4">
+            <div className="flex border-b border-slate-100 pb-3 mb-3">
               <div className="w-1/2 flex flex-col items-center justify-center border-r border-slate-100">
-                <svg viewBox="0 0 240 120" className="w-48 h-24">
+                <svg viewBox="0 10 240 120" className="w-48 h-24 md:w-[14.4rem] md:h-[7.2rem]">
                   <polygon points="60,20 200,20 160,80 20,80" fill="rgba(236,72,153,0.15)" stroke="#334155" strokeWidth="2" />
                   
                   <line x1="60" y1="20" x2="60" y2="80" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5,5" />
@@ -1049,8 +1053,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                 <div className="mt-2 text-center text-pink-700 font-bold">平行四邊形的面積 = 底 × 高</div>
               </div>
               <div className="w-1/2 flex flex-col items-center justify-center">
-                <span className="text-sm text-slate-500 mb-2">例如：</span>
-                <svg viewBox="0 0 240 120" className="w-48 h-24">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+                  <span className="text-sm text-slate-500 whitespace-nowrap">例題：</span>
+                  <svg viewBox="0 15 240 120" className="w-48 h-24 md:w-[14.4rem] md:h-[7.2rem]">
                   <polygon points="90,30 200,30 150,80 40,80" fill="rgba(236,72,153,0.15)" stroke="#334155" strokeWidth="2" />
                   
                   {/* Extension line for height */}
@@ -1065,7 +1070,8 @@ export const AreaVolumeNotes = ({ activeSub }) => {
 
                   <text x="95" y="110" fontSize="13" fill="#475569" textAnchor="middle">30 cm</text>
                   <text x="206" y="55" fontSize="13" fill="#db2777" textAnchor="start">8 cm</text>
-                </svg>
+                  </svg>
+                </div>
                 <div className="mt-2 text-center">
                   <div className="inline-grid grid-cols-[auto_auto] gap-x-1 text-left font-sans leading-5">
                     <span>平行四邊形的面積</span>
@@ -1078,9 +1084,9 @@ export const AreaVolumeNotes = ({ activeSub }) => {
             </div>
 
             {/* 圖形 4: 三角形 */}
-            <div className="flex border-b border-slate-100 pb-4 mb-4">
+            <div className="flex border-b border-slate-100 pb-3 mb-3">
               <div className="w-1/2 flex flex-col items-center justify-center border-r border-slate-100">
-                <svg viewBox="0 0 200 120" className="w-40 h-24">
+                <svg viewBox="0 0 200 120" className="w-40 h-24 md:w-[12rem] md:h-[7.2rem]">
                   <polygon points="100,20 160,80 40,80" fill="rgba(250,204,21,0.2)" stroke="#334155" strokeWidth="2" />
                   
                   <line x1="100" y1="20" x2="100" y2="80" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5,5" />
@@ -1094,21 +1100,23 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                   <text x="100" y="110" fontSize="13" fill="#475569" textAnchor="middle">底</text>
                   <text x="105" y="55" fontSize="13" fill="#ca8a04" textAnchor="start">高</text>
                 </svg>
-                <div className="mt-2 text-center text-yellow-700 font-bold">三角形的面積 = <Latex math="\frac{1}{2}" /> × 底 × 高</div>
+                <div className="mt-2 text-center text-yellow-700 font-bold">三角形的面積 = 底 × 高 ÷ 2</div>
               </div>
               <div className="w-1/2 flex flex-col items-center justify-center">
-                <span className="text-sm text-slate-500 mb-2">例如：</span>
-                <svg viewBox="0 0 200 120" className="w-40 h-24">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+                  <span className="text-sm text-slate-500 whitespace-nowrap">例題：</span>
+                  <svg viewBox="0 0 200 120" className="w-40 h-24 md:w-[12rem] md:h-[7.2rem]">
                   <polygon points="50,20 150,80 50,80" fill="rgba(250,204,21,0.2)" stroke="#334155" strokeWidth="2" />
                   <polyline points="50,68 62,68 62,80" fill="none" stroke="#334155" strokeWidth="1.5" />
                   
                   <text x="100" y="95" fontSize="13" fill="#475569" textAnchor="middle">12 m</text>
                   <text x="45" y="55" fontSize="13" fill="#475569" textAnchor="end">7 m</text>
-                </svg>
+                  </svg>
+                </div>
                 <div className="mt-2 text-center">
                   <div className="inline-grid grid-cols-[auto_auto] gap-x-1 text-left font-sans leading-5">
                     <span>三角形的面積</span>
-                    <span>= <Latex math="\frac{1}{2}" /> × 12 × 7 (m²)</span>
+                    <span>= 12 × 7 ÷ 2 (m²)</span>
                     <span></span>
                     <span>= <span className="underline">42 m²</span></span>
                   </div>
@@ -1119,7 +1127,7 @@ export const AreaVolumeNotes = ({ activeSub }) => {
             {/* 圖形 5: 梯形 */}
             <div className="flex pb-2">
               <div className="w-1/2 flex flex-col items-center justify-center border-r border-slate-100">
-                <svg viewBox="0 0 200 120" className="w-40 h-24">
+                <svg viewBox="0 0 200 120" className="w-40 h-24 md:w-[12rem] md:h-[7.2rem]">
                   <polygon points="70,20 130,20 160,80 40,80" fill="rgba(56,189,248,0.2)" stroke="#334155" strokeWidth="2" />
                   
                   <line x1="70" y1="20" x2="70" y2="80" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5,5" />
@@ -1138,11 +1146,12 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                   <text x="100" y="15" fontSize="13" fill="#475569" textAnchor="middle">上底</text>
                   <text x="75" y="55" fontSize="13" fill="#0284c7" textAnchor="start">高</text>
                 </svg>
-                <div className="mt-2 text-center text-sky-700 font-bold">梯形的面積 = <Latex math="\frac{1}{2}" /> × (上底 + 下底) × 高</div>
+                <div className="mt-2 text-center text-sky-700 font-bold">梯形的面積 = (上底 + 下底) × 高 ÷ 2</div>
               </div>
               <div className="w-1/2 flex flex-col items-center justify-center">
-                <span className="text-sm text-slate-500 mb-2">例如：</span>
-                <svg viewBox="0 0 200 120" className="w-40 h-24">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+                  <span className="text-sm text-slate-500 whitespace-nowrap">例題：</span>
+                  <svg viewBox="0 0 200 120" className="w-40 h-24 md:w-[12rem] md:h-[7.2rem]">
                   <polygon points="70,30 150,30 160,80 40,80" fill="rgba(56,189,248,0.2)" stroke="#334155" strokeWidth="2" />
                   
                   <line x1="70" y1="30" x2="70" y2="80" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5,5" />
@@ -1151,11 +1160,12 @@ export const AreaVolumeNotes = ({ activeSub }) => {
                   <text x="100" y="95" fontSize="13" fill="#475569" textAnchor="middle">8 mm</text>
                   <text x="110" y="22" fontSize="13" fill="#475569" textAnchor="middle">5 mm</text>
                   <text x="75" y="60" fontSize="13" fill="#0284c7" textAnchor="start">4 mm</text>
-                </svg>
+                  </svg>
+                </div>
                 <div className="mt-2 text-center">
                   <div className="inline-grid grid-cols-[auto_auto] gap-x-1 text-left font-sans leading-5">
                     <span>梯形面積</span>
-                    <span>= <Latex math="\frac{1}{2}" />(5 + 8) × 4 (mm²)</span>
+                    <span>= (5 + 8) × 4 ÷ 2 (mm²)</span>
                     <span></span>
                     <span>= <span className="underline">26 mm²</span></span>
                   </div>

@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { Latex, CollapsibleSection } from './shared';
 import { CoordinateGeometryFormulaTable } from '../components/CoordinateGeometryFormulaTable';
 
@@ -355,39 +355,41 @@ export const PercentageF3Notes = ({ activeSub }) => {
             <span className="text-red-500 font-bold text-lg">衰減：−</span>
           </div>
 
-          <div className="bg-white rounded-lg p-4 border border-green-200">
-            <h3 className="font-bold text-green-800 mb-2">📈 增長例子</h3>
-            <p className="text-slate-700 mb-3">e.g. $100，每個月<span className="bg-yellow-200 px-1 rounded">增長</span> <Latex math="5\%" />，增長<span className="bg-yellow-200 px-1 rounded">4個月</span></p>
-            <div className="bg-slate-50 p-3 rounded">
-              <p className="text-sm text-slate-600">列式：</p>
-              <Latex
-                math="\begin{aligned} \text{價值} &= \$100 \times (1 + 5\%)^{4} \leftarrow \text{連續增長的期數} \\ &= \$121.55 \end{aligned}"
-                block
-                left
-              />
+          <div className="grid gap-4 md:grid-cols-[1.25fr_1fr]">
+            <div className="min-w-0 bg-white rounded-lg p-4 border border-green-200">
+              <h3 className="font-bold text-green-800 mb-2">📈 增長例子</h3>
+              <p className="text-slate-700 mb-3">e.g. $100，每個月<span className="bg-yellow-200 px-1 rounded">增長</span> <Latex math="5\%" />，增長<span className="bg-yellow-200 px-1 rounded">4個月</span></p>
+              <div className="bg-slate-50 p-3 rounded">
+                <p className="text-sm text-slate-600">列式：</p>
+                <Latex
+                  math="\begin{aligned} \text{價值} &= \$100 \times (1 + 5\%)^{4} \leftarrow {\scriptsize\text{連續增長的期數}} \\ &= \$121.55 \end{aligned}"
+                  block
+                  left
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="bg-white rounded-lg p-4 border border-red-200">
-            <h3 className="font-bold text-red-800 mb-2">📉 衰減例子</h3>
-            <p className="text-slate-700 mb-3">e.g. $8720，每年<span className="bg-yellow-200 px-1 rounded">折舊 (衰減)</span> <Latex math="10\%" />，<span className="bg-yellow-200 px-1 rounded">8年後</span>的價值是？</p>
-            <div className="bg-slate-50 p-3 rounded">
-              <p className="text-sm text-slate-600">列式：</p>
-              <Latex
-                math="\begin{aligned} \text{價值} &= \$8720 \times (1 − 10\%)^{8} \\ &= \$3754 \end{aligned}"
-                block
-                left
-              />
-              <p className="text-green-700 text-sm ml-8">(準確至最接近的元)</p>
+            <div className="min-w-0 bg-white rounded-lg p-4 border border-red-200">
+              <h3 className="font-bold text-red-800 mb-2">📉 衰減例子</h3>
+              <p className="text-slate-700 mb-3">e.g. $8720，每年<span className="bg-yellow-200 px-1 rounded">折舊 (衰減)</span> <Latex math="10\%" />，<span className="bg-yellow-200 px-1 rounded">8年後</span>的價值是？</p>
+              <div className="bg-slate-50 p-3 rounded">
+                <p className="text-sm text-slate-600">列式：</p>
+                <Latex
+                  math="\begin{aligned} \text{價值} &= \$8720 \times (1 − 10\%)^{8} \\ &= \$3754 \end{aligned}"
+                  block
+                  left
+                />
+                <p className="text-green-700 text-sm ml-8">(準確至最接近的元)</p>
+              </div>
             </div>
           </div>
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection id="simple-interest" title="利息：關注 年利率、本金、年期" num={3} color="amber" activeSub={activeSub} sectionRef={s3}>
+      <CollapsibleSection id="simple-interest" title="單利息/複利息：關注 年利率、本金、年期" num={3} color="amber" activeSub={activeSub} sectionRef={s3}>
         <div className="space-y-4">
-          <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-            <h3 className="font-bold text-amber-800 mb-2">3.1 單利息 (Simple Interest)</h3>
+          <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-200">
+            <h3 className="font-bold text-emerald-800 mb-2">3.1 單利息 (Simple Interest)</h3>
             <p className="text-slate-700 mb-4 font-bold">每年分開計算，不會疊加</p>
             
             <div className="bg-white rounded-lg p-4 border-2 border-cyan-300">
@@ -407,16 +409,28 @@ export const PercentageF3Notes = ({ activeSub }) => {
               </div>
             </div>
 
-            <div className="border-t border-amber-300 pt-5 mt-5">
-              <h3 className="font-bold text-amber-800 mb-2">3.2 複利息 (Compound Interest)</h3>
+            <div className="mt-4 bg-white border border-emerald-200 rounded-lg p-3">
+              <p className="text-emerald-800 font-bold mb-2">題目：</p>
+              <p className="text-sm text-emerald-800 mb-2">
+                存款 <Latex math="\$10{,}000" />，年利率 <Latex math="6\%" />，年期 <Latex math="3" /> 年，單利計算。求本利和及利息。
+              </p>
+              <p className="text-emerald-800 font-bold mb-2">答案：</p>
+              <div className="text-sm text-emerald-900 space-y-1">
+                <p>本利和：<Latex math="10{,}000 + 10{,}000 \times 6\% \times 3 = \$11{,}800" /></p>
+                <p>利息：<Latex math="10{,}000 \times 6\% \times 3 = \$1{,}800" /></p>
+              </div>
+            </div>
+          </div>
 
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+          <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+            <h3 className="font-bold text-blue-800 mb-2">3.2 複利息 (Compound Interest)</h3>
+            <div className="bg-white border border-blue-200 rounded-lg p-4 mb-4">
                 <h4 className="font-bold text-blue-700 mb-3">複利息公式</h4>
                 <div className="bg-white rounded-lg p-4 text-center">
                   <Latex math="\text{本金} \times \left(1 + \frac{\text{年利率}}{\text{結算頻率}}\right)^{\text{期數}}" block />
                 </div>
 
-                <div className="mt-4 bg-blue-50 border border-blue-300 rounded-lg p-3">
+                <div className="mt-4 bg-white border border-blue-200 rounded-lg p-3">
                   <p className="text-blue-800 font-bold mb-2">題目：</p>
                   <p className="text-sm text-blue-800 mb-2">
                     存款 <Latex math="\$10{,}000" />，年利率 <Latex math="6\%" />，年期 <Latex math="3" /> 年，複利計算，半年一結。
@@ -425,6 +439,9 @@ export const PercentageF3Notes = ({ activeSub }) => {
                     <p>(a) 求本利和。</p>
                     <p>(b) 求利息。</p>
                   </div>
+                  <p className="text-sm text-blue-900 mb-2">
+                    代入公式：<Latex math="10{,}000 \times \left(1+\dfrac{6\%}{2}\right)^6" />
+                  </p>
                   <p className="text-blue-800 font-bold mb-2">答案：</p>
                   <div className="text-sm text-blue-900 my-2 space-y-2">
                     <div><span className="font-bold">(a) 本利和：</span><Latex math="\text{本金} \times \left(1 + \frac{6\%}{2}\right)^{6} = 10{,}000 \times (1.03)^{6} = \text{\$11,941（約至最接近的整數）}" /></div>
@@ -495,7 +512,6 @@ export const PercentageF3Notes = ({ activeSub }) => {
               </div>
             </div>
           </div>
-        </div>
       </CollapsibleSection>
     </>
   );
@@ -2519,7 +2535,7 @@ export const ProbabilityF3Notes = ({ activeSub }) => {
                   <li><span className="text-red-500 font-bold">1</span> 是一定<span className="underline">會</span>發生 <span className="text-slate-500">(e.g. 太陽從東邊升起)</span></li>
                 </ul>
                 <div className="bg-red-50 border-l-4 border-red-400 text-red-800 p-2 mt-3 text-sm flex items-center justify-center font-bold">
-                  按：如果計到概率是負數 / 大於 1，則必定錯誤
+                  按：如果計算到概率是負數 / 大於 1，則必定錯誤
                 </div>
               </div>
             </div>
@@ -2653,7 +2669,7 @@ export const CentralTendencyNotes = ({ activeSub }) => {
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection id="table-format" title="以表格形式呈現" num={2} color="green" activeSub={activeSub} sectionRef={s2}>
+      <CollapsibleSection id="table-format" title="頻數分佈表形式" num={2} color="green" activeSub={activeSub} sectionRef={s2}>
         <div className="space-y-4">
           <div className="bg-green-50 rounded-lg p-4 border border-green-200">
             <h3 className="font-bold text-slate-800 mb-2">亦可以以表格形式呈現</h3>

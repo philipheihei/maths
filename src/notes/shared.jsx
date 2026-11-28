@@ -23,7 +23,7 @@ export const Latex = ({ math, block = false, left = false, compact = false }) =>
         }
       } catch (e) { containerRef.current.textContent = math; }
     }
-  }, [math, block, isLoaded]);
+  }, [math, block, left, isLoaded]);
   return <span ref={containerRef} className={block ? `block ${left ? 'text-left' : 'text-center'}${compact ? '' : ' my-2'}` : "inline-block"} />;
 };
 
