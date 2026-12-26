@@ -2868,7 +2868,7 @@ export const Statistics2F2Notes = ({ activeSub }) => {
                 <p className="text-slate-700 leading-relaxed text-sm">
                   頻數多邊形是一種適合用來表達連續數據的頻數分佈的統計圖。<br/>
                   <span className="text-indigo-600 mt-1 block">
-                    (將直方圖各長方形的頂部中點相連而成，並將兩端連接橫軸。)
+                    (將直方圖各長方形的頂部中點相連而成，並將兩端連接x軸。)
                   </span>
                 </p>
               </div>

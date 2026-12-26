@@ -812,14 +812,14 @@ const NL_Max_3_5 = () => (
       <line x1="380" y1="65" x2="380" y2="140" stroke="#3b82f6" strokeWidth="4" />
       
       {/* Arrow pointing to Max integer = 3 */}
-      <path d="M 340 100 Q 300 80 260 110" fill="none" stroke="#10b981" strokeWidth="3" markerEnd="url(#arrow-max)"/>
-      <circle cx="340" cy="140" r="6" fill="#10b981" />
-      <text x="250" y="125" fontSize="16" fill="#047857" fontWeight="bold">最大整數</text>
       <defs>
         <marker id="arrow-max" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
         </marker>
       </defs>
+      <circle cx="340" cy="140" r="6" fill="#10b981" />
+      <path d="M 243 97 Q 300 94 334 132" fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrow-max)" />
+      <text x="235" y="102" fontSize="16" fill="#047857" fontWeight="bold" textAnchor="end">最大整數</text>
     </g>
   </svg>
 );
@@ -849,14 +849,14 @@ const NL_Min_2 = () => (
       <line x1="260" y1="65" x2="260" y2="140" stroke="#ef4444" strokeWidth="4" />
       
       {/* Arrow pointing to Min integer = 3 */}
-      <path d="M 340 100 Q 380 80 420 110" fill="none" stroke="#10b981" strokeWidth="3" markerEnd="url(#arrow-min)"/>
-      <circle cx="340" cy="140" r="6" fill="#10b981" />
-      <text x="430" y="125" fontSize="16" fill="#047857" fontWeight="bold">最小整數</text>
       <defs>
         <marker id="arrow-min" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
         </marker>
       </defs>
+      <circle cx="340" cy="140" r="6" fill="#10b981" />
+      <path d="M 437 97 Q 380 94 346 132" fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrow-min)" />
+      <text x="445" y="102" fontSize="16" fill="#047857" fontWeight="bold" textAnchor="start">最小整數</text>
     </g>
   </svg>
 );

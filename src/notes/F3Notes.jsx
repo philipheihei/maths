@@ -654,7 +654,7 @@ export const TrigonometricIdentitiesNotes = ({ activeSub }) => {
               <p className="text-slate-700 mb-2">3. 已知三邊邊長，求 <span className="text-green-600 font-bold"><Latex math="\frac{\tan\theta}{\cos\theta}" inline /></span></p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                   <div className="text-blue-600">
-                    <Latex math="\begin{aligned} \tan\theta &= \frac{3}{\sqrt{40}} \\[-3px] \cos\theta &= \frac{\sqrt{40}}{7} \\[-3px] \therefore \frac{\tan\theta}{\cos\theta} &= \frac{3}{\sqrt{40}} \times \frac{7}{\sqrt{40}} \\[-3px] &= \frac{21}{40} \end{aligned}" block left />
+                    <Latex math="\begin{aligned} \tan\theta &= \frac{3}{\sqrt{40}} \\[4pt] \cos\theta &= \frac{\sqrt{40}}{7} \\[4pt] \therefore \frac{\tan\theta}{\cos\theta} &= \frac{3}{\sqrt{40}} \times \frac{7}{\sqrt{40}} \\[4pt] &= \frac{21}{40} \end{aligned}" block left />
                   </div>
                   <div className="flex items-center justify-center">
                     <svg width="100%" height="auto" viewBox="10 28 320 205" className="max-w-[280px] mx-auto block">
@@ -721,9 +721,8 @@ export const TrigonometricIdentitiesNotes = ({ activeSub }) => {
           </div>
           <div className="bg-green-50 rounded-lg p-4 border border-green-200">
             <p className="text-green-700 font-bold mb-2">易：按計算機能找到，可專心記其他特殊三角比</p>
-            <div className="text-blue-600 space-y-1 text-sm">
-              <p><Latex math="\tan 60^\circ = 1.732050808" /></p>
-              <p><Latex math="\sqrt{3} = 1.732050808" /></p>
+            <div className="text-blue-600 text-sm">
+              <Latex math="\begin{aligned} \tan 60^\circ &= 1.732050808 \\ \sqrt{3} &= 1.732050808 \end{aligned}" block left />
             </div>
           </div>
         </div>
@@ -738,7 +737,7 @@ export const TrigonometricIdentitiesNotes = ({ activeSub }) => {
             </div>
             <div className="flex items-center gap-4 flex-wrap">
               <div className="text-blue-600 text-lg">
-                <Latex math="\begin{aligned} 2\sin\theta\phantom{\mathbin{-}\sqrt{3}} &= \sqrt{3} \\[-3px] \sin\theta\phantom{2\,\mathbin{-}\sqrt{3}} &= \frac{\sqrt{3}}{2} \\[-3px] \theta\phantom{2\,\sin\,\mathbin{-}\sqrt{3}} &= 60^\circ \end{aligned}" block left />
+                <Latex math="\begin{aligned} \phantom{\mathbin{-}\sqrt{3}\mkern8mu}2\sin\theta &= \sqrt{3} \\[4pt] \sin\theta &= \frac{\sqrt{3}}{2} \\[4pt] \theta &= 60^\circ \end{aligned}" block left />
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-green-600 text-2xl">←</span>
@@ -833,50 +832,75 @@ export const QuadrilateralNotes = ({ activeSub }) => {
     <svg width="200" height="140" viewBox="0 0 200 140">
       <defs>
         <g id="tick-mark-double-rhom">
-          <line x1="-3" y1="-5" x2="-3" y2="5" stroke="#0ea5e9" strokeWidth="2" />
-          <line x1="3" y1="-5" x2="3" y2="5" stroke="#0ea5e9" strokeWidth="2" />
+          <line x1="-3" y1="-6" x2="-3" y2="6" stroke="#0ea5e9" strokeWidth="2" />
+          <line x1="3" y1="-6" x2="3" y2="6" stroke="#0ea5e9" strokeWidth="2" />
         </g>
       </defs>
-      <path d="M20,70 L100,20 L180,70 L100,120 Z" fill="white" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M20,70 L100,20 L180,70 L100,120 Z" fill="white" stroke="none" />
       <g>
-        <g transform="translate(60, 45) rotate(-32)"><use href="#tick-mark-double-rhom" /></g>
-        <g transform="translate(140, 45) rotate(32)"><use href="#tick-mark-double-rhom" /></g>
-        <g transform="translate(140, 95) rotate(-32)"><use href="#tick-mark-double-rhom" /></g>
-        <g transform="translate(60, 95) rotate(32)"><use href="#tick-mark-double-rhom" /></g>
+        <g transform="translate(60, 45) rotate(-32.005)"><use href="#tick-mark-double-rhom" /></g>
+        <g transform="translate(140, 45) rotate(32.005)"><use href="#tick-mark-double-rhom" /></g>
+        <g transform="translate(140, 95) rotate(-32.005)"><use href="#tick-mark-double-rhom" /></g>
+        <g transform="translate(60, 95) rotate(32.005)"><use href="#tick-mark-double-rhom" /></g>
       </g>
+      <path d="M20,70 L100,20 L180,70 L100,120 Z" fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
     </svg>
   );
 
-  const RhombusAnglesSVG = () => (
-    <svg width="200" height="110" viewBox="0 0 200 110">
-      <g stroke="#0ea5e9" strokeWidth="1.5" fill="none" strokeLinecap="round">
-        <path d="M90,30 A15,15 0 0,0 100,20" /><path d="M100,20 A15,15 0 0,0 110,30" />
-        <path d="M90,80 A15,15 0 0,1 100,90" /><path d="M100,90 A15,15 0 0,1 110,80" />
-        <path d="M35,48 A15,15 0 0,1 45,55" /><path d="M45,55 A15,15 0 0,1 35,62" />
-        <path d="M165,48 A15,15 0 0,0 155,55" /><path d="M155,55 A15,15 0 0,0 165,62" />
-      </g>
-      <path d="M20,55 L100,5 L180,55 L100,105 Z" fill="white" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
-      <line x1="20" y1="55" x2="180" y2="55" stroke="#16a34a" strokeWidth="2" />
-      <line x1="100" y1="5" x2="100" y2="105" stroke="#16a34a" strokeWidth="2" />
-    </svg>
-  );
+  const RhombusAnglesSVG = () => {
+    const cx = 100, cy = 55, dx = 80, dy = 50;
+    const len = Math.hypot(dx, dy);
+    const ux = dx / len, uy = dy / len;
+    const arc = (x1, y1, r, x2, y2, sweep) =>
+      `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,${sweep} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+    const tx = cx, ty = cy - dy, bx = cx, by = cy + dy, lx = cx - dx, ly = cy, rx = cx + dx, ry = cy;
+
+    return (
+      <svg width="200" height="110" viewBox="0 0 200 110">
+        <path d="M20,55 L100,5 L180,55 L100,105 Z" fill="white" stroke="none" />
+        <g stroke="#0ea5e9" strokeWidth="1.5" fill="none">
+          <path d={arc(tx - ux * 15, ty + uy * 15, 15, tx, ty + 15, 0)} />
+          <path d={arc(tx, ty + 20, 20, tx + ux * 20, ty + uy * 20, 0)} />
+          <path d={arc(bx - ux * 15, by - uy * 15, 15, bx, by - 15, 1)} />
+          <path d={arc(bx, by - 20, 20, bx + ux * 20, by - uy * 20, 1)} />
+          {[18, 22].map((r) => (
+            <path key={`lu-${r}`} d={arc(lx + ux * r, ly - uy * r, r, lx + r, ly, 1)} />
+          ))}
+          {[27, 31].map((r) => (
+            <path key={`ll-${r}`} d={arc(lx + r, ly, r, lx + ux * r, ly + uy * r, 1)} />
+          ))}
+          {[18, 22].map((r) => (
+            <path key={`ru-${r}`} d={arc(rx - ux * r, ry - uy * r, r, rx - r, ry, 0)} />
+          ))}
+          {[27, 31].map((r) => (
+            <path key={`rl-${r}`} d={arc(rx - r, ry, r, rx - ux * r, ry + uy * r, 0)} />
+          ))}
+        </g>
+        <line x1="20" y1="55" x2="180" y2="55" stroke="#16a34a" strokeWidth="2" />
+        <line x1="100" y1="5" x2="100" y2="105" stroke="#16a34a" strokeWidth="2" />
+        <path d="M20,55 L100,5 L180,55 L100,105 Z" fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+      </svg>
+    );
+  };
 
   const RhombusPerpendicularSVG = () => (
     <svg width="200" height="110" viewBox="0 0 200 110">
-      <path d="M20,55 L100,5 L180,55 L100,105 Z" fill="white" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M20,55 L100,5 L180,55 L100,105 Z" fill="white" stroke="none" />
       <line x1="20" y1="55" x2="180" y2="55" stroke="#16a34a" strokeWidth="2" />
       <line x1="100" y1="5" x2="100" y2="105" stroke="#16a34a" strokeWidth="2" />
       <polyline points="100,40 115,40 115,55" stroke="#0ea5e9" strokeWidth="2" fill="none" />
+      <path d="M20,55 L100,5 L180,55 L100,105 Z" fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
     </svg>
   );
 
   const RectangleDefinitionSVG = () => (
     <svg width="200" height="140" viewBox="0 0 200 140">
-      <rect x="20" y="20" width="160" height="100" fill="white" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+      <rect x="20" y="20" width="160" height="100" fill="white" stroke="none" />
       <g stroke="#0ea5e9" strokeWidth="2" fill="none">
         <polyline points="20,40 40,40 40,20" /><polyline points="160,20 160,40 180,40" />
         <polyline points="180,100 160,100 160,120" /><polyline points="40,120 40,100 20,100" />
       </g>
+      <rect x="20" y="20" width="160" height="100" fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
     </svg>
   );
 
@@ -888,7 +912,7 @@ export const QuadrilateralNotes = ({ activeSub }) => {
           <line x1="3" y1="-5" x2="3" y2="5" stroke="#0ea5e9" strokeWidth="2" />
         </g>
       </defs>
-      <rect x="20" y="20" width="160" height="100" fill="white" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+      <rect x="20" y="20" width="160" height="100" fill="white" stroke="none" />
       <line x1="20" y1="20" x2="180" y2="120" stroke="#16a34a" strokeWidth="2" />
       <line x1="180" y1="20" x2="20" y2="120" stroke="#16a34a" strokeWidth="2" />
       <text x="5" y="10" fontFamily="Times New Roman, serif" fontSize="20" fontStyle="italic" fill="black" fontWeight="bold">A</text>
@@ -902,6 +926,7 @@ export const QuadrilateralNotes = ({ activeSub }) => {
         <g transform="translate(60, 95) rotate(-32)"><use href="#tick-mark-double-rect" /></g>
         <g transform="translate(140, 95) rotate(32)"><use href="#tick-mark-double-rect" /></g>
       </g>
+      <rect x="20" y="20" width="160" height="100" fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
     </svg>
   );
 
@@ -922,10 +947,11 @@ export const QuadrilateralNotes = ({ activeSub }) => {
   );
 
   const SquarePropertiesSVG = () => (
-    <svg className="w-[67.5%] h-auto" viewBox="0 0 400 400">
+    <svg width="200" height="200" viewBox="0 0 400 400" className="h-auto">
       <style>{`text { font-family: "Times New Roman", serif; font-size: 24px; fill: black; text-anchor: middle; dominant-baseline: middle; }
         .sq-shape { stroke: black; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
         .sq-arc { stroke: #0ea5e9; stroke-width: 2; fill: none; }`}</style>
+      <rect x="50" y="50" width="300" height="300" fill="white" stroke="none" />
       <g className="sq-arc">
         <path d="M 90 50 A 40 40 0 0 1 78.28 78.28" /><path d="M 72.63 72.63 A 32 32 0 0 1 50 82" />
         <path d="M 350 90 A 40 40 0 0 1 321.72 78.28" /><path d="M 327.37 72.63 A 32 32 0 0 1 318 50" />
@@ -944,6 +970,101 @@ export const QuadrilateralNotes = ({ activeSub }) => {
       </g>
     </svg>
   );
+
+  const ParallelogramTestSVG = ({ type }) => {
+    // 統一平行四邊形頂點：A(52,18) B(156,18) C(128,82) D(24,82)
+    const A = { x: 52, y: 18 };
+    const B = { x: 156, y: 18 };
+    const C = { x: 128, y: 82 };
+    const D = { x: 24, y: 82 };
+    const sideLen = Math.hypot(A.x - D.x, A.y - D.y);
+    const ux = (A.x - D.x) / sideLen;
+    const uy = (A.y - D.y) / sideLen;
+    const sideAngle = (Math.atan2(A.y - D.y, A.x - D.x) * 180) / Math.PI;
+    const acAngle = (Math.atan2(C.y - A.y, C.x - A.x) * 180) / Math.PI;
+    const bdAngle = (Math.atan2(D.y - B.y, D.x - B.x) * 180) / Math.PI;
+    const arc = (x1, y1, r, x2, y2, sweep) =>
+      `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,${sweep} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+    const outline = `M${D.x},${D.y} L${C.x},${C.y} L${B.x},${B.y} L${A.x},${A.y} Z`;
+
+    return (
+      <svg width="144" height="80" viewBox="0 0 180 100" className="shrink-0" aria-hidden="true">
+        <path d={outline} fill="white" stroke="none" />
+        {type === 'sides' && (
+          <>
+            <path d={outline} fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+            <g stroke="#0ea5e9" strokeWidth="2" strokeLinecap="round">
+              <line x1="104" y1="12" x2="104" y2="24" />
+              <line x1="76" y1="76" x2="76" y2="88" />
+              <g transform={`translate(38, 50) rotate(${sideAngle.toFixed(2)})`}>
+                <line x1="-2.5" y1="-6" x2="-2.5" y2="6" />
+                <line x1="2.5" y1="-6" x2="2.5" y2="6" />
+              </g>
+              <g transform={`translate(142, 50) rotate(${sideAngle.toFixed(2)})`}>
+                <line x1="-2.5" y1="-6" x2="-2.5" y2="6" />
+                <line x1="2.5" y1="-6" x2="2.5" y2="6" />
+              </g>
+            </g>
+          </>
+        )}
+        {type === 'angles' && (
+          <>
+            <g stroke="#0ea5e9" strokeWidth="1.8" fill="none">
+              {[15, 20].map((r) => (
+                <path key={`a-${r}`} d={arc(A.x - ux * r, A.y - uy * r, r, A.x + r, A.y, 0)} />
+              ))}
+              {[15, 20].map((r) => (
+                <path key={`c-${r}`} d={arc(C.x + ux * r, C.y + uy * r, r, C.x - r, C.y, 0)} />
+              ))}
+              <path d={arc(D.x + ux * 17, D.y + uy * 17, 17, D.x + 17, D.y, 1)} />
+              <path d={arc(B.x - ux * 17, B.y - uy * 17, 17, B.x - 17, B.y, 1)} />
+            </g>
+            <path d={outline} fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+          </>
+        )}
+        {type === 'diagonals' && (
+          <>
+            <g stroke="black" strokeWidth="1.8">
+              <line x1={A.x} y1={A.y} x2={C.x} y2={C.y} />
+              <line x1={B.x} y1={B.y} x2={D.x} y2={D.y} />
+            </g>
+            <g stroke="#0ea5e9" strokeWidth="2" strokeLinecap="round">
+              <g transform={`translate(71, 34) rotate(${acAngle.toFixed(2)})`}>
+                <line x1="0" y1="-6" x2="0" y2="6" />
+              </g>
+              <g transform={`translate(109, 66) rotate(${acAngle.toFixed(2)})`}>
+                <line x1="0" y1="-6" x2="0" y2="6" />
+              </g>
+              <g transform={`translate(123, 34) rotate(${bdAngle.toFixed(2)})`}>
+                <line x1="-2.5" y1="-6" x2="-2.5" y2="6" />
+                <line x1="2.5" y1="-6" x2="2.5" y2="6" />
+              </g>
+              <g transform={`translate(57, 66) rotate(${bdAngle.toFixed(2)})`}>
+                <line x1="-2.5" y1="-6" x2="-2.5" y2="6" />
+                <line x1="2.5" y1="-6" x2="2.5" y2="6" />
+              </g>
+            </g>
+            <path d={outline} fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+          </>
+        )}
+        {type === 'parallel-equal' && (
+          <>
+            <path d={outline} fill="none" stroke="black" strokeWidth="2.5" strokeLinejoin="round" />
+            <g fill="#0ea5e9">
+              <polygon points="86,12 98,18 86,24" />
+              <polygon points="58,76 70,82 58,88" />
+            </g>
+            <g stroke="#0ea5e9" strokeWidth="2" strokeLinecap="round">
+              <line x1="112" y1="12" x2="112" y2="24" />
+              <line x1="117" y1="12" x2="117" y2="24" />
+              <line x1="84" y1="76" x2="84" y2="88" />
+              <line x1="89" y1="76" x2="89" y2="88" />
+            </g>
+          </>
+        )}
+      </svg>
+    );
+  };
 
   return (
     <>
@@ -1000,14 +1121,17 @@ export const QuadrilateralNotes = ({ activeSub }) => {
       <CollapsibleSection id="parallelogram-test" title="平行四邊形的判定條件" num={2} color="green" activeSub={activeSub} sectionRef={s2}>
         <div className="print-parallelogram-test-grid grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            { label: '(a) 兩對對邊相等', abbr: '(簡記：對邊相等)' },
-            { label: '(b) 兩對對角相等', abbr: '(簡記：對角相等)' },
-            { label: '(c) 對角線互相平分', abbr: '(簡記：對角線互相平分)' },
-            { label: <span>(d) 一對對邊平行且相等 <span className="text-red-600">★</span></span>, abbr: '(簡記：對邊 // 且相等)' },
+            { label: '(a) 兩對對邊相等', abbr: '(簡記：對邊相等)', diagram: 'sides' },
+            { label: '(b) 兩對對角相等', abbr: '(簡記：對角相等)', diagram: 'angles' },
+            { label: '(c) 對角線互相平分', abbr: '(簡記：對角線互相平分)', diagram: 'diagonals' },
+            { label: '(d) 一對對邊平行且相等', abbr: '(簡記：對邊 // 且相等)', diagram: 'parallel-equal' },
           ].map((item, i) => (
-            <div key={i} className="bg-green-50 rounded-lg p-4 border border-green-200">
-              <p className="text-slate-700 font-medium mb-1">{item.label}</p>
-              <p className="text-green-700 italic text-sm">{item.abbr}</p>
+            <div key={i} className="bg-green-50 rounded-lg p-4 border border-green-200 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-slate-700 font-medium mb-1">{item.label}</p>
+                <p className="text-green-700 italic text-sm">{item.abbr}</p>
+              </div>
+              <ParallelogramTestSVG type={item.diagram} />
             </div>
           ))}
         </div>

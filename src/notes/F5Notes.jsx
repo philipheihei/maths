@@ -114,11 +114,11 @@ export const VariationNotes = ({ activeSub, onNavigate }) => {
                     <span className="text-red-500">← 代入題目提供數值</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <Latex math="k = \frac{1}{5}" />
+                    <Latex math="k = \dfrac{1}{5}" />
                     <span className="text-red-500">← 成功找到變分常數 <Latex math="k" /></span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <Latex math="y = \frac{1}{5}x" />
+                    <Latex math="y = \dfrac{1}{5}x" />
                     <span className="text-red-500">← 最尾請放 <Latex math="k" /> 進公式，<Latex math="x / y" /> 保留</span>
                   </div>
                 </div>
@@ -143,9 +143,9 @@ export const VariationNotes = ({ activeSub, onNavigate }) => {
               <div className="bg-green-50 rounded p-3">
                 <p className="text-sm text-green-700 mb-2">題目：<Latex math="P" /> 隨 <Latex math="x" /> 正變且隨 <Latex math="\sqrt{y}" /> 反變，下列何者必為常數？</p>
                 <div className="ml-4 space-y-1 text-sm mb-3">
-                  <p className="flex items-center gap-2"><span className="border-2 border-green-500 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">A</span> <Latex math="\frac{P\sqrt{y}}{x}" /></p>
-                  <p className="flex items-center gap-2"><span className="w-6 h-6 flex items-center justify-center text-xs">B.</span> <Latex math="\frac{x\sqrt{y}}{P}" /></p>
-                  <p className="flex items-center gap-2"><span className="w-6 h-6 flex items-center justify-center text-xs">C.</span> <Latex math="\frac{Px}{\sqrt{y}}" /></p>
+                  <p className="flex items-center gap-2"><span className="border-2 border-green-500 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">A</span> <Latex math="\dfrac{P\sqrt{y}}{x}" /></p>
+                  <p className="flex items-center gap-2"><span className="w-6 h-6 flex items-center justify-center text-xs">B.</span> <Latex math="\dfrac{x\sqrt{y}}{P}" /></p>
+                  <p className="flex items-center gap-2"><span className="w-6 h-6 flex items-center justify-center text-xs">C.</span> <Latex math="\dfrac{Px}{\sqrt{y}}" /></p>
                   <p className="flex items-center gap-2"><span className="w-6 h-6 flex items-center justify-center text-xs">D.</span> <Latex math="Px\sqrt{y}" /></p>
                 </div>
                 <div className="border-t pt-3">
@@ -153,13 +153,13 @@ export const VariationNotes = ({ activeSub, onNavigate }) => {
                   <div className="inline-grid grid-cols-[max-content_auto_max-content] gap-x-2 gap-y-1 ml-4 text-sm items-baseline">
                     <Latex math="P" />
                     <Latex math="=" />
-                    <Latex math="\frac{kx}{\sqrt{y}}" />
-                    <Latex math="\frac{P\sqrt{y}}{x}" />
+                    <Latex math="\dfrac{kx}{\sqrt{y}}" />
+                    <Latex math="\dfrac{P\sqrt{y}}{x}" />
                     <Latex math="=" />
                     <Latex math="k" />
                   </div>
                   <p className="text-sm text-slate-600 mt-2">→ 答案 A</p>
-                  <p className="text-xs text-slate-500 mt-1">💡 如在選擇中找不到 k 的答案，可找 <Latex math="k^2" /> / <Latex math="\frac{1}{k}" /></p>
+                  <p className="text-xs text-slate-500 mt-1">💡 如在選擇中找不到 k 的答案，可找 <Latex math="k^2" /> / <Latex math="\dfrac{1}{k}" /></p>
                 </div>
               </div>
             </div>
@@ -360,9 +360,6 @@ export const StatisticsF5Notes = ({ activeSub, onNavigate }) => {
               <svg viewBox="0 0 500 250" className="w-full bg-white rounded-lg shadow-sm border border-slate-200">
                 <text x="250" y="20" textAnchor="middle" className="font-bold text-slate-700">棒型圖 (Bar Chart)</text>
 
-                <line x1="40" y1="210" x2="460" y2="210" stroke="#334155" strokeWidth="2" />
-                <line x1="40" y1="210" x2="40" y2="40" stroke="#334155" strokeWidth="2" />
-
                 <text x="250" y="240" textAnchor="middle" className="text-xs">數值 (Score)</text>
                 <text x="10" y="125" transform="rotate(-90, 10, 125)" textAnchor="middle" className="text-xs">頻數 (Freq)</text>
 
@@ -396,6 +393,9 @@ export const StatisticsF5Notes = ({ activeSub, onNavigate }) => {
                   <text x="425" y="225" textAnchor="middle" className="text-xs font-['Times_New_Roman']">15</text>
                   <text x="425" y="186.1" textAnchor="middle" className="text-xs font-bold text-slate-600 font-['Times_New_Roman']">1</text>
                 </g>
+
+                <line x1="40" y1="210" x2="460" y2="210" stroke="#334155" strokeWidth="2" />
+                <line x1="40" y1="210" x2="40" y2="40" stroke="#334155" strokeWidth="2" />
               </svg>
             </div>
             <div className="text-sm text-slate-700 space-y-2">
@@ -453,7 +453,7 @@ export const StatisticsF5Notes = ({ activeSub, onNavigate }) => {
             <ul className="text-sm text-slate-700 list-disc pl-5 mt-4 space-y-1">
               <li>中位數是長方框內中間的<span className="font-bold text-red-600">紅色直線</span></li>
               <li>分佈域 = 最右邊條線 - 最左邊條線 (最大 - 最小)</li>
-              <li>四分位數間距 = 框框的右邊界 - 框框的左邊界 (<Latex inline math="Q_3 - Q_1" />)</li>
+              <li>四分位數間距 = 長方框的右邊界 - 長方框的左邊界 (<Latex inline math="Q_3 - Q_1" />)</li>
             </ul>
             <p className="text-sm text-slate-700 mt-3">框線圖<span className="font-bold text-red-600">未能顯示</span>平均數、眾數、標準差及方差。</p>
           </div>

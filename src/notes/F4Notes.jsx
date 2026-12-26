@@ -2005,35 +2005,114 @@ export const StraightLineEquationNotes = ({ activeSub }) => {
       <CollapsibleSection id="find-equation" title="求直線方程的方法" num={1} color="blue" activeSub={activeSub} sectionRef={s1}>
         <div className="space-y-4">
           <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-            <h3 className="font-bold text-blue-800 mb-3">1.1 點斜式 <span className="text-sm bg-red-100 text-red-600 px-2 py-0.5 rounded ml-2">最常用</span></h3>
-            <div className="bg-white rounded-lg p-3 text-center my-3 shadow-sm border border-blue-100">
-              <span className="text-xl font-bold text-blue-700"><Latex math="y − y_1 = m(x − x_1)" /></span>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="text-slate-700"><span className="font-bold text-purple-700">需得知資訊：</span>一點坐標 + 斜率 <Latex math="m" /></p>
-              <div className="bg-white p-2 rounded text-sm text-blue-800">
-                <span className="font-bold">例：</span>題目提供一點坐標 (3, 7)，斜率為 2，直接代入：
-                <div className="mt-1 text-center text-base">
-                  <Latex math="y - 7 = 2(x - 3)" block />
-                </div>
+            <h3 className="font-bold text-blue-800 mb-3">1.1 已知一點和斜率</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-blue-100">
+                <p className="text-xs text-slate-400 mb-2">公式</p>
+                <Latex math="y - y_1 = m(x - x_1)" block />
+                <p className="text-sm text-slate-600 mt-2">代入已知的一點坐標和斜率 <Latex math="m" />。</p>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-blue-100">
+                <p className="text-sm font-semibold text-slate-600 mb-2">
+                  例：已知直線通過 A (<span className="text-blue-600">3</span>, <span className="text-green-600">7</span>)，直線的斜率是 <span className="text-red-600">2</span>，求直線方程。
+                </p>
+                <p className="text-sm text-slate-600 mt-2">展開括號並整理：</p>
+                <Latex math="\begin{aligned} y - \textcolor{green}{7} &= \textcolor{red}{2}(x - \textcolor{blue}{3}) \\ y - 7 &= 2x - 6 \\ y &= 2x + 1 \end{aligned}" block />
               </div>
             </div>
           </div>
 
           <div className="bg-green-50 rounded-lg p-4 border border-green-200">
-            <h3 className="font-bold text-green-800 mb-3">1.2 斜截式 <span className="text-sm bg-red-100 text-red-600 px-2 py-0.5 rounded ml-2">較常用</span></h3>
-            <div className="bg-white rounded-lg p-3 text-center my-3 shadow-sm border border-green-100">
-              <span className="text-xl font-bold text-green-700"><Latex math="y = mx + c" /></span>
-              <p className="text-xs text-slate-500 mt-2">m = 斜率，c = y截距</p>
+            <h3 className="font-bold text-green-800 mb-3">1.2 已知斜率和 y 截距</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-green-100">
+                <p className="text-xs text-slate-400 mb-2">公式</p>
+                <Latex math="y = mx + c" block />
+                <p className="text-sm text-slate-600 mt-2"><Latex math="m" /> 是斜率，<Latex math="c" /> 是 y 截距。</p>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-green-100">
+                <p className="text-sm font-semibold text-slate-600 mb-2">
+                  例：已知直線的斜率是 <span className="text-red-600">2</span>，y 截距是 <span className="text-green-600">3</span>，求直線方程。
+                </p>
+                <Latex math="y = \textcolor{red}{2}x + \textcolor{green}{3}" block />
+              </div>
             </div>
-            <p className="text-slate-700"><span className="font-bold text-purple-700">需得知資訊：</span>y截距 + 斜率</p>
           </div>
 
-          <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-            <h3 className="font-bold text-amber-800 mb-2">💡 提示</h3>
-            <ul className="text-sm text-slate-700 space-y-1">
-              <li>• 如沒有斜率，需用提供<span className="font-bold">兩點</span>找斜率</li>
-            </ul>
+          <div className="bg-cyan-50 rounded-lg p-4 border border-cyan-200">
+            <h3 className="font-bold text-cyan-800 mb-3">1.3 已知兩個坐標點</h3>
+            <p className="text-slate-700 mb-2">
+              如果題目沒有給斜率，只給直線上兩個不同坐標點 <Latex math="A\; (x_1, y_1)" /> 和 <Latex math="B\; (x_2, y_2)" />，就先求斜率。當 <Latex math="x_1 \ne x_2" />：
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-cyan-100">
+                <p className="text-xs text-slate-400 mb-2">公式</p>
+                <Latex math="m = \frac{y_2 - y_1}{x_2 - x_1}" block />
+                <p className="text-sm text-slate-600 mt-2">求出 <Latex math="m" /> 後，代入點斜式求直線方程。</p>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-cyan-100">
+                <p className="text-sm font-semibold text-slate-600 mb-2">
+                  例：已知直線通過 A (<span className="text-blue-600">1</span>, <span className="text-green-600">2</span>) 和 B (<span className="text-blue-600">3</span>, <span className="text-green-600">6</span>)，求直線方程。
+                </p>
+                <Latex math="m = \frac{\textcolor{green}{6} - \textcolor{green}{2}}{\textcolor{blue}{3} - \textcolor{blue}{1}} = \textcolor{red}{2}" block />
+                <p className="text-sm text-slate-600 mt-2">代入點斜式，展開括號並整理：</p>
+                <Latex math="\begin{aligned} y - \textcolor{green}{2} &= \textcolor{red}{2}(x - \textcolor{blue}{1}) \\ y - 2 &= 2x - 2 \\ y &= 2x \end{aligned}" block />
+              </div>
+            </div>
+            <p className="text-sm text-rose-700 mt-3">
+              如果 <Latex math="x_1 = x_2" />，直接寫直線方程 <Latex math="x = x_1" />；這種情況沒有斜率，不用套上面的分式。
+            </p>
+          </div>
+
+          <div className="bg-indigo-50 rounded-lg p-4 border border-indigo-200">
+            <h3 className="font-bold text-indigo-800 mb-3">1.4 斜率和角度（傾角）</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-indigo-100">
+                <p className="text-xs text-slate-400 mb-2">公式</p>
+                <Latex math="m = \tan \theta" block />
+                <p className="text-sm text-slate-600 mt-2">
+                  <Latex math="\theta" /> 是直線和正 <Latex math="x" /> 軸之間的角度，從正 <Latex math="x" /> 軸逆時針量度。
+                </p>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-indigo-100">
+                <p className="text-sm font-semibold text-slate-600 mb-2">例：已知直線的傾角是 <span className="text-orange-600">135°</span>，求直線的斜率。</p>
+                <Latex math="m = \tan \textcolor{#ea580c}{135^\circ} = \textcolor{#dc2626}{-1}" block />
+                <p className="text-sm text-slate-600">計算機角度模式選 DEG。</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-lg p-5 border border-slate-200">
+            <h3 className="text-xl font-bold text-slate-800 mb-2">公式選用總結</h3>
+            <p className="text-sm text-slate-600 mb-4">先看題目給了甚麼資料，再選最直接的公式代入計算。</p>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left border-collapse text-sm text-slate-800">
+                <thead>
+                  <tr className="border-b border-slate-300">
+                    <th className="p-3 bg-blue-50 font-bold">題目已知</th>
+                    <th className="p-3 bg-blue-50 font-bold">使用公式</th>
+                    <th className="p-3 bg-blue-50 font-bold">做法</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-slate-200">
+                    <td className="p-3"><span className="font-bold text-red-600">一點坐標</span>、<span className="font-bold text-red-600">斜率</span></td>
+                    <td className="p-3"><Latex math="y - y_1 = m(x - x_1)" /></td>
+                    <td className="p-3">把已知點和斜率代入。</td>
+                  </tr>
+                  <tr className="border-b border-slate-200">
+                    <td className="p-3"><span className="font-bold text-red-600">兩點坐標</span></td>
+                    <td className="p-3"><Latex math="m = \dfrac{y_2 - y_1}{x_2 - x_1}" /></td>
+                    <td className="p-3">先求斜率，再用上一行公式；若兩個 <Latex math="x" /> 坐標相同，寫 <Latex math="x = x_1" />。</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3"><span className="font-bold text-red-600">斜率</span>、<span className="font-bold text-red-600">y 截距</span></td>
+                    <td className="p-3"><Latex math="y = mx + c" /></td>
+                    <td className="p-3">斜率代入 <Latex math="m" />，y 截距代入 <Latex math="c" />。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </CollapsibleSection>
@@ -2044,10 +2123,11 @@ export const StraightLineEquationNotes = ({ activeSub }) => {
             <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1 bg-white border border-green-200 rounded px-3 py-2 mb-3">
               <h3 className="font-bold text-green-800">直線一般式：</h3>
               <Latex math="Ax + By + C = 0" />
+              <span className="text-sm text-slate-600">（<Latex math="A" />、<Latex math="B" /> 不可同時為 <Latex math="0" />）</span>
             </div>
             <div className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 bg-yellow-100 border border-yellow-300 rounded px-3 py-2 mb-3 text-red-600 font-bold">
               <span className="text-slate-800">* 可用來找：</span>
-              <span className="text-lg">斜率 <Latex math="= −\frac{A}{B}" /></span>
+              <span className="text-lg"><Latex math="B \ne 0" /> 時，斜率 <Latex math="= −\frac{A}{B}" /></span>
             </div>
             <p className="text-slate-700 text-sm">亦可透過代 <span className="bg-pink-200 px-1 rounded text-pink-800"><Latex math="x = 0" /></span> / <span className="bg-green-200 px-1 rounded text-green-800"><Latex math="y = 0" /></span> 找 <span className="bg-pink-200 px-1 rounded text-pink-800">y截距</span> / <span className="bg-green-200 px-1 rounded text-green-800">x截距</span></p>
           </div>
@@ -2411,10 +2491,10 @@ export const LogFunctionNotes = ({ activeSub }) => {
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-xs bg-teal-50/70 p-2.5 rounded-lg border border-teal-200 text-teal-950 font-medium">
-                  <div>縱軸 <Latex math="Y = \log y" /></div>
-                  <div>橫軸 <Latex math="X = x" /></div>
+                  <div>y軸 <Latex math="Y = \log y" /></div>
+                  <div>x軸 <Latex math="X = x" /></div>
                   <div>斜率 <Latex math="m = \log a" /></div>
-                  <div>縱截距 <Latex math="c = \log k" /></div>
+                  <div>y截距 <Latex math="c = \log k" /></div>
                 </div>
               </div>
 
@@ -2430,10 +2510,10 @@ export const LogFunctionNotes = ({ activeSub }) => {
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-xs bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-200 text-indigo-950 font-medium">
-                  <div>縱軸 <Latex math="Y = \log y" /></div>
-                  <div>橫軸 <Latex math="X = \log x" /></div>
+                  <div>y軸 <Latex math="Y = \log y" /></div>
+                  <div>x軸 <Latex math="X = \log x" /></div>
                   <div>斜率 <Latex math="m = n" /></div>
-                  <div>縱截距 <Latex math="c = \log k" /></div>
+                  <div>y截距 <Latex math="c = \log k" /></div>
                 </div>
               </div>
             </div>
@@ -2447,15 +2527,15 @@ export const LogFunctionNotes = ({ activeSub }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700">
                 <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="font-bold text-teal-700 mb-1">Step 1：確認兩軸名稱</div>
-                  <p>先畫十字坐標軸，標明橫軸（例如 <Latex math="\log_5 x" />）與縱軸（例如 <Latex math="\log_5 y" />），不要寫錯成普通 <Latex math="x, y" />。</p>
+                  <p>先畫十字坐標軸，標明x軸（例如 <Latex math="\log_5 x" />）與y軸（例如 <Latex math="\log_5 y" />），不要寫錯成普通 <Latex math="x, y" />。</p>
                 </div>
                 <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="font-bold text-teal-700 mb-1">Step 2：點出關鍵點或截距</div>
-                  <p>橫截距代表縱坐標為 0（在橫軸上）；縱截距代表橫坐標為 0（在縱軸上）。在草圖上點出相應數值刻度。</p>
+                  <p>x截距代表y坐標為 0（在x軸上）；y截距代表x坐標為 0（在y軸上）。在草圖上點出相應數值刻度。</p>
                 </div>
                 <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="font-bold text-teal-700 mb-1">Step 3：連成直線求斜率</div>
-                  <p>連成直線。斜向上代表斜率 <Latex math="m > 0" />，斜向下代表 <Latex math="m < 0" />。用公式 <Latex math="m = \frac{Y_2 - Y_1}{X_2 - X_1}" /> 求出斜率。</p>
+                  <p>連成直線。斜向上代表斜率 <Latex math="m > 0" />，斜向下代表 <Latex math="m < 0" />。用公式 <Latex math="m = \dfrac{Y_2 - Y_1}{X_2 - X_1}" /> 求出斜率。</p>
                 </div>
                 <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="font-bold text-teal-700 mb-1">Step 4：寫斜截式消 log</div>
@@ -2491,11 +2571,11 @@ export const LogFunctionNotes = ({ activeSub }) => {
                     <span>B. <Latex math="x^2 y = 625" /></span>
                   </div>
                   <div className="px-3.5 py-2.5 rounded-lg bg-emerald-50 border-2 border-emerald-400 text-emerald-900 font-bold text-sm flex items-center justify-between shadow-xs">
-                    <span>C. <Latex math="\frac{y^2}{x} = 625" /></span>
+                    <span>C. <Latex math="\dfrac{y^2}{x} = 625" /></span>
                     <span className="text-emerald-600 font-bold">✓ 正確答案</span>
                   </div>
                   <div className="px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-sm flex items-center justify-between">
-                    <span>D. <Latex math="\frac{y}{x^2} = 625" /></span>
+                    <span>D. <Latex math="\dfrac{y}{x^2} = 625" /></span>
                   </div>
                 </div>
 
@@ -2510,12 +2590,12 @@ export const LogFunctionNotes = ({ activeSub }) => {
               <div className="bg-slate-50/80 p-3 rounded-xl border border-slate-200 flex flex-col items-center justify-center">
                 <span className="text-xs text-slate-500 font-bold mb-1">題目給出之圖像：</span>
                 <svg viewBox="0 0 310 200" className="w-full max-w-[280px] h-auto overflow-visible mx-auto">
-                  {/* 水平橫軸 log5 x */}
+                  {/* 水平x軸 log5 x */}
                   <line x1="30" y1="145" x2="275" y2="145" stroke="#1e293b" strokeWidth="1.5" />
                   <polyline points="269,141 275,145 269,149" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   <text x="278" y="160" fontSize="13" fontFamily="sans-serif" fill="#1e293b" fontWeight="600">log₅ x</text>
 
-                  {/* 垂直縱軸 log5 y (靠右側) */}
+                  {/* 垂直y軸 log5 y (靠右側) */}
                   <line x1="225" y1="175" x2="225" y2="28" stroke="#1e293b" strokeWidth="1.5" />
                   <polyline points="221,34 225,28 229,34" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   <text x="225" y="18" fontSize="13" fontFamily="sans-serif" fill="#1e293b" fontWeight="600" textAnchor="middle">log₅ y</text>
@@ -2523,11 +2603,11 @@ export const LogFunctionNotes = ({ activeSub }) => {
                   {/* 原點 O */}
                   <text x="214" y="160" fontSize="13" fontStyle="italic" fontFamily="sans-serif" fill="#1e293b">O</text>
 
-                  {/* 橫截距 -4 刻度線及標籤 */}
+                  {/* x截距 -4 刻度線及標籤 */}
                   <line x1="75" y1="140" x2="75" y2="150" stroke="#1e293b" strokeWidth="1.5" />
                   <text x="75" y="165" fontSize="13" fontFamily="sans-serif" fill="#1e293b" textAnchor="middle" fontWeight="bold">-4</text>
 
-                  {/* 縱截距 2 刻度線及標籤 */}
+                  {/* y截距 2 刻度線及標籤 */}
                   <line x1="220" y1="65" x2="230" y2="65" stroke="#1e293b" strokeWidth="1.5" />
                   <text x="216" y="62" fontSize="13" fontFamily="sans-serif" fill="#1e293b" textAnchor="end" fontWeight="bold">2</text>
 
@@ -2554,19 +2634,19 @@ export const LogFunctionNotes = ({ activeSub }) => {
                       <li>
                         <strong>1. 讀出直線上的兩點坐標：</strong>
                         <div className="pl-3 text-xs text-slate-600 mt-0.5">
-                          橫截距為 <Latex math="-4 \Rightarrow (-4, 0)" />；縱截距為 <Latex math="2 \Rightarrow (0, 2)" />
+                          x截距為 <Latex math="-4 \Rightarrow (-4, 0)" />；y截距為 <Latex math="2 \Rightarrow (0, 2)" />
                         </div>
                       </li>
                       <li>
                         <strong>2. 求直線斜率 <Latex math="m" />：</strong>
                         <div className="text-center my-1 bg-white p-1.5 rounded border border-slate-200">
-                          <Latex math="m = \frac{2 - 0}{0 - (-4)} = \frac{2}{4} = \frac{1}{2}" />
+                          <Latex math="m = \dfrac{2 - 0}{0 - (-4)} = \dfrac{2}{4} = \dfrac{1}{2}" />
                         </div>
                       </li>
                       <li>
                         <strong>3. 寫出直線方程：</strong>
                         <div className="text-center my-1 bg-white p-1.5 rounded border border-slate-200">
-                          <Latex math="\log_5 y = \frac{1}{2} \log_5 x + 2" />
+                          <Latex math="\log_5 y = \dfrac{1}{2} \log_5 x + 2" />
                         </div>
                       </li>
                       <li>
@@ -2574,8 +2654,8 @@ export const LogFunctionNotes = ({ activeSub }) => {
                         <div className="bg-white p-2.5 rounded border border-slate-200 text-xs space-y-1">
                           <p>兩邊同乘 2：<Latex math="2\log_5 y = \log_5 x + 4" /></p>
                           <p>移項同底相減：<Latex math="\log_5 (y^2) - \log_5 x = 4" /></p>
-                          <p>對數相減變真數相除：<Latex math="\log_5 \left(\frac{y^2}{x}\right) = 4" /></p>
-                          <p className="font-bold text-emerald-700">化為指數形式：<Latex math="\frac{y^2}{x} = 5^4 = 625" /></p>
+                          <p>對數相減變真數相除：<Latex math="\log_5 \left(\dfrac{y^2}{x}\right) = 4" /></p>
+                          <p className="font-bold text-emerald-700">化為指數形式：<Latex math="\dfrac{y^2}{x} = 5^4 = 625" /></p>
                         </div>
                       </li>
                     </ol>
@@ -2594,18 +2674,18 @@ export const LogFunctionNotes = ({ activeSub }) => {
                     </p>
                     
                     <div className="bg-white p-3 rounded-lg border border-amber-200 text-xs space-y-2 mb-3">
-                      <p className="font-bold text-slate-800">選取橫截距點 <Latex math="(-4, 0)" />：</p>
+                      <p className="font-bold text-slate-800">選取x截距點 <Latex math="(-4, 0)" />：</p>
                       <ul className="list-disc list-inside space-y-1 text-slate-700">
-                        <li>橫軸坐標為 <Latex math="-4 \implies \log_5 x = -4 \implies x = 5^{-4} = \frac{1}{625}" /></li>
-                        <li>縱軸坐標為 <Latex math="0 \implies \log_5 y = 0 \implies y = 5^0 = 1" /></li>
+                        <li>x軸坐標為 <Latex math="-4 \implies \log_5 x = -4 \implies x = 5^{-4} = \dfrac{1}{625}" /></li>
+                        <li>y軸坐標為 <Latex math="0 \implies \log_5 y = 0 \implies y = 5^0 = 1" /></li>
                       </ul>
                       <div className="pt-2 border-t border-slate-100">
-                        <p className="text-slate-800 font-bold mb-1">將 <Latex math="x = \frac{1}{625}, y = 1" /> 代入選項驗證：</p>
+                        <p className="text-slate-800 font-bold mb-1">將 <Latex math="x = \dfrac{1}{625}, y = 1" /> 代入選項驗證：</p>
                         <div className="space-y-0.5 text-slate-600">
-                          <div>A. <Latex math="xy^2 = \frac{1}{625} \times 1^2 \neq 625" /> ❌</div>
-                          <div>B. <Latex math="x^2 y = \left(\frac{1}{625}\right)^2 \times 1 \neq 625" /> ❌</div>
-                          <div className="text-emerald-700 font-bold">C. <Latex math="\frac{y^2}{x} = \frac{1^2}{1/625} = 625" /> ✅ 成立！</div>
-                          <div>D. <Latex math="\frac{y}{x^2} = \frac{1}{(1/625)^2} \neq 625" /> ❌</div>
+                          <div>A. <Latex math="xy^2 = \dfrac{1}{625} \times 1^2 \neq 625" /> ❌</div>
+                          <div>B. <Latex math="x^2 y = \left(\dfrac{1}{625}\right)^2 \times 1 \neq 625" /> ❌</div>
+                          <div className="text-emerald-700 font-bold">C. <Latex math="\dfrac{y^2}{x} = \dfrac{1^2}{\dfrac{1}{625}} = 625" /> ✅ 成立！</div>
+                          <div>D. <Latex math="\dfrac{y}{x^2} = \dfrac{1}{\left(\dfrac{1}{625}\right)^2} \neq 625" /> ❌</div>
                         </div>
                       </div>
                     </div>
@@ -2625,26 +2705,26 @@ export const LogFunctionNotes = ({ activeSub }) => {
               進階題型：兩軸對數底數不同（換底公式型）
             </h3>
             <p className="text-sm text-slate-600 mb-3">
-              若題目兩軸底數不同（如橫軸為 <Latex math="\log_{25} x" />，縱軸為 <Latex math="\log_5 y" />），必須先用換底公式統一底數：
+              若題目兩軸底數不同（如x軸為 <Latex math="\log_{25} x" />，y軸為 <Latex math="\log_5 y" />），必須先用換底公式統一底數：
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4 items-center">
               <div className="space-y-2 text-sm text-slate-700">
                 <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <span className="font-bold text-blue-700">題目例題：</span>
-                  已知直線的橫截距為 <Latex math="2" />，縱截距為 <Latex math="12" />。若關係式為 <Latex math="y = m x^n" />，求 <Latex math="n" /> 的值。
+                  已知直線的x截距為 <Latex math="2" />，y截距為 <Latex math="12" />。若關係式為 <Latex math="y = m x^n" />，求 <Latex math="n" /> 的值。
                 </div>
 
                 <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5 text-xs">
-                  <p><strong>① 統一橫軸與縱軸底數：</strong></p>
+                  <p><strong>① 統一x軸與y軸底數：</strong></p>
                   <p className="text-center font-bold">
-                    <Latex math="\log_{25} x = \frac{\log_5 x}{\log_5 25} = \frac{\log_5 x}{2} = \frac{1}{2} \log_5 x" />
+                    <Latex math="\log_{25} x = \dfrac{\log_5 x}{\log_5 25} = \dfrac{\log_5 x}{2} = \dfrac{1}{2} \log_5 x" />
                   </p>
                   <p><strong>② 求圖中直線的斜率與方程：</strong></p>
-                  <p>斜率 <Latex math="M = \frac{0 - 12}{2 - 0} = -6" />，縱截距 <Latex math="C = 12" /></p>
+                  <p>斜率 <Latex math="M = \dfrac{0 - 12}{2 - 0} = -6" />，y截距 <Latex math="C = 12" /></p>
                   <p>因此直線為：<Latex math="\log_5 y = -6(\log_{25} x) + 12" /></p>
                   <p><strong>③ 代入換底結果：</strong></p>
-                  <p><Latex math="\log_5 y = -6 \left( \frac{1}{2} \log_5 x \right) + 12 = -3 \log_5 x + 12" /></p>
+                  <p><Latex math="\log_5 y = -6 \left( \dfrac{1}{2} \log_5 x \right) + 12 = -3 \log_5 x + 12" /></p>
                   <p>消除對數：<Latex math="y = 5^{12} \cdot x^{-3}" /></p>
                   <p className="font-bold text-blue-700">對比 <Latex math="y = m x^n \implies n = -3" /></p>
                 </div>
@@ -2665,11 +2745,11 @@ export const LogFunctionNotes = ({ activeSub }) => {
 
                   <text x="40" y="142" fontSize="11" fontStyle="italic" fontFamily="sans-serif" fill="#1e293b">O</text>
 
-                  {/* 縱截距 12 */}
+                  {/* y截距 12 */}
                   <line x1="46" y1="40" x2="54" y2="40" stroke="#1e293b" strokeWidth="1.5" />
                   <text x="42" y="44" fontSize="11" fontFamily="sans-serif" fill="#1e293b" textAnchor="end" fontWeight="bold">12</text>
 
-                  {/* 橫截距 2 */}
+                  {/* x截距 2 */}
                   <line x1="160" y1="126" x2="160" y2="134" stroke="#1e293b" strokeWidth="1.5" />
                   <text x="160" y="146" fontSize="11" fontFamily="sans-serif" fill="#1e293b" textAnchor="middle" fontWeight="bold">2</text>
 

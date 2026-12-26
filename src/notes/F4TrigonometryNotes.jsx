@@ -415,14 +415,14 @@ export const TrigonometryF4Notes = ({ activeSub }) => {
             
             <div className="bg-white rounded p-4 border border-slate-200 shadow-sm mb-4">
               <ul className="list-disc pl-5 space-y-2 text-slate-700">
-                <li><span className="font-bold text-blue-700">決定是否要轉換</span>：若用 <Latex math="90^\circ, 270^\circ" />（直軸）轉換，<Latex math="\tan \leftrightarrow \frac{1}{\tan}, \sin \leftrightarrow \cos" />；用 <Latex math="180^\circ, 360^\circ" />（橫軸）不變。</li>
+                <li><span className="font-bold text-blue-700">決定是否要轉換</span>：若用 <Latex math="90^\circ, 270^\circ" />（y軸）轉換，<Latex math="\tan \leftrightarrow \frac{1}{\tan}, \sin \leftrightarrow \cos" />；用 <Latex math="180^\circ, 360^\circ" />（x軸）不變。</li>
                 <li><span className="font-bold text-green-700">畫 ASTC 圖看符號</span>：原角落在不在原本那個函數為正的象限。</li>
               </ul>
               
               <div className="mt-4 bg-slate-50 p-3 rounded">
                 <p className="font-bold text-slate-800 mb-2">例：計算 <Latex math="\sin 300^\circ" /> <span className="font-normal text-slate-500">（以 <Latex math="0^\circ − 90^\circ" /> 銳角表示）</span></p>
                 <div className="font-sans space-y-2">
-                  <Step math="\sin 300^\circ = \sin(360^\circ − 60^\circ)" explain="1. 將度數轉換成最接近的橫/直軸 ±" />
+                  <Step math="\sin 300^\circ = \sin(360^\circ − 60^\circ)" explain="1. 將度數轉換成最接近的x軸或y軸 ±" />
                   <Step math="= −\sin 60^\circ" explain="看象限：300° 在第四象限(C)，sin 是負的，加 '-'" />
                   <Step math="= −0.866" explain="計算機驗證" />
                 </div>
