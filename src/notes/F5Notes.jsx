@@ -632,6 +632,7 @@ const PropertyCard = ({ title, svg: SVGComp, condition, conclusion, directFormul
 export const CirclePropertiesNotes = ({ activeSub }) => {
   const s1 = useRef(null);
   const s2 = useRef(null);
+  const s3 = useRef(null);
 
   return (
     <>
@@ -640,7 +641,81 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
         <p className="text-slate-600">圖形定理、性質整理及其格式寫法</p>
       </div>
 
-      <CollapsibleSection id="circle-theorems" title="常見圓形定理" num={1} color="emerald" activeSub={activeSub} sectionRef={s1}>
+      <CollapsibleSection id="circle-parts-concepts" title="圓的基本概念" num={1} color="purple" activeSub={activeSub} sectionRef={s1}>
+        <div className="bg-purple-50 rounded-lg p-4 border border-purple-200 flex flex-col md:flex-row items-center gap-6">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-lg p-4 flex-shrink-0 w-full md:w-auto flex justify-center">
+            <svg
+              viewBox="0 0 240 240"
+              role="img"
+              aria-label="標示圓心、半徑、弦、弧、切線及共圓點的圓形示意圖"
+              className="w-[200px] h-[200px] md:w-[240px] md:h-[240px]"
+            >
+              <circle cx="120" cy="120" r="80" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
+
+              <circle cx="120" cy="120" r="3" fill="#ef4444" />
+              <text x="90" y="135" fill="#ef4444" fontSize="12" fontWeight="bold">圓心 (Center)</text>
+
+              <line x1="120" y1="120" x2="189.3" y2="80" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4,2" />
+              <circle cx="189.3" cy="80" r="3" fill="#f59e0b" />
+              <text x="165" y="110" fill="#f59e0b" fontSize="12" fontWeight="bold">半徑 (Radius)</text>
+
+              <line x1="50.7" y1="80" x2="80" y2="189.3" stroke="#3b82f6" strokeWidth="2" />
+              <text x="6" y="170" fill="#3b82f6" fontSize="12" fontWeight="bold">弦 (Chord)</text>
+
+              <path d="M 120 200 A 80 80 0 0 0 200 120" fill="none" stroke="#10b981" strokeWidth="4" />
+              <text x="180" y="190" fill="#10b981" fontSize="12" fontWeight="bold">弧 (Arc)</text>
+
+              <line x1="60" y1="40" x2="180" y2="40" stroke="#8b5cf6" strokeWidth="2" />
+              <circle cx="120" cy="40" r="3" fill="#8b5cf6" />
+              <text x="90" y="32" fill="#8b5cf6" fontSize="12" fontWeight="bold">切線 (Tangent)</text>
+
+              <g fill="#ec4899">
+                <circle cx="63.4" cy="63.4" r="4" />
+                <circle cx="176.6" cy="63.4" r="4" />
+                <circle cx="63.4" cy="176.6" r="4" />
+                <circle cx="80" cy="189.3" r="4" />
+              </g>
+              <text x="75" y="215" fill="#ec4899" fontSize="11" fontWeight="bold">共圓點 (Concyclic)</text>
+            </svg>
+          </div>
+
+          <div className="flex-grow space-y-3">
+            <h3 className="font-bold text-purple-800 text-lg border-b border-purple-200 pb-2">圖中名詞解釋</h3>
+            <ul className="space-y-2 text-sm text-slate-700">
+              <li className="flex items-start gap-2">
+                <span className="text-red-600 font-bold min-w-[50px]">圓心：</span>
+                <span>與圓周上各點距離相等的固定點。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-amber-600 font-bold min-w-[50px]">半徑：</span>
+                <span>由圓心連接至圓周的線段；同一圓內所有半徑相等。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-emerald-600 font-bold min-w-[50px]">直徑：</span>
+                <span>通過圓心的弦；直徑是最長的弦，且直徑 = 2 × 半徑。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-blue-600 font-bold min-w-[50px]">弦：</span>
+                <span>連接圓周上任意兩點的線段。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-emerald-600 font-bold min-w-[50px]">弧：</span>
+                <span>圓周上兩點之間的一段圓周。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-violet-600 font-bold min-w-[50px]">切線：</span>
+                <span>與圓只有一個交點的直線；交點稱為切點，切點處的半徑垂直於切線。</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-pink-600 font-bold min-w-[50px]">共圓點：</span>
+                <span>同時位於同一圓周上的多個點。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </CollapsibleSection>
+
+      <CollapsibleSection id="circle-theorems" title="常見圓形定理" num={2} color="emerald" activeSub={activeSub} sectionRef={s2}>
         <div className="print-circle-theorems-grid grid grid-cols-1 md:grid-cols-2 gap-6">
           <PropertyCard
             title="圓心角兩倍於圓周角"
@@ -731,10 +806,10 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
                 <line x1="31" y1="140" x2="169" y2="140" stroke="#334155" strokeWidth="1" />
                 <path d="M 31 140 L 70 25 L 169 140" fill="none" stroke="#334155" strokeWidth="1.5" />
                 <path d="M 31 140 L 155 42 L 169 140" fill="none" stroke="#334155" strokeWidth="1.5" />
-                <path d="M 63.6 43.9 A 20 20 0 0 0 83.0 40.2" fill="none" stroke="#334155" strokeWidth="1" />
-                <path d="M 62.6 46.8 A 23 23 0 0 0 85.0 42.4" fill="none" stroke="#334155" strokeWidth="1" />
-                <path d="M 139.3 54.4 A 20 20 0 0 0 157.8 61.8" fill="none" stroke="#334155" strokeWidth="1" />
-                <path d="M 137.0 56.3 A 23 23 0 0 0 158.2 64.8" fill="none" stroke="#334155" strokeWidth="1" />
+                <path d="M 63.6 43.9 A 20 20 0 0 0 83.0 40.2" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <path d="M 62.6 46.8 A 23 23 0 0 0 85.0 42.4" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <path d="M 139.3 54.4 A 20 20 0 0 0 157.8 61.8" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <path d="M 137.0 56.3 A 23 23 0 0 0 158.2 64.8" fill="none" stroke="#0ea5e9" strokeWidth="1" />
                 
                 <circle cx="31" cy="140" r="3" fill="#ef4444" />
                 <circle cx="169" cy="140" r="3" fill="#ef4444" />
@@ -1059,9 +1134,9 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
             svg={() => (
               <svg viewBox="0 0 200 200" className="w-full max-w-[240px]">
                 <circle cx="100" cy="100" r="80" fill="none" stroke="#64748b" strokeWidth="1" />
+                <polygon points="100,180 100,170 110,170 110,180" fill="none" stroke="#0ea5e9" strokeWidth="1" />
                 <line x1="100" y1="100" x2="100" y2="180" stroke="#334155" strokeWidth="1.5" />
                 <line x1="25" y1="180" x2="175" y2="180" stroke="#334155" strokeWidth="1.5" />
-                <polygon points="100,180 100,170 110,170 110,180" fill="none" stroke="#334155" strokeWidth="1" />
                 <text x="12" y="184" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>P</text>
                 <text x="180" y="184" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>Q</text>
                 <text x="95" y="196" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>T</text>
@@ -1077,9 +1152,9 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
             svg={() => (
               <svg viewBox="0 0 200 200" className="w-full max-w-[240px]">
                 <circle cx="100" cy="100" r="80" fill="none" stroke="#64748b" strokeWidth="1" />
+                <polygon points="100,180 100,170 110,170 110,180" fill="none" stroke="#0ea5e9" strokeWidth="1" />
                 <line x1="100" y1="100" x2="100" y2="180" stroke="#334155" strokeWidth="1.5" />
                 <line x1="25" y1="180" x2="175" y2="180" stroke="#334155" strokeWidth="1.5" />
-                <polygon points="100,180 100,170 110,170 110,180" fill="none" stroke="#334155" strokeWidth="1" />
                 <text x="12" y="184" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>P</text>
                 <text x="180" y="184" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>Q</text>
                 <text x="95" y="196" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>T</text>
@@ -1177,7 +1252,7 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection id="other-theorems" title="其他圓形定理" num={2} color="teal" activeSub={activeSub} sectionRef={s2}>
+      <CollapsibleSection id="other-theorems" title="其他圓形定理" num={3} color="teal" activeSub={activeSub} sectionRef={s3}>
         <div className="print-other-theorems-grid grid grid-cols-1 md:grid-cols-2 gap-6">
           <PropertyCard
             title="圓心至弦的垂線平分弦"
@@ -1186,12 +1261,12 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
             svg={() => (
               <svg viewBox="0 0 200 200" className="w-full max-w-[240px]">
                 <circle cx="100" cy="100" r="80" fill="none" stroke="#64748b" strokeWidth="1" />
+                {/* 直角符號 */}
+                <polygon points="100,150 100,140 90,140 90,150" fill="none" stroke="#0ea5e9" strokeWidth="1" />
                 {/* 弦 AB: y=150, 從 x=100 - sqrt(80^2-50^2) = 100 - 62.45 = 37.55 到 162.45 */}
                 <line x1="37.5" y1="150" x2="162.5" y2="150" stroke="#334155" strokeWidth="1.5" />
                 {/* 圓心到弦 ON */}
                 <line x1="100" y1="100" x2="100" y2="150" stroke="#334155" strokeWidth="1.5" />
-                {/* 直角符號 */}
-                <polygon points="100,150 100,140 90,140 90,150" fill="none" stroke="#334155" strokeWidth="1" />
                 <text x="100" y="90" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }} textAnchor="middle">O</text>
                 <text x="25" y="155" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>A</text>
                 <text x="168" y="155" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>B</text>
@@ -1229,11 +1304,11 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
             svg={() => (
               <svg viewBox="0 0 200 200" className="w-full max-w-[240px]">
                 <circle cx="100" cy="100" r="80" fill="none" stroke="#64748b" strokeWidth="1" />
+                {/* 垂直標記 */}
+                <polygon points="100,150 100,140 110,140 110,150" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+
                 <line x1="37.5" y1="150" x2="162.5" y2="150" stroke="#334155" strokeWidth="1.5" />
                 <line x1="100" y1="20" x2="100" y2="180" stroke="#334155" strokeWidth="1.5" />
-                
-                {/* 垂直標記 */}
-                <polygon points="100,150 100,140 110,140 110,150" fill="none" stroke="#334155" strokeWidth="1" />
                 
                 {/* 弦等長標記 */}
                 <line x1="68" y1="145" x2="68" y2="155" stroke="#0ea5e9" strokeWidth="1.5" />
@@ -1256,14 +1331,14 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
             svg={() => (
               <svg viewBox="0 0 200 200" className="w-full max-w-[240px]">
                 <circle cx="100" cy="100" r="80" fill="none" stroke="#64748b" strokeWidth="1" />
+                <polygon points="88.1,55.6 95.8,53.5 97.9,61.2 90.2,63.3" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <polygon points="88.1,144.3 95.8,146.4 97.9,138.7 90.2,136.6" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+
                 <line x1="24.8" y1="72.6" x2="151.4" y2="38.7" stroke="#334155" strokeWidth="1.5" />
                 <line x1="24.8" y1="127.4" x2="151.4" y2="161.3" stroke="#334155" strokeWidth="1.5" />
                 
                 <line x1="100" y1="100" x2="88.1" y2="55.6" stroke="#334155" strokeWidth="1.5" />
                 <line x1="100" y1="100" x2="88.1" y2="144.3" stroke="#334155" strokeWidth="1.5" />
-                
-                <polygon points="88.1,55.6 95.8,53.5 97.9,61.2 90.2,63.3" fill="none" stroke="#334155" strokeWidth="1" />
-                <polygon points="88.1,144.3 95.8,146.4 97.9,138.7 90.2,136.6" fill="none" stroke="#334155" strokeWidth="1" />
                 
                 <text x="14" y="80" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>A</text>
                 <text x="156" y="36" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>B</text>
@@ -1283,14 +1358,14 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
             svg={() => (
               <svg viewBox="0 0 200 200" className="w-full max-w-[240px]">
                 <circle cx="100" cy="100" r="80" fill="none" stroke="#64748b" strokeWidth="1" />
+                <polygon points="88.1,55.6 95.8,53.5 97.9,61.2 90.2,63.3" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <polygon points="88.1,144.3 95.8,146.4 97.9,138.7 90.2,136.6" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+
                 <line x1="24.8" y1="72.6" x2="151.4" y2="38.7" stroke="#334155" strokeWidth="1.5" />
                 <line x1="24.8" y1="127.4" x2="151.4" y2="161.3" stroke="#334155" strokeWidth="1.5" />
                 
                 <line x1="100" y1="100" x2="88.1" y2="55.6" stroke="#334155" strokeWidth="1.5" />
                 <line x1="100" y1="100" x2="88.1" y2="144.3" stroke="#334155" strokeWidth="1.5" />
-                
-                <polygon points="88.1,55.6 95.8,53.5 97.9,61.2 90.2,63.3" fill="none" stroke="#334155" strokeWidth="1" />
-                <polygon points="88.1,144.3 95.8,146.4 97.9,138.7 90.2,136.6" fill="none" stroke="#334155" strokeWidth="1" />
                 
                 {/* 相等距離標記 on OM and ON */}
                 <line x1="90" y1="78.8" x2="98" y2="76.8" stroke="#0ea5e9" strokeWidth="1.5" />
@@ -1318,12 +1393,12 @@ export const CirclePropertiesNotes = ({ activeSub }) => {
                 <line x1="13.4" y1="126.6" x2="93.4" y2="206.6" stroke="#334155" strokeWidth="1.5" />
                 
                 {/* Angle QAC double arc */}
-                <path d="M 61.9 148.9 A 20 20 0 0 1 57.5 170.7" fill="none" stroke="#334155" strokeWidth="1" />
-                <path d="M 65.6 147.4 A 24 24 0 0 1 60.4 173.6" fill="none" stroke="#334155" strokeWidth="1" />
+                <path d="M 61.9 148.9 A 20 20 0 0 1 57.5 170.7" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <path d="M 65.6 147.4 A 24 24 0 0 1 60.4 173.6" fill="none" stroke="#0ea5e9" strokeWidth="1" />
                 
                 {/* Angle ABC double arc */}
-                <path d="M 114.1 34.1 A 20 20 0 0 1 92.3 38.5" fill="none" stroke="#334155" strokeWidth="1" />
-                <path d="M 117.0 37.0 A 24 24 0 0 1 90.8 42.2" fill="none" stroke="#334155" strokeWidth="1" />
+                <path d="M 114.1 34.1 A 20 20 0 0 1 92.3 38.5" fill="none" stroke="#0ea5e9" strokeWidth="1" />
+                <path d="M 117.0 37.0 A 24 24 0 0 1 90.8 42.2" fill="none" stroke="#0ea5e9" strokeWidth="1" />
                 
                 <text x="25" y="165" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>A</text>
                 <text x="95" y="12" fill="#475569" fontSize="12" style={{ fontFamily: 'Times New Roman', fontStyle: 'italic' }}>B</text>

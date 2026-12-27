@@ -467,6 +467,7 @@ export const NOTES_DATA = {
         { id: 'discriminant', num: 1, title: '判別式與根的數目', color: 'blue' },
         { id: 'graph-relations', num: 2, title: 'Δ 與圖像 x 截距的關係', color: 'green' },
         { id: 'find-unknowns', num: 3, title: '求未知數 (k 取值範圍)', color: 'red' },
+        { id: 'roots-sum-product', num: 4, title: '兩根之和與兩根之積', color: 'purple' },
       ]
     },
     {
@@ -592,10 +593,9 @@ export const NOTES_DATA = {
       topic: 'CH15-16 排列與組合 + 概率',
       color: 'amber',
       subtopics: [
-        { id: 'perm-comb-concepts', num: 1, title: '1. 排列 (nPr) vs 組合 (nCr)', color: 'blue' },
-        { id: 'AND-OR-rules', num: 2, title: '2. 排列組合的基本法则 (AND / OR)', color: 'purple' },
-        { id: 'probability-advanced', num: 3, title: '3. 進階概率計算', color: 'rose' },
-        { id: 'at-least-rule', num: 4, title: '4. 「至少」題型', color: 'emerald' },
+        { id: 'two-way-method', num: 1, title: '1. 二分法', color: 'blue' },
+        { id: 'perm-comb-concepts', num: 2, title: '2. 排列與組合', color: 'purple' },
+        { id: 'probability-section', num: 3, title: '3. 概率', color: 'rose' },
       ]
     },
     {

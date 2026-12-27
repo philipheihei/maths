@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -23,8 +23,18 @@ const PermCombNotation = ({ symbol, total, selected }) => (
 export const ProbabilityF5Notes = ({ activeSub, onNavigate }) => {
   const s1 = useRef(null),
     s2 = useRef(null),
-    s3 = useRef(null),
-    s4 = useRef(null);
+    s3 = useRef(null);
+
+  useEffect(() => {
+    const refs = {
+      "two-way-method": s1,
+      "perm-comb-concepts": s2,
+      "probability-section": s3,
+    };
+    if (activeSub && refs[activeSub]?.current) {
+      refs[activeSub].current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [activeSub]);
 
   return (
     <>
@@ -37,7 +47,11 @@ export const ProbabilityF5Notes = ({ activeSub, onNavigate }) => {
         </p>
       </div>
       <div className="probability-f5-notes max-w-4xl mx-auto space-y-8 animate-fade-in text-left pb-16">
-        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div
+          id="two-way-method"
+          ref={s1}
+          className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 scroll-mt-24"
+        >
           <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-2">
             <span className="bg-indigo-100 text-indigo-700 w-8 h-8 rounded-full flex items-center justify-center text-lg shrink-0">
               1
@@ -118,7 +132,11 @@ export const ProbabilityF5Notes = ({ activeSub, onNavigate }) => {
             </div>
           </div>
         </div>
-        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div
+          id="perm-comb-concepts"
+          ref={s2}
+          className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 scroll-mt-24"
+        >
           <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-2">
             <span className="bg-purple-100 text-purple-700 w-8 h-8 rounded-full flex items-center justify-center text-lg shrink-0">
               2
@@ -832,7 +850,11 @@ export const ProbabilityF5Notes = ({ activeSub, onNavigate }) => {
             </div>
           </div>
         </div>
-        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div
+          id="probability-section"
+          ref={s3}
+          className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 scroll-mt-24"
+        >
           <h3 className="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2 border-b pb-3">
             <span className="bg-emerald-100 text-emerald-700 w-8 h-8 rounded-full flex items-center justify-center text-lg shrink-0">
               3

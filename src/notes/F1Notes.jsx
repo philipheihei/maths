@@ -111,7 +111,7 @@ export const BasicCalculationNotes = ({ activeSub }) => {
 
           <div className="bg-white rounded-lg p-4 border border-slate-200">
             <h3 className="font-bold text-blue-800 mb-4">3.2 質數</h3>
-            <p className="text-slate-700 mb-4">如果該數的因數只有 1 和該數字本身，就為質數。</p>
+            <p className="text-slate-700 mb-4">大於 1 的正整數，如果正因數只有 1 和本身，就稱為質數。</p>
             
             <div className="flex flex-col md:flex-row gap-6 items-start">
               <div className="flex-1 w-full max-w-sm">
@@ -134,7 +134,10 @@ export const BasicCalculationNotes = ({ activeSub }) => {
               <div className="flex-1 bg-red-50 p-4 rounded-lg border border-red-200">
                 <h4 className="font-bold text-red-700 mb-2">100以內的質數 - 快速記憶法</h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  熟記 2、3、5、7，再找出 6 的倍數前後位置的數，只要不是 5 或 7 的倍數，就一定是質數，總共有 25 個質數。
+                  熟記 2、3、5、7，再找出 6 的倍數前後位置的數；在 100 以內，這些候選數只要不是 5 或 7 的倍數，就一定是質數，總共有 25 個質數。
+                </p>
+                <p className="mt-3 rounded-md border border-red-200 bg-white px-3 py-2 text-sm font-bold text-red-700">
+                  注意：1 不是質數。
                 </p>
               </div>
             </div>

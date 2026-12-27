@@ -461,16 +461,16 @@ export const SimilarTrianglesNotes = ({ activeSub }) => {
                 <div>
                   <p className="text-red-700 font-bold mb-1">3. 以放大率找未知數：</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 font-bold text-lg ml-6 text-green-700 items-start">
-                    <div className="grid grid-cols-[1rem_auto_auto] gap-x-2 gap-y-3 items-center">
-                      <div></div>
+                    <div className="grid grid-cols-[3rem_1.5rem_1fr] gap-x-2 gap-y-3 items-center">
                       <div className="text-right"><Latex math="x" /></div>
-                      <div className="text-left"><Latex math="= 3(2)" /></div>
+                      <div className="text-center"><Latex math="=" /></div>
+                      <div className="text-left"><Latex math="3(2)" /></div>
                       <div></div>
-                      <div></div>
-                      <div className="text-left"><Latex math="= 6" /></div>
+                      <div className="text-center"><Latex math="=" /></div>
+                      <div className="text-left"><Latex math="6" /></div>
                     </div>
 
-                    <div className="grid grid-cols-[auto_auto_1fr] gap-x-2 gap-y-3 items-center">
+                    <div className="grid grid-cols-[3rem_1.5rem_1fr] gap-x-2 gap-y-3 items-center">
                       <div className="text-right"><Latex math="2y" /></div>
                       <div className="text-center"><Latex math="=" /></div>
                       <div className="text-left"><Latex math="8" /></div>
