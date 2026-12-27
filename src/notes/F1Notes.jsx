@@ -4303,15 +4303,15 @@ export const CongruentTrianglesNotes = ({ activeSub }) => {
                       <path d="M 0 0 L 0 60 L 50 60 Z" fill="#ebf8ff" stroke="#1e3a5f" strokeWidth="2" strokeLinejoin="round" />
                       <rect x="0" y="50" width="10" height="10" fill="none" stroke="#ef4444" strokeWidth="1.5" />
                       <line x1="-7" y1="30" x2="7" y2="30" stroke="#0ea5e9" strokeWidth="2" />
-                      <line x1="21" y1="53" x2="21" y2="67" stroke="#0ea5e9" strokeWidth="2" />
-                      <line x1="29" y1="53" x2="29" y2="67" stroke="#0ea5e9" strokeWidth="2" />
+                      <line x1="23" y1="53" x2="23" y2="67" stroke="#0ea5e9" strokeWidth="2" />
+                      <line x1="27" y1="53" x2="27" y2="67" stroke="#0ea5e9" strokeWidth="2" />
                     </g>
                     <g transform="translate(145, 15) scale(-1, 1)">
                       <path d="M 0 0 L 0 60 L 50 60 Z" fill="#ebf8ff" stroke="#1e3a5f" strokeWidth="2" strokeLinejoin="round" />
                       <rect x="0" y="50" width="10" height="10" fill="none" stroke="#ef4444" strokeWidth="1.5" />
                       <line x1="-7" y1="30" x2="7" y2="30" stroke="#0ea5e9" strokeWidth="2" />
-                      <line x1="21" y1="53" x2="21" y2="67" stroke="#0ea5e9" strokeWidth="2" />
-                      <line x1="29" y1="53" x2="29" y2="67" stroke="#0ea5e9" strokeWidth="2" />
+                      <line x1="23" y1="53" x2="23" y2="67" stroke="#0ea5e9" strokeWidth="2" />
+                      <line x1="27" y1="53" x2="27" y2="67" stroke="#0ea5e9" strokeWidth="2" />
                     </g>
                     <text x="165" y="45" fontSize="20" fontWeight="bold" fill="#dc2626" dominantBaseline="middle">SAS</text>
                   </svg>

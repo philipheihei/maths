@@ -225,7 +225,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
 
       <text x="138" y="64" fontSize="12" fill="#2563eb" textAnchor="middle" fontWeight="bold">斜線 AB</text>
       <text x="212" y="62" fontSize="12" fill="#ef4444" textAnchor="start" dominantBaseline="central" fontWeight="bold">垂直線 AH</text>
-      <text x="152" y="139" fontSize="12" fill="#0891b2" textAnchor="middle" dominantBaseline="central" fontWeight="bold">正射影 HB</text>
+      <text x="152" y="139" fontSize="12" fill="#0891b2" textAnchor="middle" dominantBaseline="central" fontWeight="bold">投影 HB</text>
     </svg>
   );
 
@@ -311,46 +311,47 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
   );
 
   const ThreePerpendicularSvg = () => (
-    <svg viewBox="16 12 346 168" className="w-full mx-auto">
+    <svg viewBox="0 0 380 190" className="w-full mx-auto">
       {/* Plane CDEF */}
-      <polygon points="40,165 270,165 340,75 125,75" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" strokeWidth="1.5" />
-      <text x="32" y="171" fontSize="12.5" fill="#f43f5e" textAnchor="end" fontWeight="bold">C</text>
-      <text x="276" y="171" fontSize="12.5" fill="#f43f5e" textAnchor="start" fontWeight="bold">D</text>
-      <text x="346" y="75" fontSize="12.5" fill="#f43f5e" textAnchor="start" dominantBaseline="central" fontWeight="bold">E</text>
-      <text x="119" y="72" fontSize="12.5" fill="#f43f5e" textAnchor="end" fontWeight="bold">F</text>
+      <polygon points="42,166 296,166 348,78 94,78" fill="rgba(241,245,249,0.75)" stroke="#64748b" strokeWidth="1.5" />
+      <text x="34" y="170" fontSize="12" fill="#475569" textAnchor="end" fontWeight="bold">C</text>
+      <text x="303" y="170" fontSize="12" fill="#475569" textAnchor="start" fontWeight="bold">D</text>
+      <text x="355" y="78" fontSize="12" fill="#475569" textAnchor="start" dominantBaseline="central" fontWeight="bold">E</text>
+      <text x="87" y="75" fontSize="12" fill="#475569" textAnchor="end" fontWeight="bold">F</text>
 
-      {/* Line l on plane passing exactly through B(100, 130) */}
-      <line x1="52" y1="98" x2="160" y2="170" stroke="#334155" strokeWidth="2" />
-      <text x="48" y="90" fontSize="12" fill="#334155" fontWeight="bold">直線 ℓ</text>
+      {/* Right-angle marks drawn before solid lines so line strokes stay crisp */}
+      {/* AH ⊥ HB at H */}
+      <polygon points="225,114 225,101 212.3,103.6 212.3,116.6" fill="rgba(100,116,139,0.18)" stroke="#64748b" strokeWidth="1.4" strokeLinejoin="round" />
+      {/* ℓ ⊥ HB at B (right/lower side) */}
+      <polygon points="128,134 140.7,131.4 151.1,139.3 138.3,141.9" fill="rgba(14,165,233,0.2)" stroke="#0ea5e9" strokeWidth="1.4" strokeLinejoin="round" />
+      {/* ℓ ⊥ AB at B (left/upper side) */}
+      <polygon points="128,134 136.9,124.5 126.5,116.6 117.7,126.1" fill="rgba(234,88,12,0.2)" stroke="#ea580c" strokeWidth="1.4" strokeLinejoin="round" />
 
-      {/* Perpendicular 1: AH perpendicular to pi */}
-      <line x1="210" y1="35" x2="210" y2="115" stroke="#ef4444" strokeWidth="2" strokeDasharray="4 4" />
-      <polyline points="210,102 197.1,103.8 197.1,116.8" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* Vertical height AH (dashed) */}
+      <line x1="225" y1="30" x2="225" y2="114" stroke="#64748b" strokeWidth="2" strokeDasharray="4 4" />
 
-      {/* Projection HB on plane */}
-      <line x1="210" y1="115" x2="100" y2="130" stroke="#0ea5e9" strokeWidth="2.5" />
+      {/* Line ℓ on plane CDEF passing through B(128, 134) */}
+      <line x1="91" y1="105" x2="165" y2="163" stroke="#059669" strokeWidth="2.4" strokeLinecap="round" />
 
-      {/* Perpendicular 2: l perpendicular to HB at B */}
-      <polyline points="110.8,137.2 123.7,135.5 112.9,128.2" fill="none" stroke="#0ea5e9" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* Projection HB on plane CDEF */}
+      <line x1="225" y1="114" x2="128" y2="134" stroke="#0ea5e9" strokeWidth="2.8" strokeLinecap="round" />
 
       {/* Slanted line AB in space */}
-      <line x1="210" y1="35" x2="100" y2="130" stroke="#dc2626" strokeWidth="2.5" />
-
-      {/* Perpendicular 3: l perpendicular to AB at B (highlighted conclusion) */}
-      <polyline points="115,140 128.6,128.2 113.6,118.2" fill="none" stroke="#dc2626" strokeWidth="1.5" strokeLinejoin="round" />
+      <line x1="225" y1="30" x2="128" y2="134" stroke="#ea580c" strokeWidth="2.8" strokeLinecap="round" />
 
       {/* Points */}
-      <circle cx="210" cy="35" r="4" fill="#ef4444" />
-      <circle cx="210" cy="115" r="3.5" fill="#ef4444" />
-      <circle cx="100" cy="130" r="4" fill="#334155" />
+      <circle cx="225" cy="30" r="3.5" fill="#ea580c" />
+      <circle cx="225" cy="114" r="3.5" fill="#0ea5e9" />
+      <circle cx="128" cy="134" r="3.5" fill="#0f172a" />
 
       {/* Labels */}
-      <text x="210" y="25" fontSize="13" fill="#ef4444" textAnchor="middle" fontWeight="bold">A</text>
-      <text x="221" y="119" fontSize="13" fill="#ef4444" fontWeight="bold">H</text>
-      <text x="86" y="135" fontSize="13" fill="#334155" textAnchor="end" fontWeight="bold">B</text>
-      <text x="223" y="64" fontSize="11.5" fill="#ef4444" fontWeight="bold">① AH ⊥ 平面 CDEF</text>
-      <text x="160" y="140" fontSize="11.5" fill="#0ea5e9" fontWeight="bold">② ℓ ⊥ HB</text>
-      <text x="132" y="52" fontSize="11.5" fill="#dc2626" textAnchor="end" fontWeight="bold">③ 得出 ℓ ⊥ AB</text>
+      <text x="225" y="19" fontSize="13" fill="#ea580c" textAnchor="middle" fontWeight="bold">A</text>
+      <text x="236" y="117" fontSize="13" fill="#0ea5e9" fontWeight="bold">H</text>
+      <text x="112" y="140" fontSize="13" fill="#0f172a" textAnchor="end" fontWeight="bold">B</text>
+      <text x="96" y="103" fontSize="12.5" fill="#059669" textAnchor="end" fontWeight="bold">ℓ</text>
+      <text x="163" y="70" fontSize="12" fill="#ea580c" textAnchor="end" fontWeight="bold">斜線 AB</text>
+      <text x="236" y="68" fontSize="11.5" fill="#64748b" fontWeight="bold">垂線 AH</text>
+      <text x="190" y="139" fontSize="12" fill="#0ea5e9" textAnchor="middle" fontWeight="bold">投影 HB</text>
     </svg>
   );
 
@@ -669,12 +670,12 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
       <CollapsibleSection id="three-dimensional" title="3. 三維立體" num={3} color="cyan" activeSub={activeSub} sectionRef={s3}>
         <div className="space-y-8">
           <section id="projection" ref={s4} className="space-y-4 scroll-mt-24">
-            <h3 className="text-lg font-bold text-cyan-700 border-b border-cyan-100 pb-2">3.1 正射影</h3>
+            <h3 className="text-lg font-bold text-cyan-700 border-b border-cyan-100 pb-2">3.1 投影</h3>
           <div className="bg-cyan-50 rounded-lg p-4 border border-cyan-200">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
               <div>
-                <h3 className="font-bold text-cyan-900 mb-2 text-lg">點與線段的正射影</h3>
-                <p className="text-slate-700">點 A 在平面 CDEF 上的正射影，是由 A 向平面 CDEF 作垂線所得的垂足 H，即 <Latex math="AH\perp\text{平面 }CDEF" inline />。若 B 在平面 CDEF 上，斜線段 AB 在平面 CDEF 上的正射影就是 HB。</p>
+                <h3 className="font-bold text-cyan-900 mb-2 text-lg">點與線段的投影</h3>
+                <p className="text-slate-700">點 A 在平面 CDEF 上的投影，是由 A 向平面 CDEF 作垂線所得的垂足 H，即 <Latex math="AH\perp\text{平面 }CDEF" inline />。若 B 在平面 CDEF 上，斜線段 AB 在平面 CDEF 上的投影就是 HB。</p>
                 <p className="text-slate-700 mt-2">因此 <Latex math="\triangle AHB" inline /> 是直角三角形，斜線 AB、垂直高度 AH 和投影 HB 滿足：</p>
                 <div className="bg-white rounded-lg p-3 mt-2 border border-cyan-100">
                   <Latex math="AB^2=AH^2+HB^2" block />
@@ -689,25 +690,25 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
           <div className="bg-white rounded-lg p-4 border border-slate-200">
             <h3 className="font-bold text-slate-800 mb-2">快速判斷</h3>
             <ul className="list-disc pl-5 space-y-1 text-slate-700">
-              <li><Latex math="AB\perp\text{平面 }CDEF" inline />：AB 的正射影縮成一點。</li>
-              <li><Latex math="AB\parallel\text{平面 }CDEF" inline />：AB 的正射影與 AB 平行且等長。</li>
+              <li><Latex math="AB\perp\text{平面 }CDEF" inline />：AB 的投影縮成一點。</li>
+              <li><Latex math="AB\parallel\text{平面 }CDEF" inline />：AB 的投影與 AB 平行且等長。</li>
               <li>求立體圖形中的投影時，先找垂足；位於平面上的端點投影仍是它本身。</li>
             </ul>
           </div>
           </section>
 
           <section id="line-plane-angle" ref={s5} className="space-y-4 scroll-mt-24">
-            <h3 className="text-lg font-bold text-blue-700 border-b border-blue-100 pb-2">3.2 直線與平面角</h3>
+            <h3 className="text-lg font-bold text-blue-700 border-b border-blue-100 pb-2">3.2 直線與平面的交角</h3>
         <div className="space-y-4">
           <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
               <div>
                 <h3 className="font-bold text-blue-900 mb-2 text-lg">定義與公式</h3>
-                <p className="text-slate-700">若斜線 AB 與平面 CDEF 相交於 B，而 A 向平面 CDEF 的垂足是 H，則 AB 在平面 CDEF 上的正射影是 BH。AB 與平面 CDEF 的夾角 θ，就是斜線 AB 與其正射影 BH 的較小夾角 <Latex math="\angle ABH" inline />。</p>
-                <p className="text-sm text-slate-600 mt-2">若 <Latex math="AB\perp\text{平面 }CDEF" inline />，正射影縮成一點，線面角直接是 <Latex math="90^\circ" inline />；此時不能使用分母含投影長 BH 的 tan 公式。</p>
+                <p className="text-slate-700">若斜線 AB 與平面 CDEF 相交於 B，而 A 向平面 CDEF 的垂足是 H，則 AB 在平面 CDEF 上的投影是 BH。AB 與平面 CDEF 的交角 θ，就是斜線 AB 與其投影 BH 所成的角 <Latex math="\angle ABH" inline />。</p>
+                <p className="text-sm text-slate-600 mt-2">若 <Latex math="AB\perp\text{平面 }CDEF" inline />，投影縮成一點，交角直接是 <Latex math="90^\circ" inline />；此時不能使用分母含投影長 BH 的 tan 公式。</p>
                 <div className="bg-white rounded-lg p-3 mt-3 border border-blue-100 space-y-1">
                   <Latex math="\sin\theta=\frac{AH}{AB},\qquad \cos\theta=\frac{BH}{AB},\qquad \tan\theta=\frac{AH}{BH}" block />
-                  <p className="text-sm text-slate-600">θ 是線面角；<Latex math="AH" inline /> 是垂直高度，<Latex math="BH" inline /> 是投影長，<Latex math="AB" inline /> 是斜線長。</p>
+                  <p className="text-sm text-slate-600">θ 是直線 AB 與平面 CDEF 的交角；<Latex math="AH" inline /> 是垂直高度，<Latex math="BH" inline /> 是投影長，<Latex math="AB" inline /> 是斜線長。</p>
                 </div>
               </div>
               <div className="bg-white rounded-lg p-3 border border-blue-100 flex items-center justify-center">
@@ -720,7 +721,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
             <ol className="list-decimal pl-5 space-y-1 text-slate-700">
               <li>確認所求斜線，以及它所在的平面。</li>
               <li>從斜線的平面外端點作垂線，標出垂足。</li>
-              <li>找出斜線在平面上的正射影；線面角就是斜線與投影的夾角。</li>
+              <li>找出斜線在平面上的投影；交角就是斜線與投影所成的角。</li>
               <li>在由斜線、高度和投影組成的直角三角形中選用 sin、cos 或 tan。</li>
             </ol>
           </div>
@@ -750,22 +751,42 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
               </div>
             </div>
           </div>
-          <p className="text-sm text-slate-600">立體題若問「側面與底面的夾角」，交線是側面和底面的公共邊；在兩個平面內分別找垂直這條公共邊的線，便能把二面角轉成平面三角形中的角。</p>
+          <p className="text-sm text-slate-600">立體題若問「側面與底面的交角」，交線是側面和底面的公共邊；在兩個平面內分別找垂直這條公共邊的線，便能把二面角轉成平面三角形中的角。</p>
         </div>
           </section>
 
           <section id="three-perpendicular" ref={s7} className="space-y-4 scroll-mt-24">
-            <h3 className="text-lg font-bold text-rose-700 border-b border-rose-100 pb-2">3.4 三垂線定理</h3>
+            <h3 className="text-lg font-bold text-rose-700 border-b border-rose-100 pb-2 flex items-center gap-2">
+              <span>3.4 三垂線定理</span>
+              <span className="text-xs font-medium bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">常用技巧</span>
+            </h3>
         <div className="space-y-4">
           <div className="bg-rose-50 rounded-lg p-4 border border-rose-200">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-              <div>
-                <h3 className="font-bold text-rose-900 mb-2 text-lg">定理</h3>
-                <p className="text-slate-700">設 <Latex math="AH\perp\text{平面 }CDEF" inline />，H 是 A 在平面 CDEF 上的垂足；B 在平面 CDEF 上，所以斜線 AB 在平面 CDEF 上的正射影是 HB。若平面 CDEF 內的直線 ℓ 通過 B，並且 <Latex math="\ell\perp HB" inline />，則 <Latex math="\ell\perp AB" inline />。</p>
-                <div className="bg-white rounded-lg p-3 mt-3 border border-rose-100">
-                  <Latex math="\ell\subset\text{平面 }CDEF,\quad \ell\cap HB=B,\quad \ell\perp HB\quad\Longrightarrow\quad \ell\perp AB" block />
-                  <p className="text-sm text-slate-600">反過來，若 ℓ 在平面 CDEF 內、通過 B，且 <Latex math="\ell\perp AB" inline />，也可推出 <Latex math="\ell\perp HB" inline />。</p>
+              <div className="space-y-3">
+                <h3 className="font-bold text-rose-900 text-lg">定理內容</h3>
+                <p className="text-slate-700 leading-relaxed">
+                  考慮<span className="font-bold text-orange-600">斜線 AB</span>及其在平面 CDEF 上的
+                  <span className="font-bold text-sky-600">投影 HB</span>。兩者與平面 CDEF 內的直線
+                  <span className="font-bold text-emerald-600">ℓ</span> 相交於同一點 B。
+                </p>
+                <div className="bg-white rounded-lg p-3 border border-rose-100 space-y-2 text-slate-800">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-bold text-slate-700">(i)</span>
+                    <span>
+                      若 <span className="font-bold text-sky-600">HB</span> ⊥ <span className="font-bold text-emerald-600">ℓ</span>，則 <span className="font-bold text-orange-600">AB</span> ⊥ <span className="font-bold text-emerald-600">ℓ</span>。
+                    </span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-bold text-slate-700">(ii)</span>
+                    <span>
+                      若 <span className="font-bold text-orange-600">AB</span> ⊥ <span className="font-bold text-emerald-600">ℓ</span>，則 <span className="font-bold text-sky-600">HB</span> ⊥ <span className="font-bold text-emerald-600">ℓ</span>。
+                    </span>
+                  </div>
                 </div>
+                <p className="text-sm text-slate-600">
+                  記憶提示：<span className="font-bold text-orange-600">斜線</span>與<span className="font-bold text-sky-600">投影</span>會同時垂直（或同時不垂直）於平面內的 <span className="font-bold text-emerald-600">ℓ</span>，知其一即可推另一個。
+                </p>
               </div>
               <div className="bg-white rounded-lg p-3 border border-rose-100 flex items-center justify-center">
                 <ThreePerpendicularSvg />
@@ -773,11 +794,11 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
             </div>
           </div>
           <div className="bg-white rounded-lg p-4 border border-slate-200">
-            <h3 className="font-bold text-slate-800 mb-2">套用前檢查</h3>
+            <h3 className="font-bold text-slate-800 mb-2">使用前核對</h3>
             <ul className="list-disc pl-5 space-y-1 text-slate-700">
-              <li>ℓ 必須在指定平面 CDEF 內，並在斜線與平面的交點 B 通過。</li>
-              <li>先找出斜線的正射影 HB，再證明 <Latex math="\ell\perp HB" inline />；不能只憑立體圖看起來垂直。</li>
-              <li>結論是 <Latex math="\ell\perp AB" inline />，可用來建立直角三角形或證明空間兩線垂直。</li>
+              <li>確定直線 <span className="font-bold text-emerald-600">ℓ</span> 位於平面 CDEF 內，並且穿過交點 B。</li>
+              <li>必須以幾何條件證明垂直（例如題目已給長方形或已知直角），不可單憑立體圖的視覺效果判斷。</li>
+              <li>結論可直接用來確認直角三角形的位置，或證明空間中兩條直線垂直。</li>
             </ul>
           </div>
         </div>
@@ -787,14 +808,14 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
             <h3 className="text-lg font-bold text-indigo-700 border-b border-indigo-100 pb-2">3.5 三維立體綜合題</h3>
         <div className="space-y-4">
           <div className="bg-indigo-50 rounded-lg p-4 border border-indigo-200">
-            <h3 className="font-bold text-indigo-900 mb-2 text-lg">例 1：長方體內的線面角</h3>
-            <p className="text-slate-700">長方體的底面為 ABCD，頂面為 EFGH。AB = 8 cm、BC = 6 cm、AE = 5 cm，且 AE 垂直底面 ABCD。求體對角線 AG 與底面 ABCD 的夾角 θ，以及 AG 的長度。</p>
+            <h3 className="font-bold text-indigo-900 mb-2 text-lg">例 1：長方體內直線與平面的交角</h3>
+            <p className="text-slate-700">長方體的底面為 ABCD，頂面為 EFGH。AB = 8 cm、BC = 6 cm、AE = 5 cm，且 AE 垂直底面 ABCD。求體對角線 AG 與底面 ABCD 的交角 θ，以及 AG 的長度。</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mt-3">
               <div className="bg-white rounded-lg p-3 border border-indigo-100 flex items-center justify-center">
                 <CuboidSvg />
               </div>
               <div className="bg-white rounded-lg p-4 space-y-1 border border-indigo-100">
-                <Step math="\text{投影：}\ AG\text{ 在底面上的正射影是 }AC" alignEq={false} />
+                <Step math="\text{投影：}\ AG\text{ 在底面上的投影是 }AC" alignEq={false} />
                 <Step math="AC=\sqrt{8^2+6^2}=10\text{ cm}" />
                 <Step math="AG=\sqrt{AC^2+CG^2}=\sqrt{10^2+5^2}=5\sqrt{5}\approx11.2\text{ cm}" />
                 <Step math="\tan\theta=\frac{CG}{AC}=\frac{5}{10}" />
@@ -805,7 +826,7 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
 
           <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
             <h3 className="font-bold text-purple-900 mb-2 text-lg">例 2：正四角錐的二面角</h3>
-            <p className="text-slate-700">正四角錐的頂點為 S，底面為正方形 ABCD，底面邊長為 12 cm。O 是正方形底面的中心，SO = 8 cm 且 <Latex math="SO\perp ABCD" inline />。求側面 SAB 與底面 ABCD 的夾角 θ。</p>
+            <p className="text-slate-700">正四角錐的頂點為 S，底面為正方形 ABCD，底面邊長為 12 cm。O 是正方形底面的中心，SO = 8 cm 且 <Latex math="SO\perp ABCD" inline />。求側面 SAB 與底面 ABCD 的交角 θ。</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mt-3">
               <div className="bg-white rounded-lg p-3 border border-purple-100 flex items-center justify-center">
                 <PyramidSvg />
@@ -821,14 +842,14 @@ export const TrigApplicationsF4Notes = ({ activeSub }) => {
           </div>
 
           <div className="bg-rose-50 rounded-lg p-4 border border-rose-200">
-            <h3 className="font-bold text-rose-900 mb-2 text-lg">例 3：用三垂線定理證明並求線面角</h3>
-            <p className="text-slate-700">在三角錐中，頂點為 S，底面為三角形 ABC。<Latex math="SA\perp\text{平面 }ABC" inline />、SA = 12 cm、AB = 5 cm、BC = 8 cm，且 <Latex math="AB\perp BC" inline />。求 SB，證明 <Latex math="BC\perp SB" inline />，並求 SB 與平面 ABC 的夾角 θ。</p>
+            <h3 className="font-bold text-rose-900 mb-2 text-lg">例 3：用三垂線定理證明並求直線與平面的交角</h3>
+            <p className="text-slate-700">在三角錐中，頂點為 S，底面為三角形 ABC。<Latex math="SA\perp\text{平面 }ABC" inline />、SA = 12 cm、AB = 5 cm、BC = 8 cm，且 <Latex math="AB\perp BC" inline />。求 SB，證明 <Latex math="BC\perp SB" inline />，並求 SB 與平面 ABC 的交角 θ。</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mt-3">
               <div className="bg-white rounded-lg p-3 border border-rose-100 flex items-center justify-center">
                 <TetrahedronSvg />
               </div>
               <div className="bg-white rounded-lg p-4 space-y-1 border border-rose-100">
-                <Step math="\text{SB 在底面上的正射影是 }AB" alignEq={false} />
+                <Step math="\text{投影：}\ SB\text{ 在底面上的投影是 }AB" alignEq={false} />
                 <Step math="AB\perp BC\quad\Longrightarrow\quad SB\perp BC\quad(\text{三垂線定理})" alignEq={false} />
                 <Step math="SB=\sqrt{SA^2+AB^2}=\sqrt{12^2+5^2}=13\text{ cm}" />
                 <Step math="\theta=\angle SBA,\quad\tan\theta=\frac{SA}{AB}=\frac{12}{5}" />

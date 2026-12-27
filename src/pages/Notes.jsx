@@ -2,424 +2,168 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home as HomeIcon, ChevronDown, ChevronRight } from 'lucide-react';
 import { NOTES_DATA, NOTES_COMPONENTS, getNotesForLevel } from '../notes/notesData';
+import { loadKatexOnce } from '../utils/katexLoader';
 
-const PRINT_PAGE_CONTENT_HEIGHT_MM = 255;
-const PRINT_PAGE_CONTENT_HEIGHT_PX = Math.round((PRINT_PAGE_CONTENT_HEIGHT_MM / 25.4) * 96);
-const PRINT_ROUNDED_BLOCK_SELECTOR = '.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl';
+const PAGED_JS_PRINT_CSS = `
+  @page {
+    size: A4 portrait;
+    margin: 10mm 9mm 14mm 9mm;
 
-const scopeSvgReferences = (markup, scope) => {
-  if (!markup || typeof document === 'undefined') return markup;
-
-  const template = document.createElement('template');
-  template.innerHTML = markup;
-  const referencedIds = new Set();
-
-  template.content.querySelectorAll('*').forEach((element) => {
-    Array.from(element.attributes).forEach((attribute) => {
-      for (const match of attribute.value.matchAll(/url\(#([^)]+)\)/g)) {
-        referencedIds.add(match[1]);
-      }
-      if ((attribute.name === 'href' || attribute.name === 'xlink:href') && attribute.value.startsWith('#')) {
-        referencedIds.add(attribute.value.slice(1));
-      }
-    });
-  });
-
-  const idMap = new Map();
-  template.content.querySelectorAll('[id]').forEach((element) => {
-    if (referencedIds.has(element.id)) {
-      const scopedId = `print-${scope}-${element.id}`.replace(/[^A-Za-z0-9_-]/g, '-');
-      idMap.set(element.id, scopedId);
-      element.id = scopedId;
+    @bottom-left {
+      content: string(chapter-title);
+      font-size: 9pt;
+      color: #64748b;
     }
-  });
 
-  if (idMap.size > 0) {
-    template.content.querySelectorAll('*').forEach((element) => {
-      Array.from(element.attributes).forEach((attribute) => {
-        let value = attribute.value.replace(/url\(#([^)]+)\)/g, (match, id) => (
-          idMap.has(id) ? `url(#${idMap.get(id)})` : match
-        ));
-        if ((attribute.name === 'href' || attribute.name === 'xlink:href') && value.startsWith('#')) {
-          const id = value.slice(1);
-          if (idMap.has(id)) value = `#${idMap.get(id)}`;
-        }
-        if (value !== attribute.value) element.setAttribute(attribute.name, value);
-      });
-    });
+    @bottom-right {
+      content: "p." counter(page) " / " counter(pages);
+      font-size: 9pt;
+      color: #64748b;
+    }
   }
 
-  return template.innerHTML;
+  .print-chapter-running-title {
+    string-set: chapter-title content();
+  }
+
+  .print-topic-chapter {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-topic-chapter:first-of-type {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .print-topic-chapter .print-section-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-topic-chapter h1,
+  .print-topic-chapter h2,
+  .print-topic-chapter h3,
+  .print-topic-chapter h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-topic-chapter .rounded-lg,
+  .print-topic-chapter .rounded-xl,
+  .print-topic-chapter tr,
+  .print-topic-chapter pre,
+  .print-topic-chapter blockquote,
+  .print-topic-chapter svg,
+  .print-topic-chapter img,
+  .print-topic-chapter .katex-display {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-topic-chapter p,
+  .print-topic-chapter li {
+    orphans: 3;
+    widows: 3;
+  }
+`;
+
+const clearPagedJsStyles = () => {
+  document.querySelectorAll('style[data-pagedjs-inserted-styles]').forEach((el) => el.remove());
 };
 
-const paginatePrintContent = (source, pageHeight) => {
-  const sourceRect = source.getBoundingClientRect();
-  const childBottoms = Array.from(source.children).map((element) => (
-    element.getBoundingClientRect().bottom - sourceRect.top
-  ));
-  const contentHeight = Math.max(
-    1,
-    ...childBottoms,
-    childBottoms.length ? 0 : source.scrollHeight,
-  );
-  const resolvedPageHeight = pageHeight || PRINT_PAGE_CONTENT_HEIGHT_PX;
-  const roundedBlocks = Array.from(source.querySelectorAll(PRINT_ROUNDED_BLOCK_SELECTOR))
-    .filter((element) => ['DIV', 'SECTION', 'ARTICLE', 'ASIDE', 'LI', 'TABLE', 'PRE', 'BLOCKQUOTE'].includes(element.tagName))
-    .map((element) => {
-      const rect = element.getBoundingClientRect();
-      return {
-        element,
-        top: Math.round(rect.top - sourceRect.top),
-        bottom: Math.round(rect.bottom - sourceRect.top),
-        height: Math.round(rect.height),
-        allowSplit: false,
-      };
-    })
-    .filter(({ top, bottom, height }) => top >= 0 && bottom <= contentHeight + 1 && height >= 24);
-
-  const sectionLeadRanges = Array.from(source.querySelectorAll('.print-section-content'))
-    .map((content) => {
-      const header = content.previousElementSibling;
-      const firstLead = Array.from(content.querySelectorAll('h3, h4, h5, p, li, table, svg, img'))
-        .find((element) => element.getBoundingClientRect().height > 0)
-        || content.firstElementChild;
-      if (!header || !firstLead) return null;
-
-      const headerRect = header.getBoundingClientRect();
-      const firstLeadRect = firstLead.getBoundingClientRect();
-      const firstLeadHeading = firstLead.matches('h3, h4, h5') ? firstLead : null;
-      const firstLeadSiblings = Array.from(firstLeadHeading?.parentElement?.children || []);
-      const firstLeadIndex = firstLeadSiblings.indexOf(firstLeadHeading);
-      const firstLeadContent = firstLeadHeading
-        ? firstLeadSiblings
-          .slice(firstLeadIndex + 1)
-          .find((element) => element.getBoundingClientRect().height > 0)
-        : null;
-      const firstLeadContentRect = firstLeadContent?.getBoundingClientRect();
-      const firstLeadContentIsOversized = firstLeadContentRect?.height > resolvedPageHeight;
-      const firstRoundedBlock = roundedBlocks
-        .filter(({ element }) => content.contains(element) && element.contains(firstLead))
-        .sort((a, b) => a.height - b.height)[0];
-      const top = Math.round(Math.min(headerRect.top, firstLeadRect.top) - sourceRect.top);
-      const bottom = Math.round(Math.max(
-        headerRect.bottom,
-        firstLeadRect.bottom,
-        firstLeadContentIsOversized
-          ? firstLeadContentRect.top
-          : Math.max(
-            firstLeadContentRect?.bottom || firstLeadRect.bottom,
-            firstRoundedBlock && firstRoundedBlock.height <= resolvedPageHeight
-              ? firstRoundedBlock.bottom
-              : firstLeadRect.bottom,
-          ),
-      ) - sourceRect.top);
-
-      if (firstRoundedBlock && firstRoundedBlock.bottom - top > resolvedPageHeight) {
-        firstRoundedBlock.allowSplit = true;
-      }
-
-      const firstLeadCanSplit = firstLeadContentIsOversized || firstRoundedBlock?.allowSplit;
-
-      return {
-        top,
-        bottom,
-        firstRoundedBlock,
-        allowSplit: Boolean(firstLeadCanSplit),
-      };
-    })
-    .filter((range) => range && range.top >= 0 && range.bottom <= contentHeight + 1 && range.bottom > range.top);
-
-  const topicHeading = source.querySelector('h1');
-  const firstSectionContent = source.querySelector('.print-section-content');
-  const firstSection = firstSectionContent?.parentElement;
-  const firstSectionBlock = firstSection
-    ? roundedBlocks.find(({ element }) => element === firstSection)
-    : null;
-  if (topicHeading && firstSection) {
-    const topicHeadingRect = topicHeading.getBoundingClientRect();
-    const topicHeadingBlock = roundedBlocks
-      .filter(({ element, height }) => height <= resolvedPageHeight && element.contains(topicHeading))
-      .sort((a, b) => a.height - b.height)[0];
-    const topicTop = Math.round(Math.min(
-      topicHeadingRect.top,
-      topicHeadingBlock?.element.getBoundingClientRect().top ?? topicHeadingRect.top,
-    ) - sourceRect.top);
-    const firstSectionBottom = Math.round(firstSection.getBoundingClientRect().bottom - sourceRect.top);
-    if (firstSectionBlock && firstSectionBottom - topicTop > resolvedPageHeight) {
-      firstSectionBlock.allowSplit = true;
-    }
-  }
-
-  sectionLeadRanges.forEach((range) => {
-    if (range.firstRoundedBlock?.allowSplit) range.allowSplit = true;
-    if (firstSection
-      && range.firstRoundedBlock?.element
-      && firstSection.contains(range.firstRoundedBlock.element)
-      && firstSectionBlock?.allowSplit) {
-      range.firstRoundedBlock.allowSplit = true;
-      range.allowSplit = true;
-    }
-  });
-
-  const headingLeadRanges = Array.from(source.querySelectorAll('h1, h2, h3, h4, h5'))
-    .map((heading) => {
-      const isTopicHeading = heading.tagName === 'H2';
-      const siblings = Array.from(heading.parentElement?.children || []);
-      const headingIndex = siblings.indexOf(heading);
-      let firstContent = siblings
-        .slice(headingIndex + 1)
-        .find((element) => element.getBoundingClientRect().height > 0);
-
-      if (!firstContent) {
-        let container = heading.parentElement;
-        while (container && container !== source && !firstContent) {
-          const containerSiblings = Array.from(container.parentElement?.children || []);
-          const containerIndex = containerSiblings.indexOf(container);
-          firstContent = containerSiblings
-            .slice(containerIndex + 1)
-            .find((element) => element.getBoundingClientRect().height > 0);
-          container = container.parentElement;
-        }
-      }
-
-      if (isTopicHeading && firstContent?.classList.contains('print-section-content')) return null;
-      if (!firstContent) return null;
-
-      const headingRect = heading.getBoundingClientRect();
-      const isFlowWrapper = typeof firstContent.className === 'string'
-        && /\bspace-y-\d+\b/.test(firstContent.className);
-      const firstContentUnit = isFlowWrapper
-        ? Array.from(firstContent.children)
-          .find((element) => element.getBoundingClientRect().height > 0)
-        || firstContent
-        : firstContent;
-      const firstContentRect = firstContentUnit.getBoundingClientRect();
-      const headingBlock = roundedBlocks
-        .filter(({ element, height }) => height <= resolvedPageHeight && element.contains(heading))
-        .sort((a, b) => a.height - b.height)[0];
-      const firstContentBlock = roundedBlocks
-        .find(({ element }) => element === firstContentUnit);
-      const top = Math.round(Math.min(
-        headingRect.top,
-        headingBlock?.element.getBoundingClientRect().top ?? headingRect.top,
-      ) - sourceRect.top);
-      const bottom = Math.round(Math.max(headingRect.bottom, firstContentRect.bottom) - sourceRect.top);
-      if (firstContentBlock && bottom - top > resolvedPageHeight && firstContentBlock.height <= resolvedPageHeight) {
-        firstContentBlock.allowSplit = true;
-      }
-      const allowSplit = (firstContentRect.height > resolvedPageHeight
-        && !(firstContentBlock && firstContentBlock.height > resolvedPageHeight)
-        || firstContentBlock?.allowSplit);
-
-      return { top, bottom, allowSplit };
-    })
-    .filter((range) => range && range.top >= 0 && range.bottom <= contentHeight + 1 && range.bottom > range.top);
-
-  const tableBlocks = Array.from(source.querySelectorAll('table, tr'))
-    .map((element) => {
-      const rect = element.getBoundingClientRect();
-      return {
-        element,
-        top: Math.round(rect.top - sourceRect.top),
-        bottom: Math.round(rect.bottom - sourceRect.top),
-        height: Math.round(rect.height),
-        allowSplit: false,
-      };
-    })
-    .filter(({ top, bottom, height }) => top >= 0 && bottom <= contentHeight + 1 && height >= 18);
-  const atomBlocks = Array.from(source.querySelectorAll('svg, img, canvas, .katex-display'))
-    .map((element) => {
-      const rect = element.getBoundingClientRect();
-      return {
-        element,
-        top: Math.round(rect.top - sourceRect.top),
-        bottom: Math.round(rect.bottom - sourceRect.top),
-        height: Math.round(rect.height),
-        allowSplit: false,
-      };
-    })
-    .filter(({ top, bottom, height }) => top >= 0 && bottom <= contentHeight + 1 && height >= 18);
-  const protectedBlocks = [...roundedBlocks, ...tableBlocks, ...atomBlocks];
-
-  roundedBlocks.forEach(({ element, height, allowSplit }) => {
-    element.classList.toggle('print-oversized-rounded', height > resolvedPageHeight || allowSplit);
-  });
-
-  if (contentHeight <= resolvedPageHeight) {
-    return { contentHeight, offsets: [0] };
-  }
-
-  const candidateOffsets = new Set([0, contentHeight]);
-  const sourceTop = sourceRect.top;
-  const addCandidate = (element) => {
-    const elementTop = Math.round(element.getBoundingClientRect().top - sourceTop);
-    if (elementTop > 8 && elementTop < contentHeight - 1) {
-      candidateOffsets.add(elementTop);
-    }
+const waitForAnimationFrames = (count = 2) => new Promise((resolve) => {
+  const step = (remaining) => {
+    if (remaining <= 0) resolve();
+    else requestAnimationFrame(() => step(remaining - 1));
   };
+  step(count);
+});
 
-  Array.from(source.children).forEach(addCandidate);
-  source.querySelectorAll('.print-section-content > *, [data-print-break]').forEach(addCandidate);
-  protectedBlocks.forEach(({ top }) => candidateOffsets.add(top));
-  sectionLeadRanges.forEach(({ top }) => candidateOffsets.add(top));
-  headingLeadRanges.forEach(({ top }) => candidateOffsets.add(top));
-
-  const sortedCandidates = Array.from(candidateOffsets).sort((a, b) => a - b);
-  const isSafeOffset = (offset) => (
-    protectedBlocks.every(({ top, bottom, height, allowSplit }) => (
-      height > resolvedPageHeight || allowSplit || offset <= top + 1 || offset >= bottom - 1
-    ))
-    && sectionLeadRanges.every(({ top, bottom, allowSplit }) => (
-      allowSplit || offset <= top + 1 || offset >= bottom - 1
-    ))
-    && headingLeadRanges.every(({ top, bottom, allowSplit }) => (
-      allowSplit || offset <= top + 1 || offset >= bottom - 1
-    ))
-  );
-  const offsets = [0];
-  let currentOffset = 0;
-
-  while (currentOffset < contentHeight - 1) {
-    const targetOffset = currentOffset + resolvedPageHeight;
-    if (targetOffset >= contentHeight) break;
-
-    const protectedBlocksCrossingTarget = protectedBlocks
-      .filter(({ top, bottom, height, allowSplit }) => (
-        height <= resolvedPageHeight
-        && !allowSplit
-        && top > currentOffset + 8
-        && top < targetOffset
-        && bottom > targetOffset
-      ))
-      .sort((a, b) => a.top - b.top);
-    const sectionLeadCrossingTarget = sectionLeadRanges
-      .filter(({ top, bottom, allowSplit }) => (
-        !allowSplit
-        && top > currentOffset + 8
-        && top < targetOffset
-        && bottom > targetOffset
-      ))
-      .sort((a, b) => a.top - b.top);
-    const headingLeadCrossingTarget = headingLeadRanges
-      .filter(({ top, bottom, allowSplit }) => (
-        !allowSplit
-        && top > currentOffset + 8
-        && top < targetOffset
-        && bottom > targetOffset
-      ))
-      .sort((a, b) => a.top - b.top);
-    const leadCrossingTarget = [...sectionLeadCrossingTarget, ...headingLeadCrossingTarget]
-      .sort((a, b) => a.top - b.top);
-    const candidatesBeforeTarget = sortedCandidates.filter((candidate) => (
-      candidate >= currentOffset + resolvedPageHeight * 0.68
-      && candidate <= targetOffset
-      && isSafeOffset(candidate)
-    ));
-    const forcedBreaks = [
-      protectedBlocksCrossingTarget[0]?.top,
-      leadCrossingTarget[0]?.top,
-    ].filter((offset) => offset !== undefined);
-    const nextOffset = forcedBreaks.length
-      ? Math.min(...forcedBreaks)
-      : (candidatesBeforeTarget.length ? candidatesBeforeTarget[candidatesBeforeTarget.length - 1] : targetOffset);
-
-    offsets.push(nextOffset);
-    currentOffset = nextOffset;
-  }
-
-  return { contentHeight, offsets };
-};
-
-const PrintSource = React.memo(({ TopicComponent, sourceRef }) => (
-  <div ref={sourceRef} className="print-source-content print-pagination-source print-topic-page">
-    <TopicComponent activeSub={null} onNavigate={() => {}} />
-  </div>
-));
-
-const PrintTopicPages = ({ topic, TopicComponent, pageOffset = 0, onPageCount }) => {
-  const sourceRef = useRef(null);
-  const pageSizeRef = useRef(null);
-  const onPageCountRef = useRef(onPageCount);
-  const [pagination, setPagination] = useState({ markup: '', pageMarkup: [], contentHeight: 0, offsets: [], pageHeight: 0 });
+const PagedPrintDocument = ({ printSelection, printTopics, isSpreadView, onStatusChange }) => {
+  const stagingRef = useRef(null);
+  const outputRef = useRef(null);
 
   useEffect(() => {
-    onPageCountRef.current = onPageCount;
-  }, [onPageCount]);
+    let cancelled = false;
+    const outputEl = outputRef.current;
+    const stagingEl = stagingRef.current;
+    if (!outputEl || !stagingEl) return undefined;
 
-  useEffect(() => {
-    const source = sourceRef.current;
-    if (!source) return undefined;
+    const runPagination = async () => {
+      onStatusChange({ status: 'loading', pageCount: 0, error: null });
+      outputEl.innerHTML = '';
+      clearPagedJsStyles();
 
-    let frameId = 0;
-    const updatePagination = () => {
-      cancelAnimationFrame(frameId);
-      frameId = requestAnimationFrame(() => {
-        const pageHeight = pageSizeRef.current?.getBoundingClientRect().height || PRINT_PAGE_CONTENT_HEIGHT_PX;
-        const { contentHeight, offsets } = paginatePrintContent(source, pageHeight);
-        const markup = source.innerHTML;
-        const pageMarkup = offsets.map((_, index) => scopeSvgReferences(
-          markup,
-          `${topic._level}-${topic.id}-${index}`
-        ));
+      try {
+        // Ensure KaTeX CSS/JS and webfonts are ready before Paged.js measures heights.
+        await loadKatexOnce().catch(() => {});
+        await waitForAnimationFrames(3);
+        if (document.fonts?.ready) {
+          await document.fonts.ready;
+        }
+        await waitForAnimationFrames(2);
+        if (cancelled) return;
 
-        setPagination((current) => {
-          const sameOffsets = current.offsets.length === offsets.length
-            && current.offsets.every((offset, index) => offset === offsets[index]);
-          if (current.markup === markup && current.contentHeight === contentHeight && current.pageHeight === pageHeight && sameOffsets) {
-            return current;
-          }
-          return { markup, pageMarkup, contentHeight, offsets, pageHeight };
+        const { Previewer } = await import('pagedjs');
+        if (cancelled) return;
+
+        const fragment = document.createDocumentFragment();
+        Array.from(stagingEl.children).forEach((child) => {
+          fragment.appendChild(child.cloneNode(true));
         });
-        onPageCountRef.current(offsets.length);
-      });
+
+        const previewer = new Previewer();
+        const stylesheetObj = { [window.location.href]: PAGED_JS_PRINT_CSS };
+        const flow = await previewer.preview(fragment, [stylesheetObj], outputEl);
+
+        if (cancelled) {
+          outputEl.innerHTML = '';
+          clearPagedJsStyles();
+          return;
+        }
+
+        const totalPages = flow?.total || outputEl.querySelectorAll('.pagedjs_page').length;
+        onStatusChange({ status: 'ready', pageCount: totalPages, error: null });
+      } catch (err) {
+        if (!cancelled) {
+          console.error('Paged.js pagination failed:', err);
+          onStatusChange({ status: 'error', pageCount: 0, error: err?.message || '分頁失敗' });
+        }
+      }
     };
 
-    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updatePagination) : null;
-    resizeObserver?.observe(source);
-    if (pageSizeRef.current) resizeObserver?.observe(pageSizeRef.current);
-
-    const mutationObserver = typeof MutationObserver !== 'undefined' ? new MutationObserver(updatePagination) : null;
-    mutationObserver?.observe(source, { childList: true, subtree: true, characterData: true });
-
-    updatePagination();
-    document.fonts?.ready.then(updatePagination);
+    runPagination();
 
     return () => {
-      cancelAnimationFrame(frameId);
-      resizeObserver?.disconnect();
-      mutationObserver?.disconnect();
+      cancelled = true;
+      if (outputEl) outputEl.innerHTML = '';
+      clearPagedJsStyles();
     };
-  }, [TopicComponent]);
-
-  const pageHeight = pagination.pageHeight || PRINT_PAGE_CONTENT_HEIGHT_PX;
+  }, [printSelection]);
 
   return (
     <>
-      <div className="print-pagination-measure" aria-hidden="true">
-        <PrintSource TopicComponent={TopicComponent} sourceRef={sourceRef} />
-        <div ref={pageSizeRef} className="print-page-height-measure" />
+      <div className="print-paged-staging" aria-hidden="true">
+        <div ref={stagingRef} className="print-paged-source">
+          {printTopics.map((topic) => {
+            const TopicComponent = NOTES_COMPONENTS[topic.id];
+            if (!TopicComponent) return null;
+            return (
+              <section key={`${topic._level}-${topic.id}`} className="print-topic-chapter">
+                <div className="print-chapter-running-title">{`${topic._level} ${topic.topic}`}</div>
+                <TopicComponent activeSub={null} onNavigate={() => {}} />
+              </section>
+            );
+          })}
+        </div>
       </div>
-      {pagination.offsets.map((offset, index) => {
-        const nextOffset = pagination.offsets[index + 1] ?? pagination.contentHeight;
-        const visibleHeight = Math.max(1, Math.min(pageHeight, nextOffset - offset));
-        return (
-          <section key={`${topic._level}-${topic.id}-page-${index}`} className={`print-topic-page ${index === 0 ? 'print-chapter-start' : ''}`}>
-            <div className="print-topic-sheet">
-              <div className="print-page-content-viewport" style={{ height: `${visibleHeight}px` }}>
-                <div
-                  className="print-topic-page-content"
-                  style={{ transform: `translateY(-${offset}px)` }}
-                  dangerouslySetInnerHTML={{ __html: pagination.pageMarkup[index] || pagination.markup }}
-                />
-              </div>
-              <footer className="print-page-footer">
-                <span>{topic._level} {topic.topic}</span>
-                <span className="print-page-number" aria-label="頁碼">p.{pageOffset + index + 1}</span>
-              </footer>
-            </div>
-          </section>
-        );
-      })}
+      <div
+        ref={outputRef}
+        className={`print-paged-output ${isSpreadView ? 'print-spread-view' : ''}`}
+      />
     </>
   );
 };
@@ -482,7 +226,7 @@ const Notes = () => {
   const [activeSubtopic, setActiveSubtopic] = useState(initState.subtopic);
   const [isCalculatorTeaching, setIsCalculatorTeaching] = useState(false);
   const [isSpreadView, setIsSpreadView] = useState(false);
-  const [topicPageCounts, setTopicPageCounts] = useState({});
+  const [pagedStatus, setPagedStatus] = useState({ status: 'idle', pageCount: 0, error: null });
 
   const levels = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', '高中甲(一)'];
   const notes = getNotesForLevel(selectedLevel);
@@ -510,7 +254,6 @@ const Notes = () => {
   useEffect(() => {
     if (isPrintMode) {
       setPrintSelection(initialPrintSelection);
-      setTopicPageCounts({});
     }
   }, [isPrintMode, initialPrintSelection]);
 
@@ -547,14 +290,6 @@ const Notes = () => {
   const ActiveComponent = isCalculatorTeaching
     ? NOTES_COMPONENTS['calculator-keys']
     : (activeTopic ? NOTES_COMPONENTS[activeTopic] : null);
-
-  const pageOffsets = {};
-  let pageOffset = 0;
-  printTopics.forEach((topic) => {
-    const topicKey = `${topic._level}-${topic.id}`;
-    pageOffsets[topicKey] = pageOffset;
-    pageOffset += topicPageCounts[topicKey] || 0;
-  });
 
   const colorMap = {
     purple: { activeBg: 'bg-purple-100', activeText: 'text-purple-700', activeBorder: 'border-purple-500', numActive: 'bg-purple-500 text-white', numInactive: 'bg-purple-100 text-purple-600' },
@@ -631,7 +366,18 @@ const Notes = () => {
         {isPrintPreview && (
           <div className="print-preview-toolbar sticky top-0 z-30 mx-auto mb-4 max-w-5xl rounded-xl border border-slate-200 bg-white/95 px-4 py-3 backdrop-blur">
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <p className="text-slate-600">A4 Reader 預覽模式</p>
+              <div className="flex items-center gap-2 text-slate-600">
+                <span>A4 Reader 預覽模式</span>
+                {pagedStatus.status === 'loading' && (
+                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">排版分頁中…</span>
+                )}
+                {pagedStatus.status === 'ready' && (
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">共 {pagedStatus.pageCount} 頁</span>
+                )}
+                {pagedStatus.status === 'error' && (
+                  <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">分頁失敗</span>
+                )}
+              </div>
               <div className="flex flex-wrap items-center gap-2">
                 {[
                   ['F1', 'F1'],
@@ -641,10 +387,7 @@ const Notes = () => {
                 ].map(([value, label]) => (
                   <button
                     key={value}
-                    onClick={() => {
-                      setTopicPageCounts({});
-                      setPrintSelection(value);
-                    }}
+                    onClick={() => setPrintSelection(value)}
                     className={`rounded-lg border px-3 py-1.5 font-bold ${
                       printSelection === value
                         ? 'border-indigo-600 bg-indigo-600 text-white'
@@ -662,7 +405,8 @@ const Notes = () => {
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 font-bold text-emerald-800 hover:bg-emerald-100"
+                  disabled={pagedStatus.status === 'loading'}
+                  className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   高質素列印／另存 PDF
                 </button>
@@ -676,26 +420,25 @@ const Notes = () => {
             <p className="mt-2 text-sm">請使用 /notes/print，然後在頁面上選擇 F1、F2、F3 或高中。</p>
           </div>
         ) : (
-          <div className={`print-document ${isSpreadView ? 'print-spread-view' : ''}`}>
-            {printTopics.map((topic) => {
-            const TopicComponent = NOTES_COMPONENTS[topic.id];
-            if (!TopicComponent) return null;
-            return (
-              <PrintTopicPages
-                key={`${topic._level}-${topic.id}`}
-                topic={topic}
-                TopicComponent={TopicComponent}
-                pageOffset={pageOffsets[`${topic._level}-${topic.id}`]}
-                onPageCount={(count) => {
-                  const topicKey = `${topic._level}-${topic.id}`;
-                  setTopicPageCounts((current) => (
-                    current[topicKey] === count ? current : { ...current, [topicKey]: count }
-                  ));
-                }}
-              />
-            );
-            })}
-          </div>
+          <>
+            {pagedStatus.status === 'loading' && (
+              <div className="print-paged-status mx-auto mb-4 max-w-md rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-center text-sm text-indigo-800">
+                正在使用 Paged.js 進行 A4 排版分頁，請稍候…
+              </div>
+            )}
+            {pagedStatus.status === 'error' && (
+              <div className="print-paged-status mx-auto mb-4 max-w-lg rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                排版時發生錯誤：{pagedStatus.error}
+              </div>
+            )}
+            <PagedPrintDocument
+              printSelection={printSelection}
+              printTopics={printTopics}
+              isSpreadView={isSpreadView}
+              onStatusChange={setPagedStatus}
+            />
+          </>
+
         )}
       </div>
     );

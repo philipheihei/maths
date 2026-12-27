@@ -232,6 +232,355 @@ body {
   letter-spacing: 0;
 }
 
+/* ========================================
+   A4 Print & Paged.js Preview Styles
+   Single source of truth for both screen preview and print output
+   ======================================== */
+
+.print-paged-staging {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+  width: 190mm;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.print-paged-source {
+  box-sizing: border-box;
+  width: 190mm;
+}
+
+.print-chapter-running-title {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  string-set: chapter-title content();
+}
+
+.print-topic-chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.print-topic-chapter:first-of-type {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+/* Preserve the web desktop layout inside A4 pages (prevent forcing everything to 1 column / stacked vertical) */
+:is(.pagedjs_page, .print-paged-source) [class*="sm:flex-row"],
+:is(.pagedjs_page, .print-paged-source) [class*="md:flex-row"],
+:is(.pagedjs_page, .print-paged-source) [class*="lg:flex-row"] {
+  flex-direction: row !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) [class*="sm:grid-cols-2"],
+:is(.pagedjs_page, .print-paged-source) [class*="md:grid-cols-2"],
+:is(.pagedjs_page, .print-paged-source) [class*="lg:grid-cols-2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) [class*="sm:grid-cols-3"],
+:is(.pagedjs_page, .print-paged-source) [class*="md:grid-cols-3"],
+:is(.pagedjs_page, .print-paged-source) [class*="lg:grid-cols-3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) [class*="sm:grid-cols-4"],
+:is(.pagedjs_page, .print-paged-source) [class*="md:grid-cols-4"],
+:is(.pagedjs_page, .print-paged-source) [class*="lg:grid-cols-4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #sequence-pattern-mc [class*="sm:flex-row"] {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) [class*="md:grid-cols-[max-content_minmax(220px,1fr)]"] {
+  grid-template-columns: max-content minmax(220px, 1fr) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) [class*="md:grid-cols-[190px_auto_minmax(0,1fr)]"] {
+  grid-template-columns: 190px auto minmax(0, 1fr) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #area [class*="md:grid-cols-[max-content_max-content]"],
+:is(.pagedjs_page, .print-paged-source) #sides-angles [class*="md:grid-cols-[max-content_max-content]"] {
+  grid-template-columns: max-content max-content !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #sides-angles [class*="md:flex-row"][class*="bg-white"] {
+  flex-direction: row !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #sides-angles [class*="md:grid-cols-2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #big-picture > .print-section-content > .space-y-6 > .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #proportion .print-proportion-row,
+:is(.pagedjs_page, .print-paged-source) #tree-diagram-table .print-probability-table-row,
+:is(.pagedjs_page, .print-paged-source) #expected-value .print-expected-value-row,
+:is(.pagedjs_page, .print-paged-source) #circle-theorems .print-circle-theorem-diagram-row {
+  flex-direction: row !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #parallelogram-test .print-parallelogram-test-grid,
+:is(.pagedjs_page, .print-paged-source) .print-triangle-center-grid,
+:is(.pagedjs_page, .print-paged-source) #general-form .print-quadratic-answer-grid,
+:is(.pagedjs_page, .print-paged-source) #number-systems .print-number-system-grid,
+:is(.pagedjs_page, .print-paged-source) #complex-i .print-complex-powers-grid,
+:is(.pagedjs_page, .print-paged-source) #complex-i .print-complex-forms-grid,
+:is(.pagedjs_page, .print-paged-source) #roots-sum-product .print-roots-sum-product-grid,
+:is(.pagedjs_page, .print-paged-source) #circle-theorems .print-circle-theorems-grid,
+:is(.pagedjs_page, .print-paged-source) #other-theorems .print-other-theorems-grid,
+:is(.pagedjs_page, .print-paged-source) #basic-angle-theorems .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #multiplication .print-polynomial-multiplication-grid,
+:is(.pagedjs_page, .print-paged-source) #prove-parallel .print-parallel-proof-grid,
+:is(.pagedjs_page, .print-paged-source) #graph-relations .print-quadratic-graph-relations-grid,
+:is(.pagedjs_page, .print-paged-source) #transform-rules .print-transformation-rules-grid,
+:is(.pagedjs_page, .print-paged-source) #advanced-angle-theorems .print-isosceles-properties-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #prove-parallel .print-parallel-proof-grid svg,
+:is(.pagedjs_page, .print-paged-source) #advanced-angle-theorems .print-isosceles-properties-grid svg {
+  width: 100% !important;
+  max-width: 120px !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #circle-theorems .print-circle-theorems-grid > :first-child {
+  grid-column: 1 / -1 !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #circle-theorems .print-circle-theorems-grid > :first-child .print-circle-theorem-diagram-row svg {
+  width: 100% !important;
+  max-width: 180px !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #circle-theorems .print-circle-theorems-grid svg,
+:is(.pagedjs_page, .print-paged-source) #other-theorems .print-other-theorems-grid svg {
+  width: 100% !important;
+  max-width: 240px !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #basic-angle-theorems .grid {
+  gap: 0.75rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #basic-angle-theorems .print-angle-equation {
+  grid-template-columns: auto auto 1fr !important;
+  column-gap: 0.5rem !important;
+  row-gap: 0 !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #identities-formulas .print-identity-formula-row {
+  grid-template-columns: 3rem auto auto 1fr !important;
+  column-gap: 0.5rem !important;
+  row-gap: 0 !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #draw-3d .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.6rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #draw-3d .grid > div {
+  padding: 0.65rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #draw-3d .grid .h-32 {
+  height: 5.5rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #draw-3d .grid svg {
+  max-height: 5.5rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #bar-chart [class*="md:grid-cols-"],
+:is(.pagedjs_page, .print-paged-source) #pie-chart [class*="md:grid-cols-"],
+:is(.pagedjs_page, .print-paged-source) #line-graph [class*="md:grid-cols-"],
+:is(.pagedjs_page, .print-paged-source) #stem-leaf [class*="xl:grid-cols-"] {
+  grid-template-columns: 1fr !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #bar-chart svg,
+:is(.pagedjs_page, .print-paged-source) #pie-chart svg,
+:is(.pagedjs_page, .print-paged-source) #line-graph svg,
+:is(.pagedjs_page, .print-paged-source) #stem-leaf svg {
+  width: min(100%, 520px) !important;
+  max-width: 520px !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #prism-formulas .print-prism-diagram svg {
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 92mm !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #transformation .print-coordinate-diagram > svg {
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 125mm !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) [class*="lg:w-"],
+:is(.pagedjs_page, .print-paged-source) [class*="xl:w-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .overflow-hidden,
+:is(.pagedjs_page, .print-paged-source) .overflow-x-auto,
+:is(.pagedjs_page, .print-paged-source) .overflow-y-auto {
+  overflow: visible !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .overflow-x-auto > *,
+:is(.pagedjs_page, .print-paged-source) .min-w-\[700px\] {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .katex-display {
+  margin-top: 0.4em !important;
+  margin-bottom: 0.4em !important;
+}
+
+:where(.pagedjs_page, .print-paged-source) svg {
+  max-width: 100%;
+  height: auto !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .katex svg {
+  max-width: none !important;
+  height: inherit !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #area svg,
+:is(.pagedjs_page, .print-paged-source) #sides-angles svg {
+  max-width: 320px !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) #basic-angle-theorems svg {
+  max-width: 100% !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .scroll-mt-24 {
+  scroll-margin-top: 0 !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-decorative-exclamation {
+  display: none !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-break-before,
+:is(.pagedjs_page, .print-paged-source) .page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Pagination safety: keep section header rows intact, keep headings with content, and avoid slicing cards */
+:is(.pagedjs_page, .print-paged-source) .print-section-header {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+:is(.pagedjs_page, .print-paged-source) h1,
+:is(.pagedjs_page, .print-paged-source) h2,
+:is(.pagedjs_page, .print-paged-source) h3,
+:is(.pagedjs_page, .print-paged-source) h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+:is(.pagedjs_page, .print-paged-source) .rounded-lg,
+:is(.pagedjs_page, .print-paged-source) .rounded-xl,
+:is(.pagedjs_page, .print-paged-source) tr,
+:is(.pagedjs_page, .print-paged-source) pre,
+:is(.pagedjs_page, .print-paged-source) blockquote,
+:is(.pagedjs_page, .print-paged-source) svg,
+:is(.pagedjs_page, .print-paged-source) img,
+:is(.pagedjs_page, .print-paged-source) .katex-display {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+:is(.pagedjs_page, .print-paged-source) p,
+:is(.pagedjs_page, .print-paged-source) li {
+  orphans: 3;
+  widows: 3;
+}
+
+:is(.pagedjs_page, .print-paged-source) .shadow-lg,
+:is(.pagedjs_page, .print-paged-source) .shadow-md,
+:is(.pagedjs_page, .print-paged-source) .shadow-sm {
+  box-shadow: none !important;
+}
+
+/* Print-ready textbook polish: crisp borders, compact spacing, no escaping labels */
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter > div > .bg-white.rounded-2xl.border-l-4,
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter > .bg-white.rounded-2xl.border-l-4 {
+  border-top: 1px solid #cbd5e1;
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 0.75rem 1.15rem !important;
+  margin-bottom: 0.65rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter .bg-white.rounded-2xl:not(.border-l-4) {
+  border: 1px solid #e2e8f0;
+  margin-bottom: 0.65rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-section-content {
+  padding-left: 0.9rem !important;
+  padding-right: 0.9rem !important;
+  padding-bottom: 0.75rem !important;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.9rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter .p-6 {
+  padding: 1rem !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .print-topic-chapter .mb-6 {
+  margin-bottom: 0.9rem !important;
+}
+
+/* Keep floating right-side callout badges inside the printable A4 width */
+:is(.pagedjs_page, .print-paged-source) [class*="translate-x-full"][class*="-right-"] {
+  position: static !important;
+  transform: none !important;
+  margin-top: 0.35rem !important;
+  justify-content: center !important;
+}
+
+:is(.pagedjs_page, .print-paged-source) .pagedjs_margin-bottom-center {
+  border-top: 1px solid #cbd5e1;
+}
+
 @media screen {
   .print-root.print-preview {
     background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
@@ -239,424 +588,37 @@ body {
     padding-bottom: 2rem;
   }
 
-  .print-root.print-preview .print-topic-page {
-    margin: 0 auto 1.25rem;
-    width: 210mm;
-    height: 297mm;
-    max-width: 210mm;
-  }
-
-  .print-root.print-preview .print-document {
-    max-width: 210mm;
-    margin: 0 auto;
-  }
-
-  .print-root.print-preview .print-document.print-spread-view {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    column-gap: 1.25rem;
-    row-gap: 1.25rem;
-    max-width: calc(420mm + 1.25rem);
-  }
-
-  .print-root.print-preview .print-spread-view .print-topic-page {
-    width: 210mm;
-    max-width: none;
-    margin: 0;
-  }
-
-  .print-root.print-preview .print-pagination-measure .print-pagination-source {
-    width: 190mm;
-    max-width: none;
-    height: auto;
-    margin: 0;
-    padding: 0 0 1px;
-    background: transparent;
-    box-shadow: none;
-    border: 0;
-    overflow: visible;
-  }
-
-  /* Measure every printable topic at the fixed A4 content width. */
-  .print-topic-page [class*="sm:grid-cols-"],
-  .print-pagination-measure [class*="sm:grid-cols-"],
-  .print-topic-page [class*="md:grid-cols-"],
-  .print-pagination-measure [class*="md:grid-cols-"],
-  .print-topic-page [class*="lg:grid-cols-"],
-  .print-pagination-measure [class*="lg:grid-cols-"],
-  .print-topic-page [class*="xl:grid-cols-"],
-  .print-pagination-measure [class*="xl:grid-cols-"] {
-    grid-template-columns: 1fr !important;
-  }
-
-  .print-topic-page [class*="sm:flex-row"],
-  .print-pagination-measure [class*="sm:flex-row"],
-  .print-topic-page [class*="md:flex-row"],
-  .print-pagination-measure [class*="md:flex-row"],
-  .print-topic-page [class*="lg:flex-row"],
-  .print-pagination-measure [class*="lg:flex-row"],
-  .print-topic-page [class*="xl:flex-row"],
-  .print-pagination-measure [class*="xl:flex-row"] {
-    flex-direction: column !important;
-  }
-
-  .print-topic-page #sequence-pattern-mc [class*="sm:flex-row"],
-  .print-pagination-measure #sequence-pattern-mc [class*="sm:flex-row"] {
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-  }
-
-  .print-topic-page [class*="md:grid-cols-[max-content_minmax(220px,1fr)]"],
-  .print-pagination-measure [class*="md:grid-cols-[max-content_minmax(220px,1fr)]"] {
-    grid-template-columns: max-content minmax(220px, 1fr) !important;
-  }
-
-  .print-topic-page [class*="md:grid-cols-[190px_auto_minmax(0,1fr)]"],
-  .print-pagination-measure [class*="md:grid-cols-[190px_auto_minmax(0,1fr)]"] {
-    grid-template-columns: 190px auto minmax(0, 1fr) !important;
-  }
-
-  .print-topic-page #area [class*="md:grid-cols-[max-content_max-content]"],
-  .print-pagination-measure #area [class*="md:grid-cols-[max-content_max-content]"],
-  .print-topic-page #sides-angles [class*="md:grid-cols-[max-content_max-content]"],
-  .print-pagination-measure #sides-angles [class*="md:grid-cols-[max-content_max-content]"] {
-    grid-template-columns: max-content max-content !important;
-  }
-
-  .print-topic-page #sides-angles [class*="md:flex-row"][class*="bg-white"],
-  .print-pagination-measure #sides-angles [class*="md:flex-row"][class*="bg-white"] {
-    flex-direction: row !important;
-  }
-
-  .print-topic-page #sides-angles [class*="md:grid-cols-2"],
-  .print-pagination-measure #sides-angles [class*="md:grid-cols-2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #proportion .print-proportion-row,
-  .print-pagination-measure #proportion .print-proportion-row {
-    flex-direction: row !important;
-  }
-
-  .print-pagination-measure #multiplication .print-polynomial-multiplication-grid,
-  .print-topic-page #multiplication .print-polynomial-multiplication-grid,
-  .print-pagination-measure #parallelogram-test .print-parallelogram-test-grid,
-  .print-topic-page #parallelogram-test .print-parallelogram-test-grid,
-  .print-pagination-measure .print-triangle-center-grid,
-  .print-topic-page .print-triangle-center-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #multiplication .print-polynomial-multiplication-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #multiplication .print-polynomial-multiplication-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #tree-diagram-table .print-probability-table-row,
-  .print-topic-page #tree-diagram-table .print-probability-table-row,
-  .print-pagination-measure #expected-value .print-expected-value-row,
-  .print-topic-page #expected-value .print-expected-value-row {
-    flex-direction: row !important;
-  }
-
-  .print-pagination-measure #prove-parallel .print-parallel-proof-grid,
-  .print-topic-page #prove-parallel .print-parallel-proof-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #prove-parallel .print-parallel-proof-grid svg,
-  .print-topic-page #prove-parallel .print-parallel-proof-grid svg {
-    width: 100% !important;
-    max-width: 120px !important;
-  }
-
-  .print-pagination-measure #general-form .print-quadratic-answer-grid,
-  .print-topic-page #general-form .print-quadratic-answer-grid,
-  .print-pagination-measure #number-systems .print-number-system-grid,
-  .print-topic-page #number-systems .print-number-system-grid,
-  .print-pagination-measure #complex-i .print-complex-powers-grid,
-  .print-topic-page #complex-i .print-complex-powers-grid,
-  .print-pagination-measure #complex-i .print-complex-forms-grid,
-  .print-topic-page #complex-i .print-complex-forms-grid,
-  .print-pagination-measure #roots-sum-product .print-roots-sum-product-grid,
-  .print-topic-page #roots-sum-product .print-roots-sum-product-grid,
-  .print-pagination-measure #circle-theorems .print-circle-theorems-grid,
-  .print-topic-page #circle-theorems .print-circle-theorems-grid,
-  .print-pagination-measure #other-theorems .print-other-theorems-grid,
-  .print-topic-page #other-theorems .print-other-theorems-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #graph-relations .print-quadratic-graph-relations-grid,
-  .print-topic-page #graph-relations .print-quadratic-graph-relations-grid,
-  .print-pagination-measure #transform-rules .print-transformation-rules-grid,
-  .print-topic-page #transform-rules .print-transformation-rules-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #circle-theorems .print-circle-theorem-diagram-row,
-  .print-topic-page #circle-theorems .print-circle-theorem-diagram-row {
-    flex-direction: row !important;
-  }
-
-  .print-pagination-measure #circle-theorems .print-circle-theorems-grid > :first-child .print-circle-theorem-diagram-row svg,
-  .print-topic-page #circle-theorems .print-circle-theorems-grid > :first-child .print-circle-theorem-diagram-row svg {
-    width: 100% !important;
-    max-width: 180px !important;
-  }
-
-  .print-pagination-measure #circle-theorems .print-circle-theorems-grid svg,
-  .print-topic-page #circle-theorems .print-circle-theorems-grid svg,
-  .print-pagination-measure #other-theorems .print-other-theorems-grid svg,
-  .print-topic-page #other-theorems .print-other-theorems-grid svg {
-    width: 100% !important;
-    max-width: 240px !important;
-  }
-
-  .print-pagination-measure #circle-theorems .print-circle-theorems-grid > :first-child,
-  .print-topic-page #circle-theorems .print-circle-theorems-grid > :first-child {
-    grid-column: 1 / -1 !important;
-  }
-
-  .print-topic-page [class*="lg:w-"],
-  .print-pagination-measure [class*="lg:w-"],
-  .print-topic-page [class*="xl:w-"],
-  .print-pagination-measure [class*="xl:w-"] {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  .print-topic-page .katex-display,
-  .print-pagination-measure .katex-display {
-    margin-top: 0.4em !important;
-    margin-bottom: 0.4em !important;
-  }
-
-  :where(.print-topic-page, .print-pagination-measure) svg {
-    max-width: 100%;
-    height: auto !important;
-  }
-
-  .print-topic-page .katex svg,
-  .print-pagination-measure .katex svg {
-    max-width: none !important;
-    height: inherit !important;
-  }
-
-  .print-topic-page #area svg,
-  .print-pagination-measure #area svg,
-  .print-topic-page #sides-angles svg,
-  .print-pagination-measure #sides-angles svg {
-    max-width: 320px !important;
-  }
-
-  .print-topic-page .overflow-hidden,
-  .print-pagination-measure .overflow-hidden,
-  .print-topic-page .overflow-x-auto,
-  .print-pagination-measure .overflow-x-auto,
-  .print-topic-page .overflow-y-auto,
-  .print-pagination-measure .overflow-y-auto {
-    overflow: visible !important;
-  }
-
-  .print-topic-page #bar-chart [class*="md:grid-cols-"],
-  .print-pagination-measure #bar-chart [class*="md:grid-cols-"],
-  .print-topic-page #pie-chart [class*="md:grid-cols-"],
-  .print-pagination-measure #pie-chart [class*="md:grid-cols-"],
-  .print-topic-page #line-graph [class*="md:grid-cols-"],
-  .print-pagination-measure #line-graph [class*="md:grid-cols-"],
-  .print-topic-page #stem-leaf [class*="xl:grid-cols-"],
-  .print-pagination-measure #stem-leaf [class*="xl:grid-cols-"] {
-    grid-template-columns: 1fr !important;
-  }
-
-  .print-topic-page #bar-chart svg,
-  .print-pagination-measure #bar-chart svg,
-  .print-topic-page #pie-chart svg,
-  .print-pagination-measure #pie-chart svg,
-  .print-topic-page #line-graph svg,
-  .print-pagination-measure #line-graph svg,
-  .print-topic-page #stem-leaf svg,
-  .print-pagination-measure #stem-leaf svg {
-    width: min(100%, 520px) !important;
-    max-width: 520px !important;
-  }
-
-  .print-topic-page #draw-3d .grid,
-  .print-pagination-measure #draw-3d .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.6rem !important;
-  }
-
-  .print-topic-page #draw-3d .grid > div,
-  .print-pagination-measure #draw-3d .grid > div {
-    padding: 0.65rem !important;
-  }
-
-  .print-topic-page #draw-3d .grid .h-32,
-  .print-pagination-measure #draw-3d .grid .h-32 {
-    height: 5.5rem !important;
-  }
-
-  .print-topic-page #draw-3d .grid svg,
-  .print-pagination-measure #draw-3d .grid svg {
-    max-height: 5.5rem !important;
-  }
-
-  .print-topic-page #basic-angle-theorems .grid,
-  .print-pagination-measure #basic-angle-theorems .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem !important;
-  }
-
-  .print-topic-page #basic-angle-theorems .print-angle-equation,
-  .print-pagination-measure #basic-angle-theorems .print-angle-equation {
-    grid-template-columns: auto auto 1fr !important;
-    column-gap: 0.5rem !important;
-    row-gap: 0 !important;
-  }
-
-  .print-topic-page #advanced-angle-theorems .print-isosceles-properties-grid,
-  .print-pagination-measure #advanced-angle-theorems .print-isosceles-properties-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #advanced-angle-theorems .print-isosceles-properties-grid svg,
-  .print-pagination-measure #advanced-angle-theorems .print-isosceles-properties-grid svg {
-    width: 100% !important;
-    max-width: 120px !important;
-  }
-
-  .print-topic-page #identities-formulas .print-identity-formula-row,
-  .print-pagination-measure #identities-formulas .print-identity-formula-row {
-    grid-template-columns: 3rem auto auto 1fr !important;
-    column-gap: 0.5rem !important;
-    row-gap: 0 !important;
-  }
-
-  .print-topic-page #prism-formulas .print-prism-diagram svg,
-  .print-pagination-measure #prism-formulas .print-prism-diagram svg {
-    width: auto !important;
-    max-width: 100% !important;
-    max-height: 92mm !important;
-  }
-
-  .print-topic-page #transformation .print-coordinate-diagram > svg,
-  .print-pagination-measure #transformation .print-coordinate-diagram > svg {
-    width: auto !important;
-    max-width: 100% !important;
-    max-height: 125mm !important;
-  }
-
-  /* Keep chart layouts consistent while measuring and rendering print pages. */
-  .print-topic-page #bar-chart [class*="md:grid-cols-"],
-  .print-pagination-measure #bar-chart [class*="md:grid-cols-"],
-  .print-topic-page #pie-chart [class*="md:grid-cols-"],
-  .print-pagination-measure #pie-chart [class*="md:grid-cols-"],
-  .print-topic-page #line-graph [class*="md:grid-cols-"],
-  .print-pagination-measure #line-graph [class*="md:grid-cols-"],
-  .print-topic-page #stem-leaf [class*="xl:grid-cols-"],
-  .print-pagination-measure #stem-leaf [class*="xl:grid-cols-"] {
-    grid-template-columns: 1fr !important;
-  }
-
-  .print-root.print-preview .overflow-x-auto > *,
-  .print-root.print-preview .min-w-\[700px\] {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .print-root.print-preview .print-topic-sheet {
-    box-sizing: border-box;
-    position: relative;
-    width: 210mm;
-    height: 297mm;
-    margin: 0 auto;
-    padding: 12mm 10mm 30mm;
-    background: #ffffff;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
-    border: 1px solid #e2e8f0;
-    overflow: hidden;
-  }
-
-  .print-pagination-measure {
-    position: absolute;
-    top: 0;
-    left: -100000px;
-    width: 190mm;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .print-source-content {
-    box-sizing: border-box;
-    width: 190mm;
-    padding-bottom: 1px;
-  }
-
-  .print-page-height-measure {
-    width: 1px;
-    height: 255mm;
-  }
-
-  .print-page-content-viewport {
-    position: relative;
-    width: 190mm;
-    height: 255mm;
-    overflow: hidden;
-  }
-
-  .print-topic-page-content {
-    width: 190mm;
-    transform-origin: top left;
-  }
-
-  .print-topic-page-content .print-oversized-rounded {
-    background: transparent !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-  }
-
-  /* Give F1 CH8 charts the full printable width instead of squeezing them into two columns. */
-  .print-topic-page #bar-chart [class*="md:grid-cols-"],
-  .print-topic-page #pie-chart [class*="md:grid-cols-"],
-  .print-topic-page #line-graph [class*="md:grid-cols-"],
-  .print-topic-page #stem-leaf [class*="xl:grid-cols-"] {
-    grid-template-columns: 1fr !important;
-  }
-
-  .print-topic-page #bar-chart svg,
-  .print-topic-page #pie-chart svg,
-  .print-topic-page #line-graph svg,
-  .print-topic-page #stem-leaf svg {
-    width: min(100%, 520px) !important;
-    max-width: 520px !important;
-  }
-
-  .print-topic-page #area .katex svg,
-  .print-pagination-measure #area .katex svg,
-  .print-topic-page #sides-angles .katex svg,
-  .print-pagination-measure #sides-angles .katex svg {
-    max-width: none !important;
-    height: inherit !important;
-  }
-
-  .print-root.print-preview .print-page-footer {
-    position: absolute;
-    right: 10mm;
-    bottom: 5mm;
-    left: 10mm;
+  .print-root.print-preview .print-paged-output .pagedjs_pages {
     display: flex;
-    justify-content: space-between;
-    padding-top: 3mm;
-    border-top: 1px solid #e2e8f0;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .print-root.print-preview .print-paged-output.print-spread-view .pagedjs_pages {
+    display: grid;
+    grid-template-columns: repeat(2, 210mm);
+    justify-content: center;
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .print-root.print-preview .pagedjs_page {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+    margin: 0 auto;
+  }
+
+  .print-root.print-preview .pagedjs_margin-bottom-left,
+  .print-root.print-preview .pagedjs_margin-bottom-right {
+    border-top: 1px solid #cbd5e1;
     color: #64748b;
-    font-size: 10px;
+    font-size: 9.5px;
+    padding-top: 2mm;
+    align-items: flex-start;
   }
 
   @media (max-width: 900px) {
@@ -664,18 +626,10 @@ body {
       overflow-x: auto;
     }
 
-    .print-root.print-preview .print-document {
-      padding: 0 0.5rem;
-    }
-
-    .print-root.print-preview .print-document.print-spread-view {
-      display: block;
-      max-width: none;
-    }
-
-    .print-root.print-preview .print-spread-view .print-topic-page {
-      width: 100%;
-      margin-bottom: 1.25rem;
+    .print-root.print-preview .print-paged-output.print-spread-view .pagedjs_pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
   }
 }
@@ -691,407 +645,66 @@ body {
     background: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .print-root {
     background: #ffffff !important;
     padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
   }
 
-  .print-preview-toolbar {
+  .print-preview-toolbar,
+  .print-paged-staging,
+  .print-paged-status {
     display: none !important;
   }
 
-  .print-pagination-measure {
-    position: absolute;
-    top: 0;
-    left: -100000px;
-    width: 190mm;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .print-pagination-measure .print-source-content {
-    box-sizing: border-box;
-    width: 190mm;
-    padding-bottom: 1px;
-  }
-
-  .print-pagination-measure .print-page-height-measure {
-    width: 1px;
-    height: 255mm;
-  }
-
-  .print-topic-sheet {
-    box-sizing: border-box;
-    position: relative;
-    width: 210mm !important;
-    height: 297mm !important;
+  .print-root .print-paged-output,
+  .print-root .print-paged-output.print-spread-view {
+    display: block !important;
+    max-width: none !important;
     margin: 0 !important;
-    padding: 12mm 10mm 30mm !important;
-    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .print-root .print-paged-output .pagedjs_pages,
+  .print-root .print-paged-output.print-spread-view .pagedjs_pages {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-root .pagedjs_page {
+    margin: 0 !important;
     border: 0 !important;
-    overflow: hidden !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
   }
 
-  .print-page-content-viewport {
-    width: 190mm !important;
-    overflow: hidden !important;
+  .print-root .pagedjs_page:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 
-  .print-topic-page-content {
-    width: 190mm !important;
-  }
-
-  .print-page-footer {
-    position: absolute;
-    right: 10mm;
-    bottom: 5mm;
-    left: 10mm;
-    display: flex;
-    justify-content: space-between;
-    padding-top: 3mm;
-    border-top: 1px solid #e2e8f0;
+  .print-root .pagedjs_margin-bottom-left,
+  .print-root .pagedjs_margin-bottom-right {
+    border-top: 1px solid #cbd5e1;
     color: #64748b;
-    font-size: 9pt;
-    line-height: 1;
+    font-size: 8.5pt;
+    padding-top: 2mm;
+    align-items: flex-start;
   }
 
-  .print-topic-page .katex-mathml {
+  .print-root .katex-mathml {
     display: none !important;
   }
 
   .print-root * {
     animation: none !important;
     transition: none !important;
-  }
-
-  .print-topic-page {
-    width: 210mm !important;
-    height: 297mm !important;
-    margin: 0 !important;
-    break-before: page;
-    page-break-before: always;
-    break-inside: auto;
-    page-break-inside: auto;
-  }
-
-  .print-pagination-measure .print-pagination-source {
-    width: 190mm !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 0 1px !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border: 0 !important;
-    overflow: visible !important;
-    break-before: auto !important;
-    page-break-before: auto !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-
-  .print-topic-page [class*="sm:grid-cols-"],
-  .print-topic-page [class*="md:grid-cols-"],
-  .print-topic-page [class*="lg:grid-cols-"],
-  .print-topic-page [class*="xl:grid-cols-"] {
-    grid-template-columns: 1fr !important;
-  }
-
-  .print-topic-page [class*="md:grid-cols-[max-content_minmax(220px,1fr)]"] {
-    grid-template-columns: max-content minmax(220px, 1fr) !important;
-  }
-
-  .print-topic-page [class*="md:grid-cols-[190px_auto_minmax(0,1fr)]"] {
-    grid-template-columns: 190px auto minmax(0, 1fr) !important;
-  }
-
-  .print-topic-page #area [class*="md:grid-cols-[max-content_max-content]"],
-  .print-topic-page #sides-angles [class*="md:grid-cols-[max-content_max-content]"] {
-    grid-template-columns: max-content max-content !important;
-  }
-
-  .print-topic-page #sides-angles [class*="md:flex-row"][class*="bg-white"] {
-    flex-direction: row !important;
-  }
-
-  .print-topic-page #sides-angles [class*="md:grid-cols-2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #big-picture > .print-section-content > .space-y-6 > .grid,
-  .print-topic-page #big-picture > .print-section-content > .space-y-6 > .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page [class*="sm:flex-row"],
-  .print-topic-page [class*="md:flex-row"],
-  .print-topic-page [class*="lg:flex-row"],
-  .print-topic-page [class*="xl:flex-row"] {
-    flex-direction: column !important;
-  }
-
-  .print-topic-page #sequence-pattern-mc [class*="sm:flex-row"] {
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-  }
-
-  .print-topic-page #proportion .print-proportion-row,
-  .print-pagination-measure #proportion .print-proportion-row {
-    flex-direction: row !important;
-  }
-
-  .print-topic-page #multiplication .print-polynomial-multiplication-grid,
-  .print-topic-page #parallelogram-test .print-parallelogram-test-grid,
-  .print-topic-page .print-triangle-center-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #multiplication .print-polynomial-multiplication-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #tree-diagram-table .print-probability-table-row,
-  .print-topic-page #expected-value .print-expected-value-row {
-    flex-direction: row !important;
-  }
-
-  .print-topic-page #prove-parallel .print-parallel-proof-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page [class*="lg:w-"],
-  .print-topic-page [class*="xl:w-"] {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  .print-topic-page .overflow-x-auto > *,
-  .print-topic-page .min-w-\[700px\] {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .print-document.print-spread-view {
-    display: block !important;
-    max-width: none !important;
-  }
-
-  .print-document.print-spread-view .print-topic-page {
-    width: auto !important;
-    margin: 0 !important;
-  }
-
-  .print-document > .print-topic-page:first-of-type {
-    break-before: auto;
-    page-break-before: auto;
-  }
-
-  .print-topic-page h1,
-  .print-topic-page h2,
-  .print-topic-page h3,
-  .print-topic-page h4 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  .print-topic-page table,
-  .print-topic-page thead,
-  .print-topic-page tbody,
-  .print-topic-page tr,
-  .print-topic-page pre,
-  .print-topic-page blockquote,
-  .print-topic-page svg,
-  .print-topic-page .katex-display,
-  .print-topic-page .rounded-xl,
-  .print-topic-page .rounded-lg {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .print-topic-page p,
-  .print-topic-page li {
-    orphans: 3;
-    widows: 3;
-  }
-
-  :where(.print-topic-page) svg {
-    max-width: 100%;
-    height: auto !important;
-  }
-
-  .print-topic-page .katex svg,
-  .print-pagination-measure .katex svg {
-    max-width: none !important;
-    height: inherit !important;
-  }
-
-  .print-topic-page #area svg,
-  .print-topic-page #sides-angles svg {
-    max-width: 320px !important;
-  }
-
-  .print-topic-page #general-form .print-quadratic-answer-grid,
-  .print-topic-page #number-systems .print-number-system-grid,
-  .print-topic-page #complex-i .print-complex-powers-grid,
-  .print-topic-page #complex-i .print-complex-forms-grid,
-  .print-topic-page #roots-sum-product .print-roots-sum-product-grid,
-  .print-topic-page #circle-theorems .print-circle-theorems-grid,
-  .print-topic-page #other-theorems .print-other-theorems-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #graph-relations .print-quadratic-graph-relations-grid,
-  .print-topic-page #transform-rules .print-transformation-rules-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-topic-page #circle-theorems .print-circle-theorem-diagram-row {
-    flex-direction: row !important;
-  }
-
-  .print-topic-page #circle-theorems .print-circle-theorems-grid > :first-child .print-circle-theorem-diagram-row svg {
-    width: 100% !important;
-    max-width: 180px !important;
-  }
-
-  .print-topic-page #circle-theorems .print-circle-theorems-grid svg,
-  .print-topic-page #other-theorems .print-other-theorems-grid svg {
-    width: 100% !important;
-    max-width: 240px !important;
-  }
-
-  .print-topic-page #circle-theorems .print-circle-theorems-grid > :first-child {
-    grid-column: 1 / -1 !important;
-  }
-
-  .print-topic-page #bar-chart [class*="md:grid-cols-"],
-  .print-topic-page #pie-chart [class*="md:grid-cols-"],
-  .print-topic-page #line-graph [class*="md:grid-cols-"],
-  .print-topic-page #stem-leaf [class*="xl:grid-cols-"] {
-    grid-template-columns: 1fr !important;
-  }
-
-  .print-topic-page #bar-chart svg,
-  .print-topic-page #pie-chart svg,
-  .print-topic-page #line-graph svg,
-  .print-topic-page #stem-leaf svg {
-    width: min(100%, 520px) !important;
-    max-width: 520px !important;
-  }
-
-  .print-topic-page .katex-display {
-    margin-top: 0.4em !important;
-    margin-bottom: 0.4em !important;
-  }
-
-  .print-topic-page .scroll-mt-24 {
-    scroll-margin-top: 0 !important;
-  }
-
-  .print-topic-page .overflow-hidden,
-  .print-topic-page .overflow-x-auto,
-  .print-topic-page .overflow-y-auto {
-    overflow: visible !important;
-  }
-
-  .print-topic-page .shadow-lg,
-  .print-topic-page .shadow-md,
-  .print-topic-page .shadow-sm {
-    box-shadow: none !important;
-  }
-
-  /* Decorative background marks must not escape their card into the footer area. */
-  .print-topic-page .print-decorative-exclamation {
-    display: none !important;
-  }
-
-  .print-topic-page .print-break-before,
-  .print-topic-page .page-break {
-    break-before: page;
-    page-break-before: always;
-  }
-
-  .print-pagination-measure #draw-3d .grid,
-  .print-topic-page #draw-3d .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.6rem !important;
-  }
-
-  .print-pagination-measure #draw-3d .grid > div,
-  .print-topic-page #draw-3d .grid > div {
-    padding: 0.65rem !important;
-  }
-
-  .print-pagination-measure #draw-3d .grid .h-32,
-  .print-topic-page #draw-3d .grid .h-32 {
-    height: 5.5rem !important;
-  }
-
-  .print-pagination-measure #draw-3d .grid svg,
-  .print-topic-page #draw-3d .grid svg {
-    max-height: 5.5rem !important;
-  }
-
-  .print-pagination-measure #basic-angle-theorems .grid,
-  .print-topic-page #basic-angle-theorems .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem !important;
-  }
-
-  .print-pagination-measure #basic-angle-theorems .print-angle-equation,
-  .print-topic-page #basic-angle-theorems .print-angle-equation {
-    grid-template-columns: auto auto 1fr !important;
-    column-gap: 0.5rem !important;
-    row-gap: 0 !important;
-  }
-
-  .print-pagination-measure #advanced-angle-theorems .print-isosceles-properties-grid,
-  .print-topic-page #advanced-angle-theorems .print-isosceles-properties-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  .print-pagination-measure #advanced-angle-theorems .print-isosceles-properties-grid svg,
-  .print-topic-page #advanced-angle-theorems .print-isosceles-properties-grid svg {
-    width: 100% !important;
-    max-width: 120px !important;
-  }
-
-  .print-topic-page #prove-parallel .print-parallel-proof-grid svg {
-    width: 100% !important;
-    max-width: 120px !important;
-  }
-
-  .print-pagination-measure #identities-formulas .print-identity-formula-row,
-  .print-topic-page #identities-formulas .print-identity-formula-row {
-    grid-template-columns: 3rem auto auto 1fr !important;
-    column-gap: 0.5rem !important;
-    row-gap: 0 !important;
-  }
-
-  .print-topic-page #basic-angle-theorems svg {
-    max-width: 100% !important;
-  }
-
-  /* Keep the two large instructional diagrams inside the printable height. */
-  .print-pagination-measure #prism-formulas .print-prism-diagram svg,
-  .print-topic-page #prism-formulas .print-prism-diagram svg {
-    width: auto !important;
-    max-width: 100% !important;
-    max-height: 92mm !important;
-  }
-
-  .print-topic-page #transformation .print-coordinate-diagram > svg {
-    width: auto !important;
-    max-width: 100% !important;
-    max-height: 125mm !important;
-  }
-
-  .print-topic-page #area .katex svg,
-  .print-pagination-measure #area .katex svg,
-  .print-topic-page #sides-angles .katex svg,
-  .print-pagination-measure #sides-angles .katex svg {
-    max-width: none !important;
-    height: inherit !important;
   }
 }
